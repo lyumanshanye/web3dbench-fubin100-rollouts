@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 62,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-24-686Z.jpeg",
+        "evidence/page-2026-11-27T19-15-41-458Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently: correct procedural geometry and positions, MeshStandardMaterial objects, orbit camera with visible key light and shadows, looping 4 s raw-channel color track, clamped shared refraction with observable opacity, camera-forward PointLights with an 8 cap, deterministic tick animation, full reset, and JSON-serializable logState.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-33-139Z.jpeg",
+        "evidence/page-2026-11-27T19-14-03-368Z.jpeg",
+        "evidence/page-2026-11-27T19-14-44-370Z.jpeg",
+        "evidence/page-2026-11-27T19-15-41-458Z.jpeg"
+      ],
+      "reason": "Visible sliders, buttons and orbit controls are discoverable and give immediate feedback. Sequences combining timeline, refraction, lights and animation are reflected in both the scene and status labels, playback starts and pauses, keyboard adjustment works, and Reset reliably recovers all advertised state. No required interaction failed.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-24-686Z.jpeg",
+        "evidence/page-2026-11-27T19-14-18-614Z.jpeg",
+        "evidence/page-2026-11-27T19-14-26-829Z.jpeg",
+        "evidence/page-2026-11-27T19-13-38-118Z.jpeg"
+      ],
+      "reason": "Shapes, scale and arrangement read correctly: 1-unit-radius sphere, radius-1/tube-0.35 torus and 1.5-unit cube resting on the 20x20 plane at their specified positions. Orbiting reveals consistent parallax, overlap and occlusion with grounded shadows, and the key light produces coherent surface shading. Refraction opacity visibly affects the material without disrupting form.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-30-739Z.jpeg",
+        "evidence/page-2026-11-27T19-14-39-512Z.jpeg",
+        "evidence/page-2026-11-27T19-15-41-458Z.jpeg"
+      ],
+      "reason": "Desktop flows, repeated timeline changes, orbit/zoom, the 8-light boundary, reset and reload were stable with no crashes; only a nonblocking favicon 404 occurred. The narrow layout is usable with all controls reachable, but major occlusion of the scene/box and cropped framing during animation are local layout problems.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-24-686Z.jpeg",
+        "evidence/page-2026-11-27T19-14-30-739Z.jpeg"
+      ],
+      "reason": "Desktop composition, muted studio palette, legible typography and restrained panel styling form a coherent expression, and color changes read clearly against the neutral scene. Mobile framing is a local weakness: the panel covers the stage's lower half and crops the currently animated box, though the style itself remains consistent.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

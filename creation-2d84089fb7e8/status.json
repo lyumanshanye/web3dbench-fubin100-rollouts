@@ -8,7 +8,65 @@
   "preview_url": "creation-2d84089fb7e8/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 61,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-15-009Z.jpeg",
+          "evidence/page-2026-11-27T19-18-50-762Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered: ticks-per-frame division, star for fractional times, exact product without rounding, frame/ticks/time readouts, scrub, play/pause, fps switch preserving frame, settable one-turn loop defaulting to 48, log_stat(), and fully local assets.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-27-091Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-314Z.jpeg",
+          "evidence/page-2026-11-27T19-18-50-762Z.jpeg"
+        ],
+        "reason": "Sequences (scrub, play to loop, pause, reset, loop-length change, invalid input recovery, fps switch) remain reliable with clear PLAYING/PAUSED/STOPPED feedback and live formula readout.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-48-431Z.jpeg",
+          "evidence/page-2026-11-27T19-16-01-251Z.jpeg",
+          "evidence/page-2026-11-27T19-17-05-181Z.jpeg"
+        ],
+        "reason": "Cube, off-center pivot, orbit guides, ground grid, shadow and lighting are consistent across multiple orbit views and serve the motion study; no spatial or material defects observed.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-43-735Z.jpeg",
+          "evidence/page-2026-11-27T19-17-18-087Z.jpeg"
+        ],
+        "reason": "Reload, repeat playback, resize between desktop and mobile, and local resource loading are all stable with no console errors; only a non-blocking Three.js shadow-map deprecation warning.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-15-009Z.jpeg",
+          "evidence/page-2026-11-27T19-17-22-292Z.jpeg"
+        ],
+        "reason": "Purposeful studio aesthetic with consistent typography, warm accent state colors, clear numeric hierarchy and a coherent viewport-to-panel composition at both viewports.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "maya",
   "seed_id": "GUID-A9F91D81-3149-47AF-9E37-83A89242D870",
   "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-Animation/files/GUID-A9F91D81-3149-47AF-9E37-83A89242D870.htm",

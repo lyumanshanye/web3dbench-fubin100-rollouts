@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 106,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+        "evidence/page-2026-11-27T19-14-29-087Z.jpeg",
+        "evidence/page-2026-11-27T19-14-56-426Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered across tested states: exact scene setup and initial light values, exactly three layers, absolute overrides, scene-layer rejection, orange/white resolved styling, enabled-checkbox overrides on non-scene layers, live 3D re-resolution, and correctly shaped log_stat/set_layer/set_override.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-17-33-138Z.jpeg",
+        "evidence/page-2026-11-27T19-19-07-436Z.jpeg"
+      ],
+      "reason": "Layer tabs, override dialogs (intensity/position), enabled checkboxes, reset, keyboard tab focus and mobile flows are discoverable and reliable; sequences and reversals (toggle on/off, reset, reload) remained correct.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+        "evidence/page-2026-11-27T19-15-21-782Z.jpeg",
+        "evidence/page-2026-11-27T19-17-21-452Z.jpeg"
+      ],
+      "reason": "Shapes, depth, occlusion, contact shadows and lighting consistently serve the task. Light position/intensity/enabled changes produce spatially plausible shifts in highlights and brightness, matching the active layer's resolved state.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-17-57-660Z.jpeg",
+        "evidence/page-2026-11-27T19-18-07-426Z.jpeg"
+      ],
+      "reason": "Stable across repeated interactions, layer switches, reset, full reload, and both viewport sizes; zero console errors, all resources 200, no horizontal overflow at 390px, and a live non-lost WebGL context.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+        "evidence/page-2026-11-27T19-19-20-846Z.jpeg"
+      ],
+      "reason": "Coherent technical-tool aesthetic: clear hierarchy from header to viewport to layer setup to resolved values, consistent orange override accent, and legible typography at both desktop and mobile widths.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

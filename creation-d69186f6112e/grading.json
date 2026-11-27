@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 72.5,
+  "browser_calls": 38,
+  "end_to_end_Q_vlm": 72.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-23-784Z.jpeg",
+        "evidence/page-2026-11-27T19-21-13-072Z.jpeg",
+        "evidence/page-2026-11-27T19-21-48-392Z.jpeg"
+      ],
+      "reason": "All core requested desktop flows are delivered coherently, including bounds reporting, normalization, mesh statistics, markers, constraint checking, picking, and rotation. The principal omission is that the requested model is not visible in the mobile layout.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-13-072Z.jpeg",
+        "evidence/page-2026-11-27T19-21-28-034Z.jpeg",
+        "evidence/page-2026-11-27T19-21-41-045Z.jpeg"
+      ],
+      "reason": "Picking, deselect recovery, orbit, pause/resume, and reload all worked repeatedly. Discoverability is good through the visible instruction panel, but the tiny, often occluded markers make the primary picking action difficult to target.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-56-932Z.jpeg",
+        "evidence/page-2026-11-27T19-21-35-262Z.jpeg",
+        "evidence/page-2026-11-27T19-21-48-392Z.jpeg"
+      ],
+      "reason": "Desktop scene geometry, scale, depth, occlusion, shadows, and materials are coherent, and the measured normalization is correct. Local defects remain: most markers cluster and overlap around the ring top rather than being individually visible, and the model is absent in the mobile scene.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-48-392Z.jpeg",
+        "evidence/page-2026-11-27T19-21-57-862Z.jpeg",
+        "evidence/page-2026-11-27T19-22-25-663Z.jpeg"
+      ],
+      "reason": "Desktop flows and reload were stable with all needed resources loaded. The 390x844 layout is a major narrow-layout failure because the 3D model never appears; the page otherwise remains readable and responsive.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-23-784Z.jpeg",
+        "evidence/page-2026-11-27T19-21-13-072Z.jpeg",
+        "evidence/page-2026-11-27T19-22-25-663Z.jpeg"
+      ],
+      "reason": "The gold ring on a dark navy stage has a coherent, legible presentation with good lighting and a restrained status panel. The marker presentation is the obvious weakness: five distinct colors are difficult to appreciate due to clustering and occlusion.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

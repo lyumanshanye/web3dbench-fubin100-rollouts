@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Each Element</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Three-dimensional grid of generated buildings"></canvas>
+
+    <aside class="panel">
+      <header>
+        <div class="eyebrow">Geometry nodes · preview</div>
+        <h1>For Each Element</h1>
+        <p class="lede">Each selected face grows one deterministic building.</p>
+      </header>
+
+      <section class="summary" aria-live="polite">
+        <div class="stat">
+          <span id="selected-count" class="value">--</span>
+          <span class="label">selected faces</span>
+        </div>
+        <div class="stat">
+          <span id="building-count" class="value">--</span>
+          <span class="label">buildings</span>
+        </div>
+        <div class="stat">
+          <span class="value">12</span>
+          <span class="label">total faces</span>
+        </div>
+      </section>
+
+      <button id="invert" type="button">
+        <span>Invert selection</span>
+        <kbd>I</kbd>
+      </button>
+
+      <section class="editor">
+        <div class="section-head">
+          <h2>Input grid</h2>
+          <span>Top view</span>
+        </div>
+        <div id="face-grid" class="face-grid" role="group" aria-label="Face selection"></div>
+        <div class="legend">
+          <span><i class="on"></i> selected</span>
+          <span><i class="off"></i> skipped</span>
+        </div>
+      </section>
+
+      <section class="inspector">
+        <div class="section-head">
+          <h2>Element attributes</h2>
+          <span id="inspect-index">face 0</span>
+        </div>
+        <dl id="attributes"></dl>
+      </section>
+
+      <footer>Drag to orbit · Scroll to zoom · Right-drag to pan</footer>
+    </aside>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

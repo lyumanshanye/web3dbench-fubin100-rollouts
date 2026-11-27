@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Metallic Comparison Viewer from CompareMetallic GLB",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-01bec3132c70/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "gltf_samples",
   "seed_id": "CompareMetallic",
-  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareMetallic"
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareMetallic",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

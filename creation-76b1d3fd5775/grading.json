@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 87,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-07-057Z.jpeg",
+        "evidence/page-2026-11-27T19-20-22-253Z.jpeg",
+        "evidence/page-2026-11-27T19-21-17-748Z.jpeg",
+        "evidence/page-2026-11-27T19-21-29-686Z.jpeg"
+      ],
+      "reason": "Core flows work coherently: initial stack, blend controls, visibility, click sampling, merge equivalence, presets, and reset. The primary requested omission is the absent UI control for L3's optional layerMask toggle, preventing verification of the mask on/off flow.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-02-143Z.jpeg",
+        "evidence/page-2026-11-27T19-21-17-748Z.jpeg",
+        "evidence/page-2026-11-27T19-21-29-686Z.jpeg"
+      ],
+      "reason": "Visibility toggles, blend selection, queries, merge, presets, and reset are reliable and give clear numeric/visual feedback. The missing layerMask toggle is a local discoverability and feature issue; reset also leaves a stale merged-center readout until the next sample.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-07-057Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-281Z.jpeg",
+        "evidence/page-2026-11-27T19-22-14-659Z.jpeg"
+      ],
+      "reason": "The sphere reads as a coherent 3D object with rounded shading, depth, and procedural UV regions. Numeric multiply compositing is correct. Local visual defects remain: blocky UV noise and some jagged mask transitions, plus the mobile-to-desktop resize rendering oversized and clipped.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-05-272Z.jpeg",
+        "evidence/page-2026-11-27T19-22-14-659Z.jpeg",
+        "evidence/page-2026-11-27T19-22-45-219Z.jpeg"
+      ],
+      "reason": "Initial desktop, mobile stacked layout, reload, repeated toggles, merge/preset/reset, and networking were reliable with no console errors. A resize back from mobile to desktop caused an oversized 1408 px canvas and clipping until reload, a nonblocking but reproducible layout issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-07-057Z.jpeg",
+        "evidence/page-2026-11-27T19-21-17-748Z.jpeg",
+        "evidence/page-2026-11-27T19-22-36-960Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, and control hierarchy are coherent and match the procedural-surface study. The layer cards are readable and merge highlighting is clear. The large clipped resized state and blocky procedural bands are local visual weaknesses rather than a broken overall expression.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

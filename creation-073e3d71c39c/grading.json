@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 71,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-560Z.jpeg",
+        "evidence/page-2026-11-27T19-12-18-515Z.jpeg",
+        "evidence/page-2026-11-27T19-13-06-823Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered: STL load with derived bounds, normalization, getMeshStats, perspective framing, Frame/Reset, raycast picking with marker and overlay (point/face/distance), getLastPick, seed title, fixed 3-decimal numeric readouts, local-only assets. T03 fov read is unconfirmed but the framing is visibly compliant.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-18-515Z.jpeg",
+        "evidence/page-2026-11-27T19-12-36-738Z.jpeg",
+        "evidence/page-2026-11-27T19-13-06-823Z.jpeg"
+      ],
+      "reason": "Picking, clearing, Frame, Reset, orbit, pan and zoom all work reliably and repeat consistently; recovery flows and keyboard activation verified.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-560Z.jpeg",
+        "evidence/page-2026-11-27T19-12-29-068Z.jpeg",
+        "evidence/page-2026-11-27T19-13-01-385Z.jpeg"
+      ],
+      "reason": "Genuine 3D geometry with correct scale/centering, coherent depth and occlusion of bracket walls, bore and thru-holes, consistent lighting across orbit, pan and zoom.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-10-347Z.jpeg",
+        "evidence/page-2026-11-27T19-13-34-912Z.jpeg",
+        "evidence/page-2026-11-27T19-13-37-197Z.yml"
+      ],
+      "reason": "Reliable across desktop/mobile and reload with no console errors and all local resources 200; minor mobile overlay/title layout issues remain.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-560Z.jpeg",
+        "evidence/page-2026-11-27T19-13-10-347Z.jpeg"
+      ],
+      "reason": "Coherent dark technical styling with clear hierarchy and legible monospace numbers on desktop; mobile panel overlaps the mesh and header text is truncated, a local layout inconsistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

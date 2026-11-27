@@ -8,7 +8,67 @@
   "preview_url": "creation-5c8702f8c8a3/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 52.5,
+    "browser_calls": 126,
+    "end_to_end_Q_vlm": 52.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-52-948Z.jpeg",
+          "evidence/page-2026-11-27T19-18-30-240Z.jpeg",
+          "evidence/page-2026-11-27T19-20-01-531Z.jpeg"
+        ],
+        "reason": "Core flows (fixture stats, gyroid generation, save/restore, sliders, determinism) are delivered and numerically correct, but the primary control flow is broken for pointer users because the canvas overlays the panel, and camera framing rules (2.2L deflection on L change, reset to (0,0,22)) are not honored.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-23-358Z.jpeg",
+          "evidence/page-2026-11-27T19-20-24-215Z.jpeg",
+          "evidence/page-2026-11-27T19-20-34-533Z.jpeg"
+        ],
+        "reason": "Keyboard-driven interactions work and give meaningful feedback (HUD/point count, status messages, save/restore), and repeat is deterministic, but the advertised sliders and buttons cannot be operated with a pointer on desktop or mobile, and Reset does not fully recover the default view.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-161Z.jpeg",
+          "evidence/page-2026-11-27T19-18-04-701Z.jpeg",
+          "evidence/page-2026-11-27T19-21-07-512Z.jpeg"
+        ],
+        "reason": "The gyroid point cloud, cube bounds, color-by-sign and depth/parallax are spatially coherent and sampling is exactly correct, but the camera does not honor the specified 2.2L +Z deflection on L changes or the canonical reset viewpoint, so key framing spatial relations are violated.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-30-240Z.jpeg",
+          "evidence/page-2026-11-27T19-20-39-476Z.jpeg",
+          "evidence/page-2026-11-27T19-21-07-512Z.jpeg"
+        ],
+        "reason": "Repeated operations, boundary thresholds, reload and save/restore are stable with no crashes, and all assets load 200. However the canvas-overlay pointer interception is a major usability problem on both desktop and mobile, critically affecting normal operation of the controls.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-52-948Z.jpeg",
+          "evidence/page-2026-11-27T19-20-34-533Z.jpeg"
+        ],
+        "reason": "Coherent dark-themed composition, clear hierarchy, consistent blue/orange sign legend matching the point colors, legible typography on both viewports. No major visual defects, though styling is conventional and sparse.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "thingiverse",
   "seed_id": "1579000",
   "source_url": "https://www.thingiverse.com/thing:1579000",

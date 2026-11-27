@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 62,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-46-884Z.jpeg",
+        "evidence/page-2026-11-27T19-21-00-419Z.jpeg",
+        "evidence/page-2026-11-27T19-21-08-993Z.jpeg"
+      ],
+      "reason": "All core data-model, extrude, handle-type, tilt, curve, selection, logging and reset behaviors work coherently. Minor omission: exact 32-segments-per-span sampling and tilt interpolation across the ribbon were not directly observable, and mobile toolbar/layout polish is imperfect.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-18-865Z.jpeg",
+        "evidence/page-2026-11-27T19-21-50-620Z.jpeg",
+        "evidence/page-2026-11-27T19-21-08-993Z.jpeg"
+      ],
+      "reason": "Required and repeated flows (select, drag, extrude, cycle handles, tilt, reset) are reliable with status toasts and state updates. Local issues: no-selection extrude feedback only appears in the status line, and the mobile toolbar requires horizontal scrolling to reach controls.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-21-879Z.jpeg",
+        "evidence/page-2026-11-27T19-21-23-789Z.jpeg",
+        "evidence/page-2026-11-27T19-21-28-577Z.jpeg"
+      ],
+      "reason": "Shapes, scale and spatial relations serve the task: ribbon, spheres, handles and tilt normals are consistent on the Z=0 plane across three camera views, with correct depth and occlusion.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-34-774Z.jpeg",
+        "evidence/page-2026-11-27T19-21-55-018Z.jpeg"
+      ],
+      "reason": "Reloads, repeated operations and reset were stable with no console errors. Local nonblocking issue: narrow-viewport toolbar overflow and canvas framing clip the curve.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-17-109Z.jpeg",
+        "evidence/page-2026-11-27T19-21-34-774Z.jpeg"
+      ],
+      "reason": "Composition, typography, color coding and 3D form a coherent expression on desktop, with a clear legend and stats panel. On mobile the off-screen toolbar and clipped curve endpoints reduce polish.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

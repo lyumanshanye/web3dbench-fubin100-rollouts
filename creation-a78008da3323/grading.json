@@ -1,0 +1,66 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 78,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-37-038Z.jpeg",
+        "evidence/page-2026-11-27T19-15-16-134Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-720Z.jpeg",
+        "evidence/page-2026-11-27T19-16-26-902Z.jpeg"
+      ],
+      "reason": "All stated functional requirements were delivered and observed: measurement/normalization APIs, cell placement, selection, Q/E yaw, persistence and auto-load, clearing, camera framing/orbit/zoom, and log_stat. No substantive requested flow was found missing.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-30-214Z.jpeg",
+        "evidence/page-2026-11-27T19-14-37-038Z.jpeg",
+        "evidence/page-2026-11-27T19-15-16-134Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-720Z.jpeg"
+      ],
+      "reason": "Placement, copy selection, repeat yaw changes, direction reversal, save, startup restore, add-after-load, clear, and empty-load recovery were all reliable. Feedback through counts, labels, highlights, and toasts made state changes clear.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-22-180Z.jpeg",
+        "evidence/page-2026-11-27T19-14-44-804Z.jpeg",
+        "evidence/page-2026-11-27T19-14-54-587Z.jpeg",
+        "evidence/page-2026-11-27T19-15-37-613Z.jpeg"
+      ],
+      "reason": "Model shapes, scale, ground contact, perspective depth, yaw, occlusion, shadows, and grid-cell positioning were consistent across initial, orbit, and zoomed views. The measured bounds and uniform normalization were coherent with the visible model.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-16-134Z.jpeg",
+        "evidence/page-2026-11-27T19-16-08-422Z.jpeg",
+        "evidence/page-2026-11-27T19-16-41-719Z.jpeg",
+        "evidence/page-2026-11-27T19-16-51-064Z.jpeg"
+      ],
+      "reason": "Desktop and mobile reloads recovered saved layouts, repeated flows did not crash or lose state, and the GLB plus core scripts loaded successfully. The mobile panel overlap and mobile default/zoomed framing are nonblocking but conspicuous layout and camera-framing issues. The initial favicon 404 was harmless.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-22-180Z.jpeg",
+        "evidence/page-2026-11-27T19-15-37-613Z.jpeg",
+        "evidence/page-2026-11-27T19-16-08-422Z.jpeg"
+      ],
+      "reason": "Desktop typography, neutral palette, wood material, shadows, and selection accents form a coherent restrained presentation. Local defects remain: the model is very small at the wide default framing, and the mobile panel overlaps the heading and instruction text.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

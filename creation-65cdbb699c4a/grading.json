@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 81.2,
+  "browser_calls": 122,
+  "end_to_end_Q_vlm": 81.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-58-382Z.jpeg",
+        "evidence/page-2026-11-27T19-14-03-413Z.jpeg",
+        "evidence/page-2026-11-27T19-17-51-829Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered coherently: live alignment and spacing, artboards, layer reordering with Z depth, stamps with soft blending and a sub-1.0 peak, orbiting, reset, and console stats. The UI does not expose choosing an exact stamp point, and wide line spacing can overhang the fixed plaque.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-35-699Z.jpeg",
+        "evidence/page-2026-11-27T19-15-30-235Z.jpeg",
+        "evidence/page-2026-11-27T19-17-51-829Z.jpeg"
+      ],
+      "reason": "Desktop controls, sequences, and recovery work, including artboard changes, spacing, layers, orbit, stamps, Clear stamps, and reset. Stamp placement is not visibly controllable, and one reset preserved a slightly altered camera angle.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-03-413Z.jpeg",
+        "evidence/page-2026-11-27T19-16-09-327Z.jpeg",
+        "evidence/page-2026-11-27T19-14-18-629Z.jpeg"
+      ],
+      "reason": "The plaque, extruded glyphs, stacked layers, and orbit views are coherent, and alignment and character-spacing contracts pass. Local defects remain: line spacing can push text beyond the plaque, and layer Z offsets use nonzero values rather than the exact 0.00/0.02/0.04 assignments in the rubric.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-16-42-079Z.jpeg",
+        "evidence/page-2026-11-27T19-16-29-039Z.jpeg",
+        "evidence/page-2026-11-27T19-17-51-829Z.jpeg"
+      ],
+      "reason": "Desktop operations, repeated stamping, Clear stamps, reset, and reload remained reliable with no console errors or failed resources. The 390x844 layout has a nonblocking but material narrow-layout problem: the layer/stamp panel is hidden and the 3D canvas compressed to 160px.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-58-382Z.jpeg",
+        "evidence/page-2026-11-27T19-14-49-782Z.jpeg",
+        "evidence/page-2026-11-27T19-16-15-981Z.jpeg"
+      ],
+      "reason": "Desktop composition, warm letter material, plaque framing, typography, and controls form a coherent technical playground. The narrow layout loses the layer/stamp controls and heavily compresses the scene, weakening visual completeness.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 19
+}

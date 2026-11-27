@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 72.5,
+  "browser_calls": 72,
+  "end_to_end_Q_vlm": 72.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-18-22-377Z.jpeg",
+        "evidence/page-2026-11-27T19-18-40-055Z.jpeg",
+        "evidence/page-2026-11-27T19-19-48-582Z.jpeg"
+      ],
+      "reason": "Core requested flows and all declared numeric/camera/skybox contracts were delivered and verified. Minor omissions are visual: the skybox colors are not visibly flat 1x1-style faces, and the background composition leaves large black bands/regions.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-18-56-958Z.jpeg",
+        "evidence/page-2026-11-27T19-19-13-916Z.jpeg",
+        "evidence/page-2026-11-27T19-20-15-084Z.jpeg",
+        "evidence/page-2026-11-27T19-19-59-711Z.jpeg"
+      ],
+      "reason": "Drag, repeated drags, wheel zoom, both boundary canvas sizes, and reload are reliable and produce meaningful scene/state feedback. There is no reset control; recovery is only via reload. Mobile scene feedback is present but visually difficult to interpret.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-18-56-958Z.jpeg",
+        "evidence/page-2026-11-27T19-19-25-514Z.jpeg",
+        "evidence/page-2026-11-27T19-19-48-582Z.jpeg"
+      ],
+      "reason": "Geometry and parallax are coherent across views: the plane sits behind the camera subject, the skybox encloses the orbit path, and camera distance stays 3. Local material/framing defects remain: oversize black plane regions and blurred color fields instead of crisp faces.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-59-711Z.jpeg",
+        "evidence/page-2026-11-27T19-20-05-601Z.jpeg",
+        "evidence/page-2026-11-27T19-20-15-084Z.jpeg"
+      ],
+      "reason": "The page loaded, rendered, resized, and reloaded reliably with no console errors and all local resources returning 200. Narrow layout stays within viewport, though its scene remains mostly black and difficult to read; no keyboard focus target exists on this non-keyboard-controlled page.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-18-22-377Z.jpeg",
+        "evidence/page-2026-11-27T19-18-44-522Z.jpeg",
+        "evidence/page-2026-11-27T19-19-25-514Z.jpeg",
+        "evidence/page-2026-11-27T19-20-05-601Z.jpeg"
+      ],
+      "reason": "The initial desktop background image is readable and the small neutral readout is legible. Composition becomes inconsistent after zoom and in portrait: large pure-black bands dominate, the plane is visibly clipped, and skybox color continuity is soft rather than sharp flat-face coloring.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

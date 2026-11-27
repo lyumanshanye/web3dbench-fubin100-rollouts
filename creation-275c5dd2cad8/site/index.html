@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wooden Crate Stack</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      body {
+        background: radial-gradient(circle at 50% 35%, #e6e0d6 0%, #b6afa4 100%);
+        font-family: "Trebuchet MS", sans-serif;
+      }
+      canvas { display: block; outline: none; }
+      #hud {
+        position: fixed; top: 22px; left: 24px; padding: 14px 18px;
+        color: #29251f; background: rgba(250, 247, 240, 0.78);
+        border: 1px solid rgba(50, 40, 28, 0.16); border-radius: 10px;
+        backdrop-filter: blur(10px); pointer-events: none;
+      }
+      h1 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 23px; font-weight: normal; }
+      p { margin: 0; color: #655d52; font-size: 12px; letter-spacing: 0.02em; }
+      #loading {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        color: #4b443a; font-family: Georgia, serif; font-size: 19px;
+        background: #d9d3c9; transition: opacity 0.35s ease;
+      }
+      #loading.hidden { opacity: 0; pointer-events: none; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="hud">
+      <h1>Crate study</h1>
+      <p>Click a crate to highlight · drag to orbit</p>
+    </div>
+    <div id="loading">Measuring crate…</div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

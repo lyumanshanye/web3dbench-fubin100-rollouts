@@ -8,7 +8,70 @@
   "preview_url": "creation-9539e58c23a1/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 90.0,
+    "browser_calls": 95,
+    "end_to_end_Q_vlm": 90.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-48-882Z.jpeg",
+          "evidence/page-2026-11-27T19-12-01-559Z.jpeg",
+          "evidence/page-2026-11-27T19-13-29-785Z.jpeg",
+          "evidence/page-2026-11-27T19-14-31-179Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered coherently: procedural mesh, exact flare formula verified at base and top, proportional clamped handle drag, synced numeric inputs with clamping, delete preserving deformation, log_stat schema, and bounds-derived OrbitControls camera.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-29-785Z.jpeg",
+          "evidence/page-2026-11-27T19-14-08-651Z.jpeg",
+          "evidence/page-2026-11-27T19-14-56-580Z.jpeg"
+        ],
+        "reason": "Drag, inputs, sliders, clamping and deletion are reliable and repeated; live feedback is clear. Minor issues: the flarenHandle gizmo itself is not keyboard-operable or focusable, and on the mobile layout the Delete control sits below an unscrollable fold.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-48-882Z.jpeg",
+          "evidence/page-2026-11-27T19-12-19-368Z.jpeg",
+          "evidence/page-2026-11-27T19-12-28-011Z.jpeg",
+          "evidence/page-2026-11-27T19-14-31-179Z.jpeg"
+        ],
+        "reason": "Geometry, scale, depth, occlusion, lighting and shadow are consistent across four camera views; the deformation contract holds numerically (base 1.0, top 1+flareAmount) and visually.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-47-333Z.jpeg",
+          "evidence/page-2026-11-27T19-14-56-580Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-510Z.jpeg"
+        ],
+        "reason": "Desktop loads, reloads and repeats reliably with no runtime errors (only deprecation warnings and a favicon 404); the 390x844 layout hides lower controls behind a non-scrollable overflow, and the declared 5174 endpoint is not served.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-36-891Z.jpeg",
+          "evidence/page-2026-11-27T19-13-05-381Z.jpeg",
+          "evidence/page-2026-11-27T19-14-56-580Z.jpeg"
+        ],
+        "reason": "Coherent dark-studio expression with strong hierarchy and readable controls; local defects are the dense-mesh shimmer/moire at grazing angles and the cramped mobile panel stacking over the scene.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
   "source": "maya",
   "seed_id": "GUID-9DF10225-79CF-4978-BABA-D580B003B6E9",
   "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-CharacterAnimation/files/GUID-9DF10225-79CF-4978-BABA-D580B003B6E9.htm",

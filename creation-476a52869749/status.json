@@ -8,7 +8,67 @@
   "preview_url": "creation-476a52869749/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 35,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-24-436Z.jpeg",
+          "evidence/page-2026-11-27T19-13-43-586Z.jpeg",
+          "evidence/page-2026-11-27T19-14-08-094Z.jpeg"
+        ],
+        "reason": "All stated requirements were exercised successfully: fixture-derived closed square profile, transformed extrusion, exact bounding bounds, bounds-framed orbit view with grid, depth slider, exposed APIs, and synchronized readout.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-43-586Z.jpeg",
+          "evidence/page-2026-11-27T19-13-50-411Z.jpeg",
+          "evidence/page-2026-11-27T19-14-26-428Z.jpeg"
+        ],
+        "reason": "Slider clicks, Home/End boundaries, arrow-key stepping, orbit, API depth setting, and reload were all reliable. Geometry and readout updated immediately and consistently.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-24-436Z.jpeg",
+          "evidence/page-2026-11-27T19-13-32-030Z.jpeg",
+          "evidence/page-2026-11-27T19-13-35-668Z.jpeg",
+          "evidence/page-2026-11-27T19-14-08-094Z.jpeg"
+        ],
+        "reason": "The box has consistent scale, orientation, depth, occlusion, and shading across three orbit views and extrusion depths. Runtime bounds match the specified world-space box.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-11-078Z.jpeg",
+          "evidence/page-2026-11-27T19-14-26-428Z.jpeg"
+        ],
+        "reason": "Desktop, mobile, repeated depth changes, keyboard boundaries, and reload all worked without crashes or missing resources. Console had zero errors and all runtime requests returned 200.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-24-436Z.jpeg",
+          "evidence/page-2026-11-27T19-14-11-078Z.jpeg"
+        ],
+        "reason": "Desktop presentation is cohesive and readable, with clear hierarchy and purposeful lighting. On mobile, the large overlay obscures the central portion of the solid, a local composition defect.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "deepcad",
   "seed_id": "00527562",
   "source_url": "https://github.com/rundiwu/DeepCAD",

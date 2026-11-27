@@ -8,7 +8,68 @@
   "preview_url": "creation-6d631b4587f0/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "invalid",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 52.5,
+    "browser_calls": 71,
+    "end_to_end_Q_vlm": 52.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-34-045Z.jpeg",
+          "evidence/page-2026-11-27T19-16-34-634Z.jpeg",
+          "evidence/page-2026-11-27T19-17-11-356Z.jpeg"
+        ],
+        "reason": "Core loading, normalization logging, six-item display, selection, and a Reset button exist, but major requested behavior is missing or unreliable: selection reports center coordinates, Reset cannot reliably restore the camera, and the upright presentation does not implement the required up-axis mapping implied by the measured bounds.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-34-045Z.jpeg",
+          "evidence/page-2026-11-27T19-16-34-634Z.jpeg",
+          "evidence/page-2026-11-27T19-17-11-356Z.jpeg"
+        ],
+        "reason": "Selecting via raycaster, highlight tint, empty-space clearing, repeated selection, and Reset logging work. The required recovery flow is broken because camera reset is unreliable, and selection deliberately logs center coordinates with y=0 rather than the model's actual world position.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-00-090Z.jpeg",
+          "evidence/page-2026-11-27T19-16-14-438Z.jpeg",
+          "evidence/page-2026-11-27T19-16-22-881Z.jpeg"
+        ],
+        "reason": "The initialized view reads as six spaced framed panels with real perspective, but the source's very small depth is not mapped correctly and the panels are stood upright on one plane, visually closing depth gaps and forming a flat wall rather than a clearly distinct 3×2 grid. Camera rotation does produce coherent parallax and occlusion.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-56-671Z.jpeg",
+          "evidence/page-2026-11-27T19-17-11-356Z.jpeg",
+          "evidence/page-2026-11-27T19-17-32-376Z.jpeg"
+        ],
+        "reason": "The initial view and reload load reliably with no console errors or failed resources, but the tested mobile layout loses side items and hides much of the lower row behind the log, and repeated camera Reset fails to restore the initial view.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-00-090Z.jpeg",
+          "evidence/page-2026-11-27T19-14-34-045Z.jpeg",
+          "evidence/page-2026-11-27T19-14-56-671Z.jpeg"
+        ],
+        "reason": "Desktop composition is coherent and the model, frame materials, lighting, shadows, and highlight are legible. Lower-log overlap and weak mobile framing are noticeable local defects rather than a loss of readability.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
   "source": "abo",
   "seed_id": "B073P1JGP2",
   "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/2/B073P1JGP2.glb",

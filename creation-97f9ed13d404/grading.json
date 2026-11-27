@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 27,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-51-516Z.jpeg",
+        "evidence/page-2026-11-27T19-23-21-308Z.jpeg"
+      ],
+      "reason": "All core requirements delivered coherently (paving, textures, kerbs, clamped props, deterministic log_stat); minor omission: north/south kerbs overrun corners to 24.8 m causing overlapping corner volumes, and exact camera parameters were not independently verifiable.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-11-578Z.jpeg",
+        "evidence/page-2026-11-27T19-23-21-308Z.jpeg"
+      ],
+      "reason": "Orbit drag and wheel zoom work reliably across desktop and repeat use, with reload restoring state; discoverability is limited since there are no on-screen hints that the scene is orbitable, but the brief required no HUD.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-51-516Z.jpeg",
+        "evidence/page-2026-11-27T19-23-11-578Z.jpeg",
+        "evidence/page-2026-11-27T19-23-21-308Z.jpeg"
+      ],
+      "reason": "Key views are coherent: correct scale, ground contact, kerb height, prop placement and clamped prop near the border, with believable perspective and occlusion. Local defect is the double-thick overlapping kerb corners.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-51-516Z.jpeg",
+        "evidence/page-2026-11-27T19-23-24-467Z.jpeg",
+        "evidence/page-2026-11-27T19-23-29-807Z.jpeg"
+      ],
+      "reason": "All standard and repeat checks were stable: no console errors, all assets 200, deterministic reload, consistent desktop and mobile rendering, and responsive repeated orbit/zoom.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-51-516Z.jpeg",
+        "evidence/page-2026-11-27T19-23-21-308Z.jpeg"
+      ],
+      "reason": "Readable basic style with a good cobblestone material, but composition and color are plain: flat gray-blue background, untextured kerbs, uniform beige props and no visual hierarchy beyond the scene itself.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 5
+}

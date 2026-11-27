@@ -1,0 +1,13 @@
+{
+  "name": "drill-press-workshop-rig",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Three.js drill press workshop rig viewer",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

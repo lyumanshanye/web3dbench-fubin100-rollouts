@@ -8,7 +8,68 @@
   "preview_url": "creation-f789c34abff4/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 56,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-57-289Z.jpeg",
+          "evidence/page-2026-11-27T19-11-20-139Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-111Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered coherently: bundled GLB only, measured bounding-box framing, auto Y-axis turntable, pause/resume by button and key without reset, paused-angle scrub slider, and width/height/depth readout, with zero external network calls.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-12-764Z.jpeg",
+          "evidence/page-2026-11-27T19-12-26-524Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-111Z.jpeg"
+        ],
+        "reason": "Sequences and recovery are reliable: pause holds, resume continues, slider scrub and keyboard control work, orbit/zoom respond, reload recovers. Minor nuance: Space is ignored while the slider is focused.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-57-289Z.jpeg",
+          "evidence/page-2026-11-27T19-11-47-505Z.jpeg",
+          "evidence/page-2026-11-27T19-12-34-840Z.jpeg"
+        ],
+        "reason": "Model is centered and fully framed at desktop and mobile, correct box proportions and depth, believable lighting and soft shadow, orbit and zoom reveal coherent spatial relations across all views. Only local material note: back/side faces are untextured due to single-sided albedo.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-58-694Z.jpeg",
+          "evidence/page-2026-11-27T19-12-18-019Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-111Z.jpeg"
+        ],
+        "reason": "All resources loaded (200), no console errors or warnings, desktop and mobile layouts both readable with controls in view, and repeated pause/resume, scrub and reload were stable.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-57-289Z.jpeg",
+          "evidence/page-2026-11-27T19-11-20-139Z.jpeg",
+          "evidence/page-2026-11-27T19-11-58-694Z.jpeg"
+        ],
+        "reason": "Composition, type, color and 3D form are a coherent studio aesthetic. Minor local defects: the measured-size panel overlaps the model on mobile, and the model's back window appears as a flat white/blue slab against an otherwise detailed front.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "abo",
   "seed_id": "B077PR596W",
   "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/W/B077PR596W.glb",

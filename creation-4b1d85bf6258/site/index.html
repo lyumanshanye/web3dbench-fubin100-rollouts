@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAD Part Viewer</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-4b1d85bf6258/site/assets/index-MFBvxZfg.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-4b1d85bf6258/site/assets/index-DmDbYjyx.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Interactive 3D view of the CAD part"></canvas>
+      <header class="title-panel">
+        <p class="eyebrow">CAD RECORD</p>
+        <h1>Extruded profile</h1>
+        <p id="source">Loading fixture…</p>
+      </header>
+      <section class="hud" aria-live="polite">
+        <div class="hud-block">
+          <span class="hud-label">Bounding box</span>
+          <strong id="bounds">—</strong>
+          <span id="units" class="hud-note">inches</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">Features</span>
+          <span id="features" class="hud-note">—</span>
+        </div>
+        <button id="reset-view" type="button">Reset view</button>
+      </section>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch solid"></i>Extruded solid</span>
+        <span><i class="swatch plane"></i>Empty sketch plane</span>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+    </main>
+  </body>
+</html>

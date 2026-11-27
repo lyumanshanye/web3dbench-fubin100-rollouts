@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procedural Cutout Shading</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-3fc96853cd38/site/assets/index-iof6AJTs.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-3fc96853cd38/site/assets/index-B3Z81Mqa.css">
+  </head>
+  <body>
+    <main>
+      <div id="viewport"></div>
+      <aside class="panel">
+        <p class="eyebrow">Marmoset-style</p>
+        <h1>Cutout Shading</h1>
+        <p class="description">
+          A procedural mask evaluated per fragment. Drag to orbit, scroll to zoom, click to pick.
+        </p>
+
+        <div class="field">
+          <label for="channel">Channel</label>
+          <div class="segmented" id="channel" role="radiogroup" aria-label="Channel">
+            <button type="button" role="radio" data-channel="R" aria-checked="true" class="active">R</button>
+            <button type="button" role="radio" data-channel="G" aria-checked="false">G</button>
+            <button type="button" role="radio" data-channel="B" aria-checked="false">B</button>
+            <button type="button" role="radio" data-channel="A" aria-checked="false">A</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="alpha">Alpha</label>
+            <output id="alpha-value" for="alpha">1.00</output>
+          </div>
+          <input id="alpha" type="range" min="0" max="1" step="0.01" value="1" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="threshold">Threshold</label>
+            <output id="threshold-value" for="threshold">0.50</output>
+          </div>
+          <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.5" />
+        </div>
+
+        <section class="readouts" aria-live="polite">
+          <div>
+            <span>Visible fraction (128 × 128)</span>
+            <strong id="fraction">—</strong>
+          </div>
+          <div>
+            <span>Last hit</span>
+            <strong id="hit">No pick yet</strong>
+          </div>
+        </section>
+
+        <p class="rule">
+          Visible when <code>uAlpha × channel ≥ uThreshold</code>
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type Foundry · Blender-style text</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b1119'/><text x='7' y='24' font-size='22' font-family='serif' fill='%23ffc966'>T</text></svg>" />
+  <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-e8d4a9033acf/site/assets/index-sIwyFb8J.js"></script>
+  <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-e8d4a9033acf/site/assets/index-Z9Xg5TxW.css">
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="viewport" aria-label="Interactive 3D text viewport"></canvas>
+    <div class="brand"><span class="brand-mark">T</span><div><strong>TYPE FOUNDRY</strong><small>vector glyph laboratory</small></div></div>
+    <div class="hint">drag to orbit · scroll to zoom</div>
+    <div id="webgl-error" class="hidden">WebGL is unavailable in this browser.</div>
+    <div class="statusbar">
+      <span class="status-chip"><i></i> LIVE 3D</span>
+      <code id="state-readout"></code>
+    </div>
+  </div>
+
+  <aside id="panel">
+    <header class="panel-head">
+      <div><p class="eyebrow">INSPECTOR</p><h1>Text Geometry</h1></div>
+      <button id="toggle-panel" class="icon-btn" title="Collapse panel" aria-label="Collapse panel">↔</button>
+    </header>
+
+    <div class="scroll">
+      <section class="group">
+        <div class="group-title"><span>Content</span><span id="fill-status" class="badge">fill valid</span></div>
+        <label class="field">String
+          <input id="text-input" type="text" value="ABC AB. CAB" spellcheck="false" maxlength="240" />
+        </label>
+        <label class="check"><input id="figure-eight" type="checkbox" /> Self-intersecting figure-eight test</label>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><span>Geometry</span><small>Blender text</small></div>
+        <label class="range-field">
+          <span><span>Extrude</span><output id="extrude-out">0.10</output></span>
+          <input id="extrude" type="range" min="0" max="0.5" step="0.005" value="0.1">
+          <small><span>0</span><span>0.5</span></small>
+        </label>
+        <label class="range-field">
+          <span><span>Offset</span><output id="offset-out">0.00</output></span>
+          <input id="offset" type="range" min="-0.1" max="0.1" step="0.002" value="0">
+          <small><span>−0.1</span><span>+0.1</span></small>
+        </label>
+        <label class="field">Fill solver
+          <select id="solver">
+            <option value="delaunay">Delaunay / ear-clip</option>
+            <option value="scanline">Scanline</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><span>Spacing</span><small>0.5 — 2.0</small></div>
+        <label class="range-field compact"><span><span>Characters</span><output id="spacing-char-out">1.00</output></span><input id="spacing-char" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+        <label class="range-field compact"><span><span>Words</span><output id="spacing-word-out">1.00</output></span><input id="spacing-word" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+        <label class="range-field compact"><span><span>Lines</span><output id="spacing-line-out">1.00</output></span><input id="spacing-line" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+      </section>
+
+      <section class="group two-col">
+        <label class="field">Align
+          <select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+        </label>
+        <label class="field">Overflow
+          <select id="overflow"><option value="overflow">Overflow</option><option value="scale">Scale</option><option value="truncate">Truncate</option></select>
+        </label>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><span>Text boxes</span><span class="mini-actions"><button id="remove-box" class="icon-btn" title="Remove last box">−</button><button id="add-box" class="icon-btn" title="Add box">+</button></span></div>
+        <div class="box-head"><span>#</span><span>x</span><span>y</span><span>width</span><span>height</span></div>
+        <div id="box-editor"></div>
+        <p class="note">Boxes flow in list order: x · y · width · height</p>
+        <p id="truncate-warning" class="warning hidden">Text is truncated because the final box is full.</p>
+      </section>
+    </div>
+
+    <footer class="panel-foot">
+      <button id="fit-view" class="secondary">Frame view</button>
+      <button id="reset" class="primary">Reset all</button>
+    </footer>
+  </aside>
+
+</body>
+</html>

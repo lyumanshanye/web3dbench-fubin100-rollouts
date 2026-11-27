@@ -8,7 +8,70 @@
   "preview_url": "creation-432ca2a1fcb1/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 39,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-32-433Z.jpeg",
+          "evidence/page-2026-11-27T19-20-47-675Z.jpeg",
+          "evidence/page-2026-11-27T19-20-57-793Z.jpeg",
+          "evidence/page-2026-11-27T19-21-19-870Z.jpeg"
+        ],
+        "reason": "All requested user-facing flows are present: the procedural yard renders, hopper selection works, R resets, and log_stat has the required shape. Some hidden geometric contracts could not be verified from the page, and narrow-viewport picking is imperfect.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-47-675Z.jpeg",
+          "evidence/page-2026-11-27T19-21-11-268Z.jpeg",
+          "evidence/page-2026-11-27T19-20-57-793Z.jpeg",
+          "evidence/page-2026-11-27T19-21-38-409Z.jpeg"
+        ],
+        "reason": "Primary selection, reselection, and keyboard reset work with clear visual and textual feedback. On mobile, center taps are unresponsive while edge taps select, creating a local discoverability issue.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-32-433Z.jpeg",
+          "evidence/page-2026-11-27T19-21-11-268Z.jpeg",
+          "evidence/page-2026-11-27T19-21-19-870Z.jpeg"
+        ],
+        "reason": "Key views are coherent: hoppers align along track A, tracks recede correctly, trees and background establish depth, and shadows ground the structures. Exact rail, sleeper, and hopper measurements remain unverified; the road is not clearly discernible.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-32-433Z.jpeg",
+          "evidence/page-2026-11-27T19-22-03-288Z.jpeg",
+          "evidence/page-2026-11-27T19-22-15-260Z.jpeg"
+        ],
+        "reason": "Tested reloads were clean at both viewports; all required resources loaded successfully, with no console errors or warnings, and repeated selection/reset remained stable on desktop.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-32-433Z.jpeg",
+          "evidence/page-2026-11-27T19-20-47-675Z.jpeg",
+          "evidence/page-2026-11-27T19-21-19-870Z.jpeg"
+        ],
+        "reason": "A coherent minimal winter aesthetic, good composition, legible overlay, and purposeful blue selection state. Simplified terrain and indistinct road lighting prevent the highest spatial-visual confidence.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 7
+  },
   "source": "polyhaven_hdris",
   "seed_id": "abandoned_hopper_terminal_01",
   "source_url": "https://polyhaven.com/a/abandoned_hopper_terminal_01",

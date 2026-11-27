@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 38,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-55-252Z.jpeg",
+        "evidence/page-2026-11-27T19-12-32-155Z.jpeg"
+      ],
+      "reason": "Loading/measurement, normalization state, middle-shelf placement, raycast selection, log_stat/goto_shelf, orbit controls and basic lighting all work. Specific omissions: only two horizontal shelf boards render (the Y=0.0 shelf is missing, so shelf 0 is unclickable), and a continuous back panel is not produced, contradicting the specified three shelves and back panel.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-19-711Z.jpeg",
+        "evidence/page-2026-11-27T19-12-24-916Z.jpeg",
+        "evidence/page-2026-11-27T19-12-55-252Z.jpeg"
+      ],
+      "reason": "Click and programmatic selection work reliably, with correct highlight/revert and repeated switching; reload recovers initial state. Local issues: shelf 0 cannot be selected by clicking (no geometry), no keyboard or visible reset controls, and no visible state readout besides color.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-09-132Z.jpeg",
+        "evidence/page-2026-11-27T19-12-39-410Z.jpeg",
+        "evidence/page-2026-11-27T19-12-59-703Z.jpeg"
+      ],
+      "reason": "Measured bounds, normalization, item seating and interior containment are correct, and depth/occlusion read correctly when orbiting. Local defects: missing bottom shelf board and absent/illegible back panel leave the unit spatially incomplete, and the mobile camera crops the framing.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-59-703Z.jpeg",
+        "evidence/page-2026-11-27T19-13-05-832Z.jpeg"
+      ],
+      "reason": "No console errors, all resources 200, reload and repeated selection stable. Nonblocking local issues: mobile framing crops the shelf, hidden loading overlay text lingers in the accessibility tree, and the missing bottom shelf breaks a boundary selection.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-09-132Z.jpeg",
+        "evidence/page-2026-11-27T19-12-19-711Z.jpeg"
+      ],
+      "reason": "Coherent, clean composition: neutral background, soft lighting, clear teal selection contrast, subtle hint pill. Materials are plain and the interior presents as an empty shell lacking a back panel, limiting depth cues.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

@@ -8,7 +8,66 @@
   "preview_url": "creation-09a99229e02d/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 88.8,
+    "browser_calls": 100,
+    "end_to_end_Q_vlm": 88.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-33-614Z.jpeg",
+          "evidence/page-2026-11-27T19-16-48-786Z.jpeg",
+          "evidence/page-2026-11-27T19-18-38-533Z.jpeg"
+        ],
+        "reason": "All visible requirements are delivered coherently (field grid, counts, stalk clusters, 6 bales, camera/reset, picking, stats). Minor verifiability gap: exact HDR EquirectangularReflectionMapping flags and deterministic seed-1337 bale selection could not be read from the page.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-08-779Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-505Z.jpeg",
+          "evidence/page-2026-11-27T19-15-38-924Z.jpeg"
+        ],
+        "reason": "Picking, highlight, log_pick, stat display and Reset view all work and repeat across desktop/mobile. Local issue: individual thin stalks are hard to hit at the default framing (several miss clicks), only reliably pickable after zooming in.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-33-614Z.jpeg",
+          "evidence/page-2026-11-27T19-15-50-285Z.jpeg",
+          "evidence/page-2026-11-27T19-16-33-573Z.jpeg"
+        ],
+        "reason": "Geometry is internally consistent: flat ground at y=0, thin stalks standing upright in 0.5-spaced 3x3 lattices, bales lying on their side along X resting on the stubble row, correct occlusion/shadows, and stable depth across overview, orbit and close-up views.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-14-485Z.jpeg",
+          "evidence/page-2026-11-27T19-17-24-591Z.jpeg"
+        ],
+        "reason": "Clean load and reload on desktop and mobile, no console errors or warnings, all resources 200 OK, OrbitControls zoom/orbit and Reset view reliable across repeated runs.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-33-614Z.jpeg",
+          "evidence/page-2026-11-27T19-16-48-786Z.jpeg"
+        ],
+        "reason": "Composition, typography and 3D form work together: warm harvest palette, clean translucent HUD, crisp shadowed bales, photoreal HDR backdrop; highlight states (white emissive) clearly communicate selection.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 15
+  },
   "source": "polyhaven_hdris",
   "seed_id": "harvest",
   "source_url": "https://polyhaven.com/a/harvest",

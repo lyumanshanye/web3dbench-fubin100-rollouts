@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 77.5,
+  "browser_calls": 44,
+  "end_to_end_Q_vlm": 77.5,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+        "evidence/page-2026-11-27T19-22-52-945Z.jpeg",
+        "evidence/page-2026-11-27T19-23-24-226Z.jpeg"
+      ],
+      "reason": "The core inspector flow is delivered coherently, including measured bounds, picking, bounded orbit/zoom, logging, and reset. The specific minor requested omission is the incorrect Box3 bounding-sphere distance computation.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+        "evidence/page-2026-11-27T19-22-52-945Z.jpeg",
+        "evidence/page-2026-11-27T19-22-59-052Z.jpeg",
+        "evidence/page-2026-11-27T19-23-24-226Z.jpeg"
+      ],
+      "reason": "Advertised interactions are discoverable and reliable in repeated sequences: orbit, zoom boundaries, accurate pick feedback, empty-space clearing, reset via visible button, and recovery on reload.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+        "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+        "evidence/page-2026-11-27T19-23-09-249Z.jpeg"
+      ],
+      "reason": "Geometry-derived bounds and camera aim are correct, while orbiting reveals coherent depth and occlusion. The required camera framing distance is materially too short, and the initial view plus dark material obscure much of the frame.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-27-532Z.jpeg",
+        "evidence/page-2026-11-27T19-23-49-982Z.jpeg"
+      ],
+      "reason": "Desktop and mobile views render reliably, the button remains the only visible lower control, keyboard focus works, reload succeeds, and no console errors or failed resources were observed. The horizontal mobile clipping is a local layout issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+        "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+        "evidence/page-2026-11-27T19-23-27-532Z.jpeg"
+      ],
+      "reason": "The sparse inspector UI is readable and composition is clean, but the black frame nearly merges into the dark background, lighting fails to reveal the model's internal structure, and the mobile default view clips the object.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

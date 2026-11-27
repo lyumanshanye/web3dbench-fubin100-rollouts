@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17130e" />
+    <title>Amber Specimen — Interactive Viewer</title>
+    <link rel="icon" href="/web3dbench-fubin100-rollouts/creation-2483727c1ad1/site/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-2483727c1ad1/site/assets/index-DCsC6WIs.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-2483727c1ad1/site/assets/index-B8KV17cn.css">
+  </head>
+  <body>
+    <main id="viewer" aria-label="Interactive three-dimensional amber specimen viewer">
+      <div class="backdrop" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="etching etching--one"></div>
+        <div class="etching etching--two"></div>
+      </div>
+      <div id="canvas-host"></div>
+      <header class="masthead">
+        <p class="eyebrow">Natural history · specimen 02</p>
+        <h1>Included <em>in amber</em></h1>
+        <p class="subtitle">A mosquito suspended in fossilized resin.<br />Drag to orbit · scroll to zoom</p>
+      </header>
+
+      <aside class="panel" aria-label="Material and display controls">
+        <div class="panel-heading">
+          <span>Inspection</span>
+          <span class="live-dot"><i></i> live</span>
+        </div>
+
+        <div class="controls">
+          <label class="control" for="transmission">
+            <span class="control-label">Transmission</span>
+            <output id="transmission-value" for="transmission">0.90</output>
+            <input id="transmission" type="range" min="0" max="1" step="0.01" value="0.9" />
+          </label>
+          <label class="control" for="ior">
+            <span class="control-label">Index of refraction</span>
+            <output id="ior-value" for="ior">1.50</output>
+            <input id="ior" type="range" min="1" max="2.5" step="0.01" value="1.5" />
+          </label>
+          <label class="control" for="thickness">
+            <span class="control-label">Volume thickness</span>
+            <output id="thickness-value" for="thickness">0.50</output>
+            <input id="thickness" type="range" min="0" max="2" step="0.01" value="0.5" />
+          </label>
+        </div>
+
+        <div class="switches">
+          <label class="switch">
+            <span>Amber shell</span>
+            <input id="shell-visible" type="checkbox" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+          <label class="switch" id="highlight-row">
+            <span>Highlight specimen</span>
+            <input id="highlight" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="hint" id="highlight-hint">Hide the shell to isolate and highlight the specimen.</p>
+
+        <button id="reset" type="button" class="reset">
+          <span>Reset view</span>
+          <span aria-hidden="true">↺</span>
+        </button>
+      </aside>
+
+      <div id="bounds-readout" class="readout" aria-live="polite"></div>
+      <div id="loading" class="loading">
+        <span class="loading-mark"></span>
+        <span>Preparing specimen</span>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <p class="credit">Digitized specimen · CC BY 4.0</p>
+    </main>
+  </body>
+</html>

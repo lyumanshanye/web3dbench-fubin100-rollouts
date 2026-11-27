@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 88.8,
+  "browser_calls": 63,
+  "end_to_end_Q_vlm": 88.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-19-178Z.jpeg",
+        "evidence/page-2026-11-27T19-21-38-198Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered: FBX + four PBR maps loaded locally, normalization logged, scoring overlay with specified radii/scores, deterministic throw_dart, reset_view, orbit controls, and complete log_stat keys, all verified by testing.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-21-357Z.jpeg",
+        "evidence/page-2026-11-27T19-21-55-417Z.jpeg"
+      ],
+      "reason": "Throwing via clicks and via API, repeated throws, boundary misses, live score feedback, orbit, reset and reload all worked reliably and naturally on desktop and mobile.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-43-380Z.jpeg",
+        "evidence/page-2026-11-27T19-20-59-133Z.jpeg",
+        "evidence/page-2026-11-27T19-22-45-672Z.jpeg"
+      ],
+      "reason": "Depth, rim thickness, shadow and perspective are coherent across three views and normalization/marker plane placement are consistent, but the overlay's apparent size relative to the 1.0-unit board is questionable (rings cover nearly all of the scoring face rather than a 0.5-diameter target), a local scale defect.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-55-417Z.jpeg",
+        "evidence/page-2026-11-27T19-22-45-672Z.jpeg"
+      ],
+      "reason": "No console errors, all resources 200, stable across resizes, repeated throws, reset and multiple reloads; mobile layout keeps controls accessible with keyboard focus support.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-45-672Z.jpeg",
+        "evidence/page-2026-11-27T19-21-47-585Z.jpeg"
+      ],
+      "reason": "Typography, warm palette, textured board and stat card form a coherent presentation; the overlay's opaque flat rings dominate the detailed dartboard and its scale looks off, which weakens the composition slightly.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

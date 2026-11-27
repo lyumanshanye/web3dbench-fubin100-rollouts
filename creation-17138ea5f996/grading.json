@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 81.2,
+  "browser_calls": 65,
+  "end_to_end_Q_vlm": 81.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-17-51-540Z.jpeg",
+        "evidence/page-2026-11-27T19-18-08-673Z.jpeg",
+        "evidence/page-2026-11-27T19-18-53-746Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered: document model, save/load validation, portable assets, log_stat, round-trip fidelity, deterministic 30°/s turntable and rendered box, with an added but coherent editor UI.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-18-08-673Z.jpeg",
+        "evidence/page-2026-11-27T19-18-53-746Z.jpeg",
+        "evidence/page-2026-11-27T19-19-37-141Z.jpeg"
+      ],
+      "reason": "Required flows (save, load, export, round-trip, reset, transform edit, orbit/zoom) work reliably and repeat; local discoverability issues include off-screen header actions and hidden side panels on mobile.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-21-986Z.jpeg",
+        "evidence/page-2026-11-27T19-19-26-724Z.jpeg",
+        "evidence/page-2026-11-27T19-19-54-359Z.jpeg"
+      ],
+      "reason": "Box geometry, occlusion, lighting and shadow are coherent in key views; minor defects include box clipping/off-centre framing on mobile and a shadow panel artifact at steep top-down orbits.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-54-359Z.jpeg",
+        "evidence/page-2026-11-27T19-18-53-746Z.jpeg"
+      ],
+      "reason": "No console errors, all resources 200, reliable repeat/reload flows; local narrow-layout problems (clipped actions, off-centre viewport) are the main non-blocking issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-17-51-540Z.jpeg",
+        "evidence/page-2026-11-27T19-19-54-359Z.jpeg"
+      ],
+      "reason": "Composition, typography, color and 3D form a coherent Toolbag-style editor expression on desktop; mobile framing and clipped toolbar reduce consistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

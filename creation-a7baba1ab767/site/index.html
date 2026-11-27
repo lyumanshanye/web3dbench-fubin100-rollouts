@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxel Index Playground</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%234cc9f0%22 d=%22M16 2 30 10v12L16 30 2 22V10z%22/%3E%3Cpath fill=%22%23f4c95d%22 d=%22m16 2 14 8-14 8L2 10z%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-a7baba1ab767/site/assets/index-BvSMI_e3.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-a7baba1ab767/site/assets/index-DD1MZRLR.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Voxel Index</h1>
+            <p>A hands-on look at Blender-style index probes</p>
+          </div>
+        </div>
+        <button id="reset-btn" class="ghost-button" type="button">
+          <span aria-hidden="true">↺</span> Reset
+        </button>
+      </header>
+
+      <section class="stage" id="stage" aria-label="Interactive 3D voxel grid">
+        <canvas id="scene"></canvas>
+
+        <div class="hint">Drag to orbit · Scroll to zoom · Click a voxel to probe</div>
+
+        <div class="dimension-badge" aria-label="Grid dimensions">
+          <span>8 × 6 × 8</span>
+          <small>384 cells</small>
+        </div>
+
+        <div class="axis-legend" aria-hidden="true">
+          <span class="axis axis-x">X 0–7</span>
+          <span class="axis axis-y">Y 0–5</span>
+          <span class="axis axis-z">Z 0–7</span>
+        </div>
+
+        <article class="readout" aria-live="polite">
+          <div class="readout-heading">
+            <span class="eyebrow" id="result-label">Probe result</span>
+            <span class="mode-pill" id="mode-pill">Single cell</span>
+          </div>
+          <div class="index-display" id="index-display" aria-label="Probed index">
+            <span class="coord coord-x"><em>X</em><b id="readout-x">2</b></span>
+            <span class="coord-separator">,</span>
+            <span class="coord coord-y"><em>Y</em><b id="readout-y">2</b></span>
+            <span class="coord-separator">,</span>
+            <span class="coord coord-z"><em>Z</em><b id="readout-z">2</b></span>
+          </div>
+          <div class="readout-meta">
+            <div>
+              <span class="meta-label">Range (per-axis size)</span>
+              <strong id="range-display">1 × 1 × 1</strong>
+            </div>
+            <div>
+              <span class="meta-label">Stored value <small id="value-note" class="value-note"></small></span>
+              <strong id="value-display">149</strong>
+            </div>
+          </div>
+          <div class="value-bar" aria-hidden="true">
+            <span id="value-bar-fill"></span>
+          </div>
+        </article>
+
+        <aside class="controls" aria-label="Probe controls">
+          <div class="control-section">
+            <div class="section-heading">
+              <h2>Probe mode</h2>
+              <span class="toggle-label" id="toggle-label">Cell</span>
+            </div>
+            <label class="switch-row" for="block-toggle">
+              <span class="switch-copy">
+                <strong>Block probe</strong>
+                <small>Capture a 2 × 2 × 2 region</small>
+              </span>
+              <span class="switch">
+                <input id="block-toggle" type="checkbox" role="switch" />
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="control-section">
+            <div class="section-heading">
+              <h2>Jump to index</h2>
+              <span class="range-hint">X 0–7 · Y 0–5 · Z 0–7</span>
+            </div>
+            <form id="index-form" novalidate>
+              <div class="index-inputs">
+                <label class="field field-x">
+                  <span>X</span>
+                  <input id="input-x" type="number" min="0" max="7" step="1" value="2" inputmode="numeric" />
+                </label>
+                <label class="field field-y">
+                  <span>Y</span>
+                  <input id="input-y" type="number" min="0" max="5" step="1" value="2" inputmode="numeric" />
+                </label>
+                <label class="field field-z">
+                  <span>Z</span>
+                  <input id="input-z" type="number" min="0" max="7" step="1" value="2" inputmode="numeric" />
+                </label>
+                <button class="go-button" type="submit" aria-label="Jump to index">Go</button>
+              </div>
+              <p class="message" id="message" role="alert"></p>
+            </form>
+          </div>
+
+          <div class="control-section neighbor-section">
+            <div class="section-heading">
+              <h2>Face neighbors</h2>
+              <span class="range-hint">±1 on one axis</span>
+            </div>
+            <div class="neighbor-list" id="neighbor-list"></div>
+          </div>
+
+          <div class="formula">
+            <span class="formula-label">Read back</span>
+            <code id="formula-display">1 + 17·x + 3·y + 41·z</code>
+          </div>
+        </aside>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>

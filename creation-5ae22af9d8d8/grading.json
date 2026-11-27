@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 80.0,
+  "browser_calls": 37,
+  "end_to_end_Q_vlm": 80.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-12-483Z.jpeg",
+        "evidence/page-2026-11-27T19-19-22-085Z.jpeg",
+        "evidence/page-2026-11-27T19-19-57-329Z.jpeg"
+      ],
+      "reason": "Core flows work coherently: load, orbit, click-pick with highlight and state, miss clearing, and reset. Minor specified omission is the camera elevation (0,2,6 instead of (0,3,6)).",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-22-085Z.jpeg",
+        "evidence/page-2026-11-27T19-19-29-464Z.jpeg",
+        "evidence/page-2026-11-27T19-19-57-329Z.jpeg",
+        "evidence/page-2026-11-27T19-20-37-195Z.jpeg"
+      ],
+      "reason": "Sequences, repeats, recovery and reset remain reliable: hit, re-hit, miss, orbit while highlighted, reset via button and keyboard, all with clear visual and panel feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-12-483Z.jpeg",
+        "evidence/page-2026-11-27T19-19-40-388Z.jpeg",
+        "evidence/page-2026-11-27T19-19-49-577Z.jpeg"
+      ],
+      "reason": "Boulder is correctly normalized (max dim 2.0, centered x/z, resting on y=0), lit and textured, with coherent depth across multiple orbits and a grounding shadow. Local defect: initial camera height off by 1 unit versus specification.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-21-250Z.jpeg",
+        "evidence/page-2026-11-27T19-20-37-195Z.jpeg"
+      ],
+      "reason": "Reload, resources and repeated flows were reliable with one nonblocking loader warning; desktop layout clean. Narrow-layout overlap over the model is a real but nonblocking issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-12-483Z.jpeg",
+        "evidence/page-2026-11-27T19-20-02-500Z.jpeg"
+      ],
+      "reason": "Distinctive editorial styling with coherent typography, color and scene lighting. The mobile data panel overlapping the boulder is an obvious local layout inconsistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katana — Display Study</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-d24e7275f44e/site/assets/index-BzIXfSe5.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-d24e7275f44e/site/assets/index-PxfZKpJm.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="vignette"></div>
+    <header class="masthead">
+      <div class="seal">刀</div>
+      <div>
+        <p class="eyebrow">OBJECT STUDY / 001</p>
+        <h1>KATANA</h1>
+        <p>Low-poly display study</p>
+      </div>
+    </header>
+    <section class="controls" aria-label="Katana orientation controls">
+      <div class="controls-header">
+        <span>ORIENTATION</span>
+        <button class="reset" id="reset" type="button">RESET</button>
+      </div>
+      <div class="axis">
+        <label>TILT X</label>
+        <div class="track"><div class="marker" id="tilt-marker"></div></div>
+        <output id="tilt-value">0.0°</output>
+      </div>
+      <div class="axis">
+        <label>YAW Y</label>
+        <div class="track"><div class="marker" id="yaw-marker"></div></div>
+        <output id="yaw-value">0.0°</output>
+      </div>
+      <p class="hint"><span class="drag-icon">↔</span> DRAG TO ROTATE · ±35° / ±60°</p>
+    </section>
+    <div class="status" id="status">Loading katana</div>
+  </body>
+</html>

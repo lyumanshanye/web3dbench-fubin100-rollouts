@@ -4,12 +4,71 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Split-to-Instances Grid: Group Faces by Integer ID and Instance Them",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-7922e4c0d6d6/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 91.2,
+    "browser_calls": 105,
+    "end_to_end_Q_vlm": 91.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-48-733Z.jpeg",
+          "evidence/page-2026-11-27T19-20-51-349Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: 20x20 XY grid, editable 400-value JSON table, one merged instance per distinct ID, id*0.5 lift, Face/Point domain switch with faces hidden in Point, click selection with ID and face count, instance count readout, deterministic reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-16-594Z.jpeg",
+          "evidence/page-2026-11-27T19-18-56-496Z.jpeg",
+          "evidence/page-2026-11-27T19-20-14-970Z.jpeg"
+        ],
+        "reason": "Selection, domain toggle, apply, invalid-input error with state preserved, reset, repeat/reload and keyboard activation all work reliably with clear feedback on desktop and mobile.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-32-726Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-513Z.jpeg"
+        ],
+        "reason": "Merged geometry, membership and Z offsets are correct, but the 0.5-unit layers are mostly coplanar and visually subtle at the default camera, so spatial separation reads weakly; no major errors appear on orbit.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-26-282Z.jpeg",
+          "evidence/page-2026-11-27T19-18-50-220Z.jpeg"
+        ],
+        "reason": "Loaded repeatedly without console errors or failed resources; desktop and mobile layouts usable, lower controls reachable, repeated domain/reset/apply flows stable.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-22-997Z.jpeg",
+          "evidence/page-2026-11-27T19-18-36-278Z.jpeg"
+        ],
+        "reason": "Coherent dark technical aesthetic with pastel groups, legible type, clear hierarchy and responsive panel arrangement; selected-state tinting and info panel improve understanding.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 20
+  },
   "source": "blender",
   "seed_id": "geometry_nodes/geometry/operations/split_to_instances.html",
-  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/geometry/operations/split_to_instances.html"
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/geometry/operations/split_to_instances.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

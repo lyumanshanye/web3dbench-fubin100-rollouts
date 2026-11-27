@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Katana Display Stand with Bounded Tilt Constraint",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-d24e7275f44e/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "objaverse",
   "seed_id": "9bfe9f76b3124bf99f8f6fd5edaba88b",
-  "source_url": "https://sketchfab.com/3d-models/9bfe9f76b3124bf99f8f6fd5edaba88b"
+  "source_url": "https://sketchfab.com/3d-models/9bfe9f76b3124bf99f8f6fd5edaba88b",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

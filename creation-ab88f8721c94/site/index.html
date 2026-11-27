@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teufelsberg Lookout</title>
+    <meta name="description" content="An abandoned industrial lookout on Teufelsberg, reconstructed in Three.js." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23151a17%27/%3E%3Cpath d=%27M6 25h20M8 25V10h16v15M8 15h16M8 20h16%27 stroke=%27%23d5a758%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Ct_TnR7Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HHfN3Dp6.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <header class="masthead">
+      <p class="eyebrow">Grünewald · Berlin</p>
+      <h1>Teufelsberg<br /><span>Lookout</span></h1>
+      <p class="status"><i></i> Abandoned survey platform</p>
+    </header>
+
+    <aside class="readout" aria-live="polite">
+      <p class="label">Selected pallet</p>
+      <p id="selection" class="value">None</p>
+    </aside>
+
+    <footer class="hint">
+      <span>Drag to orbit</span>
+      <span>Scroll to zoom</span>
+      <span>Click a pallet</span>
+      <button id="reset" type="button" title="Reset the camera view">Reset view</button>
+    </footer>
+
+    <div id="loading" role="status">
+      <span>Surveying horizon</span>
+      <div class="bar"><i></i></div>
+    </div>
+
+  </body>
+</html>

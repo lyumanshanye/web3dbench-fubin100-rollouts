@@ -8,7 +8,66 @@
   "preview_url": "creation-54c81e57b19b/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "invalid",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 27,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-25-384Z.jpeg",
+          "evidence/page-2026-11-27T19-13-39-710Z.jpeg",
+          "evidence/page-2026-11-27T19-13-49-142Z.jpeg"
+        ],
+        "reason": "All tested requirements delivered coherently: 3 levels with 4/8/12 boxes, advancing with wrap, teardown counters exact, DOM GPU readout, live orbit, determinism on reload, and log_stat callable throughout.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-42-849Z.jpeg",
+          "evidence/page-2026-11-27T19-13-49-142Z.jpeg",
+          "evidence/page-2026-11-27T19-14-01-787Z.jpeg"
+        ],
+        "reason": "Button (with Space hint and keyboard shortcut) provides immediate heading, color, count and disposal readout feedback; repeat and wrap flows are reliable and recovery via reload restores initial state.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-35-895Z.jpeg",
+          "evidence/page-2026-11-27T19-13-42-849Z.jpeg"
+        ],
+        "reason": "Shapes, scale, grid layout, depth/occlusion and lighting are consistent across levels and views; orbit exposes correct 3D volume. Grid sizes match the specified formula.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-57-872Z.jpeg",
+          "evidence/page-2026-11-27T19-14-01-787Z.jpeg",
+          "evidence/page-2026-11-27T19-14-08-918Z.jpeg"
+        ],
+        "reason": "Repeated switches, keyboard use, resize and reload all succeeded with zero console errors and only local 200 resources; counters remain consistent. Mobile overlap is nonblocking.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-52-435Z.jpeg",
+          "evidence/page-2026-11-27T19-14-08-918Z.jpeg"
+        ],
+        "reason": "Coherent dark-lab aesthetic with clear hierarchy and per-level color coding, but the mobile panel overlays the 3D scene and the scene is sparse, leaving local composition defects.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "threejs",
   "seed_id": "how-to-dispose-of-objects.html",
   "source_url": "https://threejs.org/manual/how-to-dispose-of-objects.html",

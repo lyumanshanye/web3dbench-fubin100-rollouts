@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 60.0,
+  "browser_calls": 45,
+  "end_to_end_Q_vlm": 60.0,
+  "full_task_pass": null,
+  "infra_status": "NORMAL",
+  "must_status": "NOT_EVALUATED",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-48-803Z.jpeg",
+        "evidence/page-2026-11-27T19-25-44-112Z.jpeg"
+      ],
+      "reason": "Core flows (loading, slider layout, connectors, textures, tour) work, but the explicitly required camera framing (all modules visible and frameAll recomputing the camera) is broken, a substantial requested flow.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-26-298Z.jpeg",
+        "evidence/page-2026-11-27T19-24-02-689Z.jpeg"
+      ],
+      "reason": "Slider, boundary values, tour and restart are reliable with clear numeric feedback; local defect is the ineffective Frame all recovery.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-48-803Z.jpeg",
+        "evidence/page-2026-11-27T19-25-56-646Z.jpeg"
+      ],
+      "reason": "Recognizable, well-textured bench modules with correct-looking gaps and connector placement, but the camera framing crops the row/bench off-screen behind the UI card, a major spatial error in key views.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-50-461Z.jpeg",
+        "evidence/page-2026-11-27T19-24-22-248Z.jpeg"
+      ],
+      "reason": "No console errors, all resources 200, reload and repeat operations work at both viewports; nonblocking issues are cropped framing and tiny mobile scene.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-48-803Z.jpeg",
+        "evidence/page-2026-11-27T19-24-22-248Z.jpeg"
+      ],
+      "reason": "Coherent editorial UI with good typography, color and timber material rendering; composition is compromised where the row is clipped by the viewport/card and by heavy perspective foreshortening.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

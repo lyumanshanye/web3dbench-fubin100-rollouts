@@ -8,7 +8,63 @@
   "preview_url": "creation-803a82b0e9ed/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 83.8,
+    "browser_calls": 72,
+    "end_to_end_Q_vlm": 83.8,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-01-830Z.jpeg",
+          "evidence/page-2026-11-27T19-11-49-638Z.jpeg"
+        ],
+        "reason": "All tested requirements are delivered: the model loads, default framing shows the full cube with margin, documented pose and default view are deterministic, both UV sets are shown on hits, misses clear, and the UV toggle updates state.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-57-853Z.jpeg",
+          "evidence/page-2026-11-27T19-11-49-638Z.jpeg"
+        ],
+        "reason": "Picking, hit feedback, miss recovery, UV toggling, camera switching, keyboard activation, and repeated actions work. The documented view's overlay obscures the surface and makes its initial state harder to understand, though orbiting recovers inspection.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-05-871Z.jpeg",
+          "evidence/page-2026-11-27T19-11-49-638Z.jpeg"
+        ],
+        "reason": "The default, orbit, and zoom views show coherent cube geometry, depth, occlusion, and lighting. The documented camera is correctly positioned but edge-on and largely hidden by its overlay, a significant defect in one key requested view.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-12-47-924Z.jpeg",
+          "evidence/page-2026-11-27T19-11-49-638Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts load and remain usable, resources returned 200, the console showed no errors, and reload plus repeated picking, camera, and UV actions succeeded.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-57-332Z.jpeg",
+          "evidence/page-2026-11-27T19-11-49-638Z.jpeg"
+        ],
+        "reason": "Composition, typography, color, and 3D presentation form a coherent inspector UI. The documented view's overlay covering the nearly edge-on cube reduces clarity in that state.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
   "source": "gltf_samples",
   "seed_id": "MultiUVTest",
   "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MultiUVTest",

@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 42.5,
+  "browser_calls": 70,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "NOT_EVALUATED",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-434Z.jpeg",
+        "evidence/page-2026-11-27T19-11-58-450Z.jpeg",
+        "evidence/page-2026-11-27T19-12-32-978Z.jpeg"
+      ],
+      "reason": "The numeric Surface pipeline, settings defaults, Reset and probe controls work in the tested states, but the main request to visualize normal-perturbed shading on a verifiably 3D surface is not delivered observably. Geometry, camera, light and the requirement that every change immediately affect both surface and probe therefore remain only partly demonstrated.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-57-335Z.jpeg",
+        "evidence/page-2026-11-27T19-13-04-049Z.jpeg",
+        "evidence/page-2026-11-27T19-13-54-785Z.jpeg"
+      ],
+      "reason": "All required checkboxes, Reset and probe sliders worked, including repeated changes, mobile below-the-fold access and keyboard slider operation. This is held below 4 by the advertised orbit failing to change the view and the settings-to-surface feedback being ambiguous or absent.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-434Z.jpeg",
+        "evidence/page-2026-11-27T19-12-32-978Z.jpeg",
+        "evidence/page-2026-11-27T19-13-34-976Z.jpeg"
+      ],
+      "reason": "No effective 3D geometry or spatial relation was visible. The preview remained an orthographic-looking, flat map across all tested states, with no depth, occlusion or parallax established.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-12-17-619Z.jpeg",
+        "evidence/page-2026-11-27T19-12-50-054Z.jpeg",
+        "evidence/page-2026-11-27T19-13-44-212Z.jpeg"
+      ],
+      "reason": "Loads, reloads, repeat toggles, Reset, responsive layout and keyboard use were reliable. Console and network diagnostics were clean. Local issues remain: the advertised orbit was ineffective and one tested combination produced an almost entirely black surface.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-11-51-434Z.jpeg",
+        "evidence/page-2026-11-27T19-12-17-619Z.jpeg",
+        "evidence/page-2026-11-27T19-12-50-054Z.jpeg"
+      ],
+      "reason": "Composition, typography, grouping and mint state accents form a coherent technical-lab presentation at desktop and mobile widths. The absence of a visually distinct 3D surface is a substantive scene-level limitation rather than a general UI-legibility failure.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

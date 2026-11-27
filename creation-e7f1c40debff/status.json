@@ -8,7 +8,67 @@
   "preview_url": "creation-e7f1c40debff/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 71,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-24-889Z.jpeg",
+          "evidence/page-2026-11-27T19-17-54-193Z.jpeg"
+        ],
+        "reason": "All explicit requirements are implemented except reliable canvas picking of non-slab parts; raycaster clicks on card/label regions select the slab instead, so the central click-picking flow is only partially correct despite the list-button alternative.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-58-129Z.jpeg",
+          "evidence/page-2026-11-27T19-16-33-839Z.jpeg",
+          "evidence/page-2026-11-27T19-16-24-889Z.jpeg"
+        ],
+        "reason": "Slider (pointer and keyboard), part list, reset camera, deselect and reload sequences work with meaningful feedback; local issues are the stale size rows after deselect and raycast picking that cannot target card/label.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-02-915Z.jpeg",
+          "evidence/page-2026-11-27T19-17-32-567Z.jpeg",
+          "evidence/page-2026-11-27T19-16-24-889Z.jpeg"
+        ],
+        "reason": "Model geometry, normalization (extent 2.0), centering, world-Y explosion of exactly 0.6 and framing are correct and depth is legible. Defects: exploded state overflows the viewport (heavily on mobile where the panel hides the card/label), and selection tint applies to the slab even when the cursor targets the card face.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-00-020Z.jpeg",
+          "evidence/page-2026-11-27T19-17-18-671Z.jpeg",
+          "evidence/page-2026-11-27T19-18-06-281Z.jpeg"
+        ],
+        "reason": "All assets including the GLB loaded 200, multiple desktop/mobile reloads reproduced identical state, and no crashes occurred; the only console error is a favicon 404 and the mobile exploded view has a severe occlusion problem.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-49-896Z.jpeg",
+          "evidence/page-2026-11-27T19-16-33-839Z.jpeg",
+          "evidence/page-2026-11-27T19-17-18-671Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D presentation form a coherent inspector-style expression on desktop; minor issues are the ambiguous persistent size rows after deselect and the mobile panel covering the model when exploded.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "objaverse",
   "seed_id": "d27fbcf83f84415680f7b3572b359b00",
   "source_url": "https://sketchfab.com/3d-models/d27fbcf83f84415680f7b3572b359b00",

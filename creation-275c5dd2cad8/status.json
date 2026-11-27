@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Normalized Wooden Crate Stack with Measured Bounds and Framed Camera",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-275c5dd2cad8/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "polyhaven_models",
   "seed_id": "wooden_crate_01",
-  "source_url": "https://polyhaven.com/a/wooden_crate_01"
+  "source_url": "https://polyhaven.com/a/wooden_crate_01",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

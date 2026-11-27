@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Procedural 3D Text Object with Fill Solver, Offset, Extrusion and Text-Box Flow",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-e8d4a9033acf/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "invalid",
   "grade": null,
   "source": "blender",
   "seed_id": "texts/properties.html",
-  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/texts/properties.html"
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/texts/properties.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

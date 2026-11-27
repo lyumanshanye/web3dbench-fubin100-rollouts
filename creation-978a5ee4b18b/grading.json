@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 80.0,
+  "browser_calls": 69,
+  "end_to_end_Q_vlm": 80.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-646Z.jpeg",
+        "evidence/page-2026-11-27T19-15-03-803Z.jpeg",
+        "evidence/page-2026-11-27T19-15-19-450Z.jpeg"
+      ],
+      "reason": "Core flows work: range parsing (single, range, stepped, comma list), reversed order, padding toggle, garbage recovery, orbit camera and window.log_stat(). Minor-but-notable omission: all frame-number labels are horizontally mirrored, so the requested readable frame numbers are not delivered as specified.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-19-450Z.jpeg",
+        "evidence/page-2026-11-27T19-15-37-123Z.jpeg",
+        "evidence/page-2026-11-27T19-15-44-039Z.jpeg"
+      ],
+      "reason": "Primary and repeated flows are reliable: Build row, Enter key, presets, label toggle, invalid-input recovery preserving the last good row, and reload all behave consistently with clear status feedback and predictable transitions.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-646Z.jpeg",
+        "evidence/page-2026-11-27T19-14-21-440Z.jpeg",
+        "evidence/page-2026-11-27T19-16-21-882Z.jpeg"
+      ],
+      "reason": "Cubes are unit-scale with even 0.5 gaps and a consistent 1.5-unit X stride in every tested row, ordered left-to-right along X including reversed specs. Depth, occlusion and lighting read correctly across views; the attached mirrored label sprites are a local defect (labels float from leaders and are unreadable at scale).",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-24-723Z.jpeg",
+        "evidence/page-2026-11-27T19-15-37-123Z.jpeg",
+        "evidence/page-2026-11-27T19-15-44-039Z.jpeg"
+      ],
+      "reason": "No errors, crashes or missing resources across desktop and mobile, repeated rebuilds, invalid input and reload; console is empty of errors and all network requests return 200. Mobile stacks controls below the scene with no overlap or blocked access.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-52-223Z.jpeg",
+        "evidence/page-2026-11-27T19-15-03-803Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-723Z.jpeg"
+      ],
+      "reason": "Coherent palette, typography and panel styling, but the central visual contract — readable frame numbers on cubes — is broken by mirrored text and by labels shrinking to illegibility for longer rows, creating obvious scene/UI inconsistency.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

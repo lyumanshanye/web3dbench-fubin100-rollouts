@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive 3D dartboard range" />
+    <title>Dartboard Range</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23101410%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2211%22 fill=%22%23b84c3e%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23e7d7b5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%23d9a94f%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-5d747ab0f717/site/assets/index-x4aJZ1R4.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-5d747ab0f717/site/assets/index-DFihQXJh.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="range" aria-label="Interactive 3D dartboard"></canvas>
+      <header class="hud">
+        <div class="eyebrow">Local fixture range</div>
+        <h1>Dartboard</h1>
+        <p>Click the target to throw. Drag to orbit, scroll to zoom.</p>
+      </header>
+      <aside class="scoreboard" aria-live="polite">
+        <div class="score-card">
+          <span class="label">Last throw</span>
+          <strong id="last-score">—</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">Darts</span>
+          <strong id="dart-count">0</strong>
+        </div>
+        <div class="score-card wide">
+          <span class="label">Total score</span>
+          <strong id="total-score">0</strong>
+        </div>
+      </aside>
+      <div class="rings" aria-hidden="true">
+        <span><i class="dot"></i>50</span>
+        <span><i class="dot"></i>25</span>
+        <span><i class="dot"></i>20</span>
+        <span><i class="dot"></i>10</span>
+        <span><i class="dot"></i>5</span>
+      </div>
+      <button id="reset-view" type="button">Reset view</button>
+      <div id="toast" role="status"></div>
+      <div class="coords" aria-hidden="true"><span>X 0.000</span><span>Y 0.000</span></div>
+      <section id="loading" class="loading" role="status">
+        <div class="loader-ring"></div>
+        <span>Preparing the range…</span>
+      </section>
+      <section id="error" class="error" role="alert" hidden>
+        <strong>Could not load the dartboard.</strong>
+        <span id="error-detail"></span>
+      </section>
+    </div>
+  </body>
+</html>

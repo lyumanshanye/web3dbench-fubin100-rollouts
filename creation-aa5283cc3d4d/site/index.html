@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxel Grid Transform</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-aa5283cc3d4d/site/assets/index-DBez8DyR.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-aa5283cc3d4d/site/assets/index-BOnXFIVb.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+      <aside id="panel">
+        <header>
+          <p class="eyebrow">Procedural voxel sandbox</p>
+          <h1>Grid Transform</h1>
+          <p class="subtitle">5 × 4 × 3 voxel index space mapped by <code>M = T · Ry · S</code>.</p>
+        </header>
+
+        <section class="form-section">
+          <h2>Translation</h2>
+          <div class="field-grid three">
+            <label>tx <input id="tx" type="number" step="0.1" value="0" /></label>
+            <label>ty <input id="ty" type="number" step="0.1" value="0" /></label>
+            <label>tz <input id="tz" type="number" step="0.1" value="0" /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Rotation &amp; scale</h2>
+          <div class="field-grid two">
+            <label>Rot Y (°) <input id="rotYDeg" type="number" step="1" value="0" /></label>
+            <label>Uniform s <input id="s" type="number" step="0.1" value="1" /></label>
+          </div>
+        </section>
+
+        <section class="form-section probe-section">
+          <h2>Inverse probe</h2>
+          <p class="hint">World-space point P, sampled back through <code>M⁻¹</code>.</p>
+          <div class="field-grid three">
+            <label>Px <input id="px" type="number" step="0.1" value="2.5" /></label>
+            <label>Py <input id="py" type="number" step="0.1" value="2.0" /></label>
+            <label>Pz <input id="pz" type="number" step="0.1" value="1.5" /></label>
+          </div>
+          <div class="probe-readout">
+            <span class="probe-dot"></span>
+            <p id="probe-result" class="probe-result">Voxel (2, 1, 1)</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button id="reset" type="button">Reset</button>
+          <button id="resample" type="button" class="ghost">Re-sample probe</button>
+        </div>
+
+        <section class="readouts" aria-label="Transform state">
+          <div class="row"><span>Validity</span><strong id="validity" class="ok">Valid</strong></div>
+          <div class="row"><span>Voxels</span><strong id="voxel-count">60</strong></div>
+          <div class="row"><span>Probe index</span><strong id="probe-index">(2, 1, 1)</strong></div>
+        </section>
+
+        <details class="matrix-block">
+          <summary>Matrix <span>column-major</span></summary>
+          <pre id="matrix-output"></pre>
+        </details>
+      </aside>
+      <div id="invalid-indicator" class="invalid-indicator" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

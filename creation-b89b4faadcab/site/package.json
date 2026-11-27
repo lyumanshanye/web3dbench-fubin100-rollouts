@@ -1,0 +1,17 @@
+{
+  "name": "deepcad-slot-reconstruction",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-page Three.js reconstruction of DeepCAD fixture 00524212",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

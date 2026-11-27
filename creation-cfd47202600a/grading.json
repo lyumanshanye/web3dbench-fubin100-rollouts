@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 70.0,
+  "browser_calls": 75,
+  "end_to_end_Q_vlm": 70.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-40-021Z.jpeg",
+        "evidence/page-2026-11-27T19-13-54-527Z.jpeg"
+      ],
+      "reason": "Core flows are delivered: 3D sketch and extrude reconstruction from the fixture, Play, Reset and log_stat, orbit, and click highlighting. The specific omission is the exact stepped animation timing at t=1.0s and t=3.5s, plus click highlighting that is hard to reach for the smaller solids.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-40-021Z.jpeg",
+        "evidence/page-2026-11-27T19-14-21-793Z.jpeg",
+        "evidence/page-2026-11-27T19-16-06-209Z.jpeg"
+      ],
+      "reason": "Play, live numeric feedback, Reset, reset-in-progress cancellation and replay all work. However, the ordered sequence violates its specified timing checkpoints, and per-mesh selection is only verifiable for extrude-1 because the other meshes are hard to target.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-27-986Z.jpeg",
+        "evidence/page-2026-11-27T19-14-51-674Z.jpeg",
+        "evidence/page-2026-11-27T19-15-10-837Z.jpeg"
+      ],
+      "reason": "Recognizable multi-solid plume/part reconstruction with coherent depth, occlusion, lighting and distinct materials across views. Extrude-2 and extrude-3 read as small slivers almost fully enclosed by extrude-1 and its sketch overlay, which limits inspection of their forms, and there are minor surface/overlay artifacts.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-28-769Z.jpeg",
+        "evidence/page-2026-11-27T19-16-20-814Z.jpeg"
+      ],
+      "reason": "Reliable across desktop and mobile, reload, repeated plays, and reset/replay. All resources loaded with no runtime exceptions, and the only console issue is a non-blocking favicon 404.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-27-986Z.jpeg",
+        "evidence/page-2026-11-27T19-15-28-769Z.jpeg"
+      ],
+      "reason": "Composition, typography, color and 3D presentation form a coherent industrial CAD-study expression at desktop and mobile sizes. State transitions are readable. Local defects include a noisy wireframe overlay on the front face and a washed-out highlight material.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}
