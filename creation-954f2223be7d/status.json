@@ -8,7 +8,65 @@
   "preview_url": "creation-954f2223be7d/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 40,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-17-668Z.jpeg",
+          "evidence/page-2026-11-27T19-25-41-367Z.jpeg"
+        ],
+        "reason": "All stated elements are delivered: one full-page canvas behind text, three inline slots with red cube, low-poly blue ball and green cone, ~5em x 3em slots (94x57px desktop), scroll skip with drawn readout, window.log_stat() with names and rotations, and 0.1 rad/s spin verified numerically.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-41-367Z.jpeg",
+          "evidence/page-2026-11-27T19-25-49-055Z.jpeg",
+          "evidence/page-2026-11-27T19-26-17-603Z.jpeg"
+        ],
+        "reason": "Scroll-driven visibility changes are reflected immediately in the readout and log_stat(), recovery after scrolling back is exact, and rotations advance continuously across scroll and reload states without drift or resets.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-17-603Z.jpeg",
+          "evidence/page-2026-11-27T19-26-13-804Z.jpeg",
+          "evidence/page-2026-11-27T19-25-54-544Z.jpeg"
+        ],
+        "reason": "Shapes have correct recognisable forms at the requested perspective, with coherent per-slot framing, directional lighting (upper-left highlight on sphere, shaded cube faces, cone shading) and no visible squashing at desktop, zoomed or mobile sizes.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-08-653Z.jpeg",
+          "evidence/page-2026-11-27T19-27-28-373Z.jpeg"
+        ],
+        "reason": "Loads clean apart from a benign favicon 404; both viewports are readable without overflow; repeated scroll cycles and a full reload behave reliably; no freezes or context-loss errors observed.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-17-668Z.jpeg",
+          "evidence/page-2026-11-27T19-25-54-544Z.jpeg"
+        ],
+        "reason": "Purposeful editorial design with serif/italic display headline, mono micro-labels, muted body text, generous spacing, subtle concentric background rings, and a consistent colored diagram system; the status pill communicates state clearly on desktop and mobile.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "threejs",
   "seed_id": "multiple-scenes.html",
   "source_url": "https://threejs.org/manual/multiple-scenes.html",

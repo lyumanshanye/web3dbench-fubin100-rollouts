@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X108G Support Legs</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Mirrored pair of support legs"></canvas>
+    <header class="title-block">
+      <p class="eyebrow">X108G / Assembly view</p>
+      <h1>Support Legs</h1>
+      <p class="subtitle">Mirrored pair &middot; measured from geometry</p>
+    </header>
+    <aside class="controls" aria-label="Scene controls">
+      <label class="control">
+        <span class="control-label"><span>Separation</span><output id="separation-value">1.00</output></span>
+        <input id="separation" type="range" min="0.2" max="3" step="0.01" value="1" />
+      </label>
+      <label class="control">
+        <span class="control-label"><span>Tilt</span><output id="tilt-value">0&deg;</output></span>
+        <input id="tilt" type="range" min="-45" max="45" step="0.5" value="0" />
+      </label>
+      <button id="reset" type="button">Reset view</button>
+    </aside>
+    <footer class="readout">
+      <span id="status">Loading mesh&hellip;</span>
+      <span id="metrics"></span>
+      <span class="hint">Drag to orbit &middot; scroll to zoom &middot; hover to select</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>BPR Pass Studio</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-99e43f4bb149/site/assets/index-Cy9Ndhxk.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-99e43f4bb149/site/assets/index-2qGwn82N.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">BPR</span>
+          <div>
+            <h1>BPR Pass Studio</h1>
+            <p>Procedural render-pass inspector</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="save-status" class="save-status" role="status">Defaults loaded</span>
+          <button id="restore-defaults" class="button ghost" type="button">Restore defaults</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="viewport-panel" aria-labelledby="viewport-title">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Live scene</span>
+              <h2 id="viewport-title">Camera preview</h2>
+            </div>
+            <div id="camera-readout" class="camera-readout"></div>
+          </div>
+          <div id="viewport" class="viewport">
+            <div class="viewport-corner">256 × 256 passes · meters</div>
+          </div>
+          <div class="camera-controls">
+            <label class="slider-field">
+              <span>Azimuth <output id="azimuth-value">35°</output></span>
+              <input id="azimuth" type="range" min="0" max="359.9" step="0.1" value="35" />
+              <small>0° → 360°</small>
+            </label>
+            <label class="slider-field">
+              <span>Elevation <output id="elevation-value">20°</output></span>
+              <input id="elevation" type="range" min="-80" max="80" step="0.1" value="20" />
+              <small>−80° → +80°</small>
+            </label>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card" aria-labelledby="passes-title">
+            <div class="card-heading">
+              <div>
+                <span class="eyebrow">Render passes</span>
+                <h2 id="passes-title">Pass selection</h2>
+              </div>
+              <span id="selection-count" class="count">4 / 6</span>
+            </div>
+            <div id="pass-list" class="pass-list"></div>
+            <div class="primary-actions">
+              <button id="render-selected" class="button primary" type="button">
+                <span class="button-icon" aria-hidden="true">▶</span> Render selected
+              </button>
+              <button id="clear-cache" class="button secondary" type="button">Clear layer cache</button>
+            </div>
+            <p id="cache-status" class="cache-status" role="status">Pass cache is empty.</p>
+          </section>
+
+          <section class="card" aria-labelledby="output-title">
+            <div class="card-heading">
+              <div>
+                <span class="eyebrow">Cached output</span>
+                <h2 id="output-title">Selected layers</h2>
+              </div>
+              <span class="resolution">256²</span>
+            </div>
+            <div id="outputs" class="outputs"></div>
+          </section>
+
+          <section class="card specs" aria-label="Scene specifications">
+            <h3>Scene</h3>
+            <dl>
+              <div><dt>Camera</dt><dd>45° fov · 0.1–100 near/far</dd></div>
+              <div><dt>Orbit</dt><dd>Target (0.5, 0.4, 0) · r 4.0</dd></div>
+              <div><dt>Light</dt><dd>Directional at (2, 4, 3)</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

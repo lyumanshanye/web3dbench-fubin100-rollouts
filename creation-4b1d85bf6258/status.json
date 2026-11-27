@@ -8,7 +8,65 @@
   "preview_url": "creation-4b1d85bf6258/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 38,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/page-2026-11-27T19-28-27-481Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered coherently: fixture-driven rectangular solid, translucent empty sketch plane, bounding-box readout, reset button, camera framing, orbit/zoom, offline local resources.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-07-739Z.jpeg",
+          "evidence/page-2026-11-27T19-29-05-337Z.jpeg",
+          "evidence/page-2026-11-27T19-28-55-616Z.jpeg"
+        ],
+        "reason": "Orbit, zoom, and reset work and remain reliable across repeats, reload and mobile; every advertised control responds with meaningful scene change and recovery is exact.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/page-2026-11-27T19-28-19-794Z.jpeg"
+        ],
+        "reason": "Shapes, position of the offset plane, lighting, depth and occlusion are coherent in all tested views; minor local defects are a faint face shading seam and an unverified axis mapping for the 0.0254 extrude direction.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-30-474Z.jpeg",
+          "evidence/page-2026-11-27T19-28-45-782Z.jpeg",
+          "evidence/page-2026-11-27T19-29-10-110Z.jpeg"
+        ],
+        "reason": "Reliable desktop and reloaded-mobile flows, no resource failures besides favicon 404; local non-blocking issue is the initial post-resize mobile framing overflow and legend/HUD overlap.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/element-2026-11-27T19-28-35-952Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, color and 3D form a coherent expression; local issue is the legend overlapping the HUD card on mobile.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "deepcad",
   "seed_id": "00359897",
   "source_url": "https://github.com/rundiwu/DeepCAD",

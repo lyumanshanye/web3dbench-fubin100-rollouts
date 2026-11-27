@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-27-53-027Z.jpeg",
+        "evidence/page-2026-11-27T19-28-15-337Z.jpeg",
+        "evidence/page-2026-11-27T19-28-29-801Z.jpeg",
+        "evidence/page-2026-11-27T19-28-37-731Z.jpeg"
+      ],
+      "reason": "All six requirements are delivered coherently: geometry-derived bounds and framing, toggle semantics, click selection with highlight and clear, factor slider scoped to GeoSphere002 only, log_stat() contract, and orbit controls looking at box center.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-19-969Z.jpeg",
+        "evidence/page-2026-11-27T19-28-45-726Z.jpeg",
+        "evidence/page-2026-11-27T19-29-13-662Z.jpeg"
+      ],
+      "reason": "Toggle, slider, selection and clear-selection sequences and repeats all remain reliable with immediate visible feedback, keyboard adjustment works on the focused slider, and reload resets state naturally.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-27-53-027Z.jpeg",
+        "evidence/page-2026-11-27T19-28-04-428Z.jpeg",
+        "evidence/page-2026-11-27T19-30-03-200Z.jpeg"
+      ],
+      "reason": "Shapes, transforms, occlusion, lighting and material differences consistently serve the metallic comparison; orbit and zoom views remain coherent and both nodes sit at the expected +/-0.55 spacing with the full box framed.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-29-43-601Z.jpeg",
+        "evidence/page-2026-11-27T19-29-52-582Z.jpeg"
+      ],
+      "reason": "All tested flows and a reload were stable with clean console and all-200 network resources; the local nonblocking issue is mobile HUD overlap over the scene.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-27-53-027Z.jpeg",
+        "evidence/page-2026-11-27T19-28-49-723Z.jpeg"
+      ],
+      "reason": "Composition, typography and material contrast are coherent on desktop, but the floating HUD overlaps the spheres on the narrow viewport, reducing clutter-free presentation of the core content.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

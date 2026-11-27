@@ -246,7 +246,7 @@ function classifyTexture(texture, isColor) {
 async function loadTextures() {
   const textureLoader = new THREE.TextureLoader();
   const exrLoader = new EXRLoader();
-  const base = '/fixtures/textures/old_drill_press_';
+  const base = '/web3dbench-fubin100-rollouts/creation-6803fa756e1c/site/fixtures/textures/old_drill_press_';
   const [diffuse, metalness, normal, roughness] = await Promise.all([
     textureLoader.loadAsync(`${base}diff_1k.jpg`),
     exrLoader.loadAsync(`${base}metal_1k.exr`),

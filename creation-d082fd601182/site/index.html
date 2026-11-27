@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare Sheen · glTF</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-d082fd601182/site/assets/index-CKswYtkn.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-d082fd601182/site/assets/index-6J2H8Z8I.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D comparison of two spheres"></canvas>
+
+    <header class="titlecard">
+      <p class="eyebrow">glTF sample</p>
+      <h1>Compare Sheen</h1>
+      <p class="hint">Click a sphere to inspect it · drag to orbit · scroll to zoom</p>
+    </header>
+
+    <section class="panel" aria-live="polite">
+      <div class="field">
+        <span class="label">Selection</span>
+        <span id="selection" class="selection">Nothing selected</span>
+      </div>
+      <div class="field">
+        <span class="label">Sheen</span>
+        <span id="sheen-state" class="state">—</span>
+      </div>
+      <button id="sheen-toggle" class="toggle" type="button" disabled>
+        <span class="switch" aria-hidden="true"></span>
+        <span id="toggle-label">Loading…</span>
+      </button>
+    </section>
+
+    <div id="loader" class="loader">Loading CompareSheen.glb…</div>
+    <div id="error" class="error" hidden></div>
+
+  </body>
+</html>

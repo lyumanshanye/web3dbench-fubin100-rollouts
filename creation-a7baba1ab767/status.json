@@ -8,7 +8,67 @@
   "preview_url": "creation-a7baba1ab767/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 81.2,
+    "browser_calls": 53,
+    "end_to_end_Q_vlm": 81.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-39-239Z.jpeg",
+          "evidence/page-2026-11-27T19-30-26-675Z.jpeg",
+          "evidence/page-2026-11-27T19-30-38-782Z.jpeg"
+        ],
+        "reason": "The core probing, neighbors, cell/block ranges, jump and validation, reset, and log_stat() flows are delivered. Block mode reports the wrong start at a Z boundary and rejects edge blocks instead of normalizing to their minimum corner.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-26-675Z.jpeg",
+          "evidence/page-2026-11-27T19-31-08-760Z.jpeg"
+        ],
+        "reason": "Core repeated actions work with clear state feedback, but block-mode boundary behavior is inconsistent and the full controls are unavailable on the narrow layout.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-20-076Z.jpeg",
+          "evidence/page-2026-11-27T19-28-59-306Z.jpeg",
+          "evidence/page-2026-11-27T19-30-10-577Z.jpeg",
+          "evidence/page-2026-11-27T19-30-26-675Z.jpeg"
+        ],
+        "reason": "The voxel geometry, 8 x 6 x 8 extent, perspective, occlusion, face-neighbor highlights, and orbit views consistently support the task. The block-start error is a state-coordinate defect rather than a failure of spatial geometry.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-55-806Z.jpeg",
+          "evidence/page-2026-11-27T19-31-08-760Z.jpeg",
+          "evidence/page-2026-11-27T19-31-41-100Z.jpeg"
+        ],
+        "reason": "Desktop repeated interactions, invalid input, reset, and reload are reliable, with no console errors or failed local requests. The narrow layout, however, removes all probe controls with no recovery path, which is a major responsive-layout problem.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-20-076Z.jpeg",
+          "evidence/page-2026-11-27T19-31-08-760Z.jpeg"
+        ],
+        "reason": "Desktop composition and voxel styling are coherent and readable. On mobile the sidebar disappears entirely, leaving the important controls unrepresented and the grid cropped.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 8
+  },
   "source": "blender",
   "seed_id": "geometry_nodes/volume/read/voxel_index.html",
   "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/volume/read/voxel_index.html",

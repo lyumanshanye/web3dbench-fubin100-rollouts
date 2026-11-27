@@ -8,7 +8,66 @@
   "preview_url": null,
   "preview_kind": null,
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 62,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-39-939Z.jpeg",
+          "evidence/page-2026-11-27T19-28-08-087Z.jpeg",
+          "evidence/page-2026-11-27T19-28-49-486Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered coherently: base box, cutout plate from runtime fixture, coplanar bottoms, slider, picking with emissive highlight and console log, log_stat/setOffsetX, and Reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-799Z.jpeg",
+          "evidence/page-2026-11-27T19-28-26-046Z.jpeg",
+          "evidence/page-2026-11-27T19-28-49-486Z.jpeg"
+        ],
+        "reason": "Pointer picking, highlight clearing, slider drag/keyboard/boundaries, programmatic offset, and Reset all behave reliably and give clear visual feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-56-312Z.jpeg",
+          "evidence/page-2026-11-27T19-28-31-177Z.jpeg",
+          "evidence/page-2026-11-27T19-28-36-803Z.jpeg"
+        ],
+        "reason": "Measured bounds match the CAD record; geometry, depth, occlusion, and slot recesses remain coherent across multiple orbit views and both slider extremes.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-54-549Z.jpeg",
+          "evidence/page-2026-11-27T19-29-12-694Z.jpeg"
+        ],
+        "reason": "Reload is clean, all requests return 200, no console errors, and both desktop and mobile layouts remain readable and functional through repeat operations.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-39-939Z.jpeg",
+          "evidence/page-2026-11-27T19-28-08-087Z.jpeg"
+        ],
+        "reason": "The composition, contrasting materials, legible labels and legend, and highlighted state changes consistently aid understanding of the CAD assembly.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
   "source": "deepcad",
   "seed_id": "00524212",
   "source_url": "https://github.com/rundiwu/DeepCAD",
