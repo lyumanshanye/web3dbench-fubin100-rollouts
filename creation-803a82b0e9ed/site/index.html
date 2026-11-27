@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-UV Inspector</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-803a82b0e9ed/site/assets/index-v7_MDYAA.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-803a82b0e9ed/site/assets/index-ClcbOwzp.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="3D model viewport"></canvas>
+      <header class="topbar">
+        <div>
+          <h1>Multi-UV Inspector</h1>
+          <p class="subtitle">Click the model to sample both UV sets.</p>
+        </div>
+        <div class="controls">
+          <button id="default-camera" type="button" data-view="default">Default Camera</button>
+          <button id="documented-camera" type="button" data-view="documented">Documented Camera</button>
+          <button id="uv-toggle" type="button" aria-pressed="false">Active UV: Set 0</button>
+        </div>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <h2>Surface Sample</h2>
+        <dl>
+          <dt>TEXCOORD_0</dt>
+          <dd id="uv0">no hit</dd>
+          <dt>TEXCOORD_1</dt>
+          <dd id="uv1">no hit</dd>
+          <dt>World point</dt>
+          <dd id="point">no hit</dd>
+        </dl>
+        <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+      </aside>
+      <div id="status" role="status">Loading model…</div>
+    </main>
+  </body>
+</html>

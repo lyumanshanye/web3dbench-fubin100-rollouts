@@ -1,0 +1,15 @@
+{
+  "id": "5a7d8525-9662-5e10-9801-ca9bad5314e4",
+  "sample_id": "creation-49a5790ca4d7",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Material Slot Studio: Swapping Materials Across a 3D Scene",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "zbrush",
+  "seed_id": "Content/html/user-guide/materials-lights-rendering/materials/materials.html.md",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/materials-lights-rendering/materials/materials.html"
+}

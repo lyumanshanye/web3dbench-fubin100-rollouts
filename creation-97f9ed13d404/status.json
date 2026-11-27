@@ -1,0 +1,15 @@
+{
+  "id": "a7ec555a-5de7-593e-9b33-268ef6394004",
+  "sample_id": "creation-97f9ed13d404",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Cobblestone Plaza: Tiled PBR Paving with Kerb-Ring Spatial Constraints",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "cobblestone_floor_02",
+  "source_url": "https://polyhaven.com/a/cobblestone_floor_02"
+}

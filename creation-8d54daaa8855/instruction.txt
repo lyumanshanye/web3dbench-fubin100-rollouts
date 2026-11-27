@@ -1,0 +1,5 @@
+I'm building a little 3D view of a font library, kind of like the Assets window in Substance 3D Painter, and I want to actually see which fonts would import and which wouldn't. Can you make me a Three.js page that lays out font files as little 3D tiles on a shelf?
+
+I'll give you a list of font files, each with a name, a library, a file extension, and a flag for whether its license allows embedding. Only .ttf and .otf files are supported, and a font only imports if the extension is supported AND the license allows embedding. Everything else gets rejected, and I'd like to tell the difference between a licensing rejection and a corrupted/unsupported one by color.
+
+Please put the good tiles in a neat grid on a shelf, and put the rejected ones in a separate pile off to the side so I can see at a glance how many are broken. Group the good ones by library so each library is its own row, and show me a count of how many files in each library failed. Let me click a tile to see its details, and give me a button to reset the view. Keep it simple and readable — I just want to look at it and immediately understand what's importable.

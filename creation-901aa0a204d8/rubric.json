@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "creation-901aa0a204d8",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "create a sphere of radius 1 centered at the origin with 64 width segments and 32 height segments",
+      "action": "Inspect the globe mesh geometry in the live scene.",
+      "expected": "A SphereGeometry with radius 1, widthSegments 64, heightSegments 32, positioned at the origin. (Tolerance: radius within 0.001; segment counts exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "red = id & 0xFF, green = (id >> 8) & 0xFF, blue = 0, alpha = 255",
+      "action": "Read the generated index DataTexture bytes for a texel inside region id 3.",
+      "expected": "Red byte 3, green byte 0, blue 0, alpha 255. (Tolerance: exact byte match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "entry 0 is [100,200,255,255]",
+      "action": "Inspect palette texture entry 0.",
+      "expected": "RGBA equals [100,200,255,255]. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If id > 0, select that region (deselecting any other); if id == 0, clear the selection.",
+      "action": "Simulate a pointerup over a region texel, then over an ocean texel, calling window.log_stat() after each.",
+      "expected": "First call reports selectedId matching the region and a non-null selectedName; second call reports selectedId 0 and selectedName null. (Tolerance: exact id match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "When a region is selected, set its palette entry to [255,200,0,255].",
+      "action": "Select a region and read its palette entry via log_stat().paletteEntry.",
+      "expected": "paletteEntry equals [255,200,0,255]. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "looks up the palette at u = (id + 0.5) / 512",
+      "action": "Verify the shader replacement string contains the (id + 0.5) / 512 lookup and that the material uses onBeforeCompile.",
+      "expected": "The patched fragment shader computes palette UV as (id + 0.5)/512 and samples the palette texture.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a JSON string with selectedId, selectedName, and paletteEntry for the currently selected region.",
+      "returns": "string"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Build a self-contained browser app (Three.js or equivalent, no network access) that simulates a Substance-style Paint effect: painting strokes onto a 3D mesh surface as stackable layers, each with a blend mode and an opacity control, and persisting the layer stack.
+
+Scene: a procedurally generated sphere of radius 1.0 centered at the origin, subdivided enough to look smooth (e.g., 64x64 segments), rendered with a neutral base material. Use a perspective camera at (0, 0, 3.5) looking at the origin. No external assets are provided; generate all geometry procedurally.
+
+Requirements:
+1. Painting: clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position. A stroke is a sequence of points; render each stroke as a small colored disc (radius 0.05 world units) oriented to the surface normal at the hit point. Strokes belong to the currently selected layer.
+2. Layer stack: maintain an ordered list of paint layers, each with a name, a color (hex), a blend mode in {normal, multiply, add}, and an opacity in [0,1] defaulting to 1.0. Layers composite bottom-to-top; a layer's effective contribution is its color scaled by its opacity, combined with the layers below per its blend mode. Provide UI to add a layer, select the active layer, change its blend mode and opacity, and delete a layer. Layer indices are 0-based: the first (bottom) layer is index 0 and the last (top) layer is index layerCount - 1.
+3. Determinism: expose window.log_stat() returning a JSON-serializable object with the layer count, the active layer index (0-based), and for each layer its name, blend mode, opacity, stroke count, and the world-space positions of its stroke points (as arrays of [x, y, z]). Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).
+4. Persistence: serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key 'paint-layers' on every change, and restore it on load. A 'Reset' button clears storage and restores a single default layer named 'Layer 1' with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.
+5. Camera: allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation.
+
+All numeric values above are exact; use them as specified.

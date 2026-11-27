@@ -1,0 +1,11 @@
+Build a browser-based Three.js viewer that presents the bundled stand model ./fixtures/support_spaceship_front_v2.stl on a procedural display base. The STL has unknown orientation and dimensions; you must measure everything from the loaded geometry and must not assume named sub-parts.
+
+Requirements:
+1. Load the STL from ./fixtures/support_spaceship_front_v2.stl. After load, compute its axis-aligned bounding box in local space and expose the measured size via window.getModelInfo() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in the mesh's original units. Do not hardcode these numbers.
+2. Normalize the model so its largest bounding-box dimension equals 2.0 world units, centered at the origin on X and Z, and resting so its minimum Y sits at y = 0. Apply this as a transform on a parent group so the raw geometry is untouched.
+3. Add a procedural circular base plate (radius 1.6, height 0.1, centered at origin, top surface at y = 0) beneath the model, and a thin vertical axis marker line from y = 0 to y = 2.5 at the origin.
+4. Provide an orbit camera framed so the normalized model plus base fits fully in view on load, with the camera looking at (0, 1.0, 0). Expose window.resetCamera() to restore this framing.
+5. Implement a deterministic turntable: window.setSpin(enabled) toggles a rotation of the model group about the Y axis at exactly 0.5 rad/s, driven by a fixed timestep accumulator so that after window.advanceTime(seconds) the group's Y rotation equals 0.5 * seconds (mod 2π) within 1e-3. window.advanceTime(seconds) must advance the animation deterministically without relying on wall-clock time.
+6. Support click picking: clicking the model highlights it (emissive tint) and clicking empty space clears the highlight; expose window.getSelection() returning the selected object's name or null.
+
+All state must be inspectable through the declared window functions. No network access at runtime.

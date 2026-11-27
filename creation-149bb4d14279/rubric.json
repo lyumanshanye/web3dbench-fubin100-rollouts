@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-149bb4d14279",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute a curvature value for each vertex from the surrounding geometry",
+      "action": "Load the scene and inspect the mesh geometry for a per-vertex curvature attribute.",
+      "expected": "The mesh exposes a curvature value per vertex derived from neighbor normals, with both positive and negative values present.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Edges should only light up convex spots, Cavities only concave spots",
+      "action": "Switch Mode to Edges, then Cavities, and compare which vertices are bright.",
+      "expected": "Edges mode brightens convex vertices and renders concave vertices dark; Cavities mode does the inverse, brightening concave vertices and rendering convex vertices dark.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Invert flips the final mask",
+      "action": "Toggle Invert and compare the grayscale mapping before and after.",
+      "expected": "Toggling Invert reverses the brightness of the mask (bright becomes dark and vice versa).",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "show the picked face's curvature value somewhere on screen, where the face value is the average of that face's three vertex curvature values",
+      "action": "Click on a visible part of the mesh and read the displayed value and marker.",
+      "expected": "A curvature value equal to the average of the picked face's three vertex curvature values is displayed, and a marker appears at the click point.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Keep it all in the browser with no external assets.",
+      "action": "Check that the scene loads without network requests for models or textures.",
+      "expected": "The scene renders using only procedural geometry and inline code, with no external asset fetches.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

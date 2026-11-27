@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-50aa8870c685",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "give every vertex a mask value between 0 and 1 (start all at 0)",
+      "action": "Load the app and read the initial per-vertex mask values via the exposed stats/log function.",
+      "expected": "All vertices start at mask 0; fully-masked count is 0 and unmasked count equals total vertex count. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Boost Mask: push every partially masked vertex closer to fully masked, without changing which vertices are masked at all.",
+      "action": "Paint a region, record the set of vertices with mask>0, press Boost Mask, and compare.",
+      "expected": "Every partially masked vertex value strictly increases toward 1; the set of vertices with mask>0 is unchanged. (Tolerance: strictly increasing, set membership identical)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Dilute Mask: push masked vertices back toward unmasked.",
+      "action": "After painting, press Dilute Mask and compare mask values.",
+      "expected": "Every masked vertex value strictly decreases toward 0; no vertex increases. (Tolerance: strictly decreasing for masked vertices)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Mirror By Posable Symmetry: copy the mask from one side of the mesh to the other at the same intensity, using the symmetry axis the topology gives you.",
+      "action": "Paint only the +X side, press Mirror By Posable Symmetry, and inspect the -X side.",
+      "expected": "Each vertex at (x,y,z) with x>0 has its mask copied to the mirrored vertex at (-x,y,z) with equal value; axis is the geometry-derived X center. (Tolerance: equal within 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "a small readout showing how many vertices are fully masked, partially masked, and unmasked",
+      "action": "Paint, then read the on-screen counts and the logged stats.",
+      "expected": "Counts of fully masked (mask==1), partially masked (0<mask<1), and unmasked (mask==0) sum to total vertex count and match the logged values. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

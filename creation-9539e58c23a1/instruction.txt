@@ -1,0 +1,11 @@
+Build a self-contained browser app (Three.js, no network access) that recreates the behavior of Maya's flare (扩张) nonlinear deformer as a procedural playground. There are no bundled model fixtures; generate all geometry procedurally.
+
+Requirements:
+1. Scene setup: create a procedural mesh (a cylinder of radius 1, height 4, 32 radial segments, 8 height segments, centered at the origin, Y-up) as the deformed object. Add a visible handle object named flarenHandle at world position (0, 0, 0) and a deformer parameter set named flaren. Use an OrbitControls-style camera that frames the mesh from a distance derived from the mesh bounding sphere (do not hardcode a guessed camera distance).
+2. Flare deformation: implement a flare deformer that scales the mesh radially in X/Z as a function of height. The flare amount is controlled by a keyable channel `flareAmount` (default 0.5, valid range 0.0 to 2.0) and a falloff channel `falloff` (default 1.0, valid range 0.1 to 4.0). For a vertex at local height y in [-2, 2], the radial scale factor is `1 + flareAmount * pow(clamp((y + 2) / 4, 0, 1), falloff)`. Recompute vertex positions whenever a channel changes; the base (y = -2) must remain unscaled (factor 1.0) and the top (y = 2) must reach factor `1 + flareAmount`.
+3. Handle interaction: the flarenHandle must be draggable with the mouse. Dragging the handle vertically changes `flareAmount` proportionally (a 1-unit vertical drag changes flareAmount by 0.5, clamped to [0.0, 2.0]). Use raycasting against the handle to start a drag; the mesh geometry must update live during the drag.
+4. Channel UI: provide numeric inputs for `flareAmount` and `falloff` that stay in sync with the handle drag. Out-of-range typed values must be clamped to the valid range and the input must reflect the clamped value.
+5. Delete behavior: a "Delete Handle" button removes the flarenHandle and flaren nodes from the scene and UI, but the mesh must retain its last-applied deformation (vertex positions unchanged after deletion).
+6. Expose `window.log_stat()` returning a JSON-serializable object with keys `flareAmount`, `falloff`, `handlePresent` (boolean), and `topRadius` (the current X radius of the topmost vertex ring).
+
+All numeric behavior above must be observable via the live scene and `log_stat()`.

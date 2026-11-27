@@ -1,0 +1,17 @@
+{
+  "id": "efec93fc-0c1e-5797-9f7f-1a729e5ac6ca",
+  "sample_id": "creation-52a154485ab1",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Creased Denim Cloth Panel with Tiled PBR Maps and Fold Displacement",
+  "status": "网页生成完成",
+  "preview_url": "creation-52a154485ab1/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "denmin_fabric_02",
+  "source_url": "https://polyhaven.com/a/denmin_fabric_02",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

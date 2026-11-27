@@ -1,0 +1,15 @@
+{
+  "id": "578bcd4b-aee6-574d-b668-7cbe29503b70",
+  "sample_id": "creation-19e2461e3a96",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Normalized ABO Fixture Viewer with Orbit Rig and Deterministic Turntable",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B07JLBF6H9",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/9/B07JLBF6H9.glb"
+}

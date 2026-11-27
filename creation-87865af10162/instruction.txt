@@ -1,0 +1,10 @@
+Build a single-page Three.js app (no network access, no external assets) that simulates a Maya-style viewport with switchable shading and lighting display modes. Create a scene containing three objects: a ground plane (20x20 units, y=0), a sphere of radius 1 centered at (0,1,0), and a box of size 2x2x2 centered at (3,1,0). Give the sphere and box a procedural checker texture generated in code (no image files). Add two scene lights: a directional light at (5,10,5) and a point light at (-4,3,-2).
+
+Implement the following viewport modes, each toggled by a UI button and a hotkey, and expose a global function window.log_stat() that returns a JSON-serializable object describing current state (see below):
+
+1. Smooth Shade All (hotkey 5): toggles between smooth shading (default) and flat shading on the sphere and box. When flat, set material.flatShading = true and call needsUpdate.
+2. Hardware Texturing (hotkey 6): toggles the checker texture on/off. When off, materials use a solid color (0x888888) with no map.
+3. Use All Lights (hotkey 7): toggles between the two authored scene lights (on) and a single default ambient light of intensity 0.6 (off). When off, the directional and point lights must be disabled (visible=false or intensity 0).
+4. Resolution Gate (hotkey 8): toggles a wireframe rectangle overlay drawn in front of the camera representing the 16:9 frame; when on, log_stat() reports resolutionGate: true.
+
+log_stat() must return an object with keys: smoothShade (bool), hardwareTexture (bool), useAllLights (bool), resolutionGate (bool), spherePosition ([x,y,z]), and activeLightCount (integer count of enabled lights). Defaults on load: smoothShade=true, hardwareTexture=true, useAllLights=true, resolutionGate=false. Use an OrbitControls-style camera at (8,6,10) looking at (0,1,0). All toggles must update the live scene immediately and be reflected in log_stat().

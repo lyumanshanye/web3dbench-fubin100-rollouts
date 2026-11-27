@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-5ae22af9d8d8",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "uniformly scale it so its largest bounding-box dimension equals exactly 2.0 world units",
+      "action": "Load the page, wait for the FBX to finish loading, then call window.getSceneInfo().",
+      "expected": "The maximum component of bboxSize equals 2.000 within tolerance, and scaleFactor is a positive finite number.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "translate it so its bounding-box center sits at the origin",
+      "action": "After load, read bboxCenter from window.getSceneInfo() and inspect the boulder group transform.",
+      "expected": "bboxCenter x and z are ~0.000; the group is lifted so the mesh's lowest point is at y = 0, meaning bboxCenter.y equals half the normalized height. (Tolerance: abs 0.01 per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the camera at distance 6.0 from the origin along +Z, looking at the origin",
+      "action": "Read cameraPosition from window.getSceneInfo() on initial load.",
+      "expected": "cameraPosition is approximately [0, 3, 6] with the camera aimed at the origin region; distance from origin is ~6.0. (Tolerance: abs 0.05 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If it hits the boulder, set the boulder material emissive color to 0x224466",
+      "action": "Click at the screen center where the boulder is visible, then call window.getPickState().",
+      "expected": "getPickState().hit is true, point is a 3-element array near the boulder surface, distance is a positive number, and the boulder emissive is 0x224466. (Tolerance: hit boolean exact; distance > 0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "if it misses, clear the highlight (emissive 0x000000) and clear the recorded point",
+      "action": "Click in a corner of the canvas away from the boulder, then call window.getPickState().",
+      "expected": "getPickState() returns {hit: false, point: null, distance: null} and the boulder emissive is 0x000000. (Tolerance: exact state match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "restores the camera to its initial position (0, 3, 6) looking at (0, 1, 0)",
+      "action": "Orbit the camera away, click the boulder to highlight it, then call window.resetView() and read cameraPosition and getPickState().",
+      "expected": "cameraPosition returns to ~[0, 3, 6], the highlight is cleared (emissive 0x000000), and getPickState().hit is false. (Tolerance: abs 0.05 per component)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

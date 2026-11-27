@@ -1,0 +1,17 @@
+{
+  "id": "d1d181c7-2efa-51fe-a8f8-ef57ecd5d80e",
+  "sample_id": "creation-2ad279b19364",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Normal-Map Surface Lab with Live Shading-Normal Probe",
+  "status": "网页生成完成",
+  "preview_url": "creation-2ad279b19364/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "normals-mode-surface-module.txt",
+  "source_url": "https://docs.marmoset.co/docs/normals-mode-surface-module/",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

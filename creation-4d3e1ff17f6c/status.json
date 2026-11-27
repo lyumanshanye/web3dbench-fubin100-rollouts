@@ -1,0 +1,15 @@
+{
+  "id": "a73b8bb7-b066-5ced-99c9-a1f89476feae",
+  "sample_id": "creation-4d3e1ff17f6c",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Weathered Cracked Concrete Wall Scene",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "cracked_concrete_wall",
+  "source_url": "https://polyhaven.com/a/cracked_concrete_wall"
+}

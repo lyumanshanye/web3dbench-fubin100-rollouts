@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-01bec3132c70",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute the combined world-space bounding box of both nodes and frame the camera so the full box is visible",
+      "action": "Load the app, call window.log_stat(), and read boundsMin/boundsMax.",
+      "expected": "boundsMin is approximately [-1.05,-0.5,-0.5] and boundsMax approximately [1.05,0.5,0.5] (derived from geometry after node transforms, not hardcoded); camera frames the box. (Tolerance: bounds components within 0.05 of the geometry-derived values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "When on, node \"GeoSphere002\" uses its original metallic material and node \"GeoSphere001\" is rendered with metalness 0.0.",
+      "action": "With the Metallic toggle on, inspect the metalness of both nodes' materials.",
+      "expected": "GeoSphere002 metalness equals the slider factor (default 1.0); GeoSphere001 metalness is 0.0. (Tolerance: metalness within 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When off, both nodes render with metalness 0.0.",
+      "action": "Turn the Metallic toggle off and inspect both nodes' metalness.",
+      "expected": "Both GeoSphere001 and GeoSphere002 have metalness 0.0; roughness unchanged from original. (Tolerance: metalness within 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking either sphere with the pointer selects that node; the selected node is highlighted",
+      "action": "Click on the left sphere, then the right sphere, then empty space.",
+      "expected": "Selection reports \"GeoSphere001\" then \"GeoSphere002\" with highlight; clicking empty space clears selection (selectedNode null). (Tolerance: exact node name match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Provide a slider \"Metallic Factor\" in [0.0, 1.0], default 1.0, that scales the metallic value applied to \"GeoSphere002\"",
+      "action": "Set slider to 0.4 with toggle on and read log_stat().metallicFactor and GeoSphere002 metalness.",
+      "expected": "metallicFactor is 0.4 and GeoSphere002 metalness is 0.4; GeoSphere001 remains 0.0. (Tolerance: within 0.01)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.log_stat() returning a JSON-serializable object with keys: boundsMin, boundsMax",
+      "action": "Call window.log_stat() and JSON.stringify the result.",
+      "expected": "Returns an object with boundsMin, boundsMax, metallicOn, metallicFactor, selectedNode; serializes without error.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

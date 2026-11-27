@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-2ad279b19364",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a flat plane mesh 4 x 4 units in the XY plane (normal +Z), centered at the origin, subdivided into 64 x 64 segments.",
+      "action": "Inspect the scene graph for the plane geometry.",
+      "expected": "A plane of width 4 and height 4 with 64x64 segments, centered at origin, facing +Z. (Tolerance: width/height within 0.01; segment counts exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "all defaulting to Scale & Bias = on and the rest off",
+      "action": "Read window.getSettings() on load.",
+      "expected": "{scaleBias:true, flipX:false, flipY:false, flipZ:false, generateZ:false, objectSpace:false}. (Tolerance: exact boolean match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "The sampled channels map to vector components as R -> x, G -> y, B -> z.",
+      "action": "Call probeNormal(0.5, 0.5) with defaults and compare to the hand-computed remapped+normalized vector.",
+      "expected": "At u=v=0.5, sin(3*pi)=0 so R=G=0.5 -> remap to 0; B=1 -> remap to 1; with R->x, G->y, B->z the normalized result is {x:0,y:0,z:1}. (Tolerance: each component within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "optional Generate Z, which overwrites Z with sqrt(max(0, 1 - x^2 - y^2)) after normalizing x,y",
+      "action": "Enable Generate Z and probe at u=0.25, v=0.25; verify Z equals the reconstruction formula.",
+      "expected": "At u=v=0.25: R=G=0.5+0.4*sin(1.5*pi)=0.1, remap to -0.8 each; normalize x,y -> (-0.7071,-0.7071); z = sqrt(max(0,1-0.5-0.5)) = 0, so probe returns {x:-0.7071,y:-0.7071,z:0}. (Tolerance: each component within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "optional per-axis Flip X / Flip Y / Flip Z negating that component",
+      "action": "Toggle Flip X and re-probe the same UV.",
+      "expected": "The x component negates relative to the unflipped probe; y and z unchanged. (Tolerance: x within 0.001 of negated value)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "if Object Space is on, use the vector directly as the world normal",
+      "action": "Enable Object Space and probe a UV with nonzero x,y; compare to tangent-space result.",
+      "expected": "With T=+X,B=+Y,N=+Z the tangent mapping is identity, so object-space and tangent-space probes match; verify the toggle does not corrupt the vector. (Tolerance: components within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Provide a Reset button restoring those defaults.",
+      "action": "Change several toggles, click Reset, read getSettings().",
+      "expected": "Settings return to the documented defaults. (Tolerance: exact boolean match)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

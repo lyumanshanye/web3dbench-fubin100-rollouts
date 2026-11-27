@@ -1,0 +1,13 @@
+Build a single-page Three.js app called BPR Pass Studio that renders a small procedural scene into named render passes from a user-chosen camera, and persists the pass selection and camera between reloads. No binary assets are provided; build everything procedurally.
+
+1. Scene (units = meters, Y up). Create three meshes: a sphere (id "sphere", radius 0.5, center at (0, 0.5, 0)), a box (id "box", size 0.6 x 0.6 x 0.6, center at (1.2, 0.3, 0)), and a ground plane (id "ground", 6 x 6, at y = 0). Use a directional light from (2, 4, 3) and a perspective camera with fov 45, near 0.1, far 100.
+
+2. Camera. The camera orbits a target at (0.5, 0.4, 0) with radius 4.0, azimuth in degrees in [0, 360) and elevation in degrees in [-80, 80]. Initial azimuth = 35, elevation = 20. Provide sliders or drag controls that update azimuth/elevation live; the camera position must be recomputed as target + radius * (cos(el)cos(az), sin(el), cos(el)sin(az)).
+
+3. Passes. Support exactly these pass ids: "bpr", "depth", "mask", "shadow", "normal", "wireframe". Each pass is a 256 x 256 offscreen render. "depth" must encode camera-space linear depth normalized so the nearest visible surface maps to 0 and the farthest to 1 (grayscale). "mask" must render the sphere and box white on black (ground excluded). "normal" must encode world-space normals as (n*0.5+0.5). "wireframe" must render edges only. "bpr" and "shadow" are shaded renders differing in lighting treatment.
+
+4. Selection state. Default selected passes are exactly ["bpr", "depth", "mask", "shadow"]. Toggling a pass updates the selection immediately. Selection order must be preserved as insertion order of the fixed pass list above.
+
+5. Persistence. Persist {selectedPasses, azimuth, elevation} to localStorage under key "bpr-pass-studio". On load, restore them if present and valid (unknown pass ids dropped, azimuth/elevation clamped to their ranges); otherwise use defaults. Provide window.clearLayerCache() that empties a stored pass-render cache (a separate localStorage key "bpr-pass-cache") without changing the selection, and window.logState() that returns a JSON string {selectedPasses, azimuth, elevation, cameraPosition:[x,y,z]} with numbers rounded to 3 decimals.
+
+6. UI. Show a checkbox per pass, a "Render selected" button that renders each selected pass into the cache, and a "Clear layer cache" button wired to clearLayerCache().

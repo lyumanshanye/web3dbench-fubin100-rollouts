@@ -1,0 +1,11 @@
+Build a single-page Three.js app (ES modules, no build step) that reconstructs an abandoned industrial lookout platform lit by the bundled equirectangular HDR environment at ./fixtures/teufelsberg_lookout_1k.hdr. Load it with RGBELoader, set mapping to EquirectangularReflectionMapping, and use it as both scene.background and scene.environment. No network access; the fixture is the only external asset.
+
+Requirements:
+1. Procedural structure: a concrete deck (BoxGeometry 12 x 0.4 x 12, top surface at y = 0), four corner posts (0.3 x 3.0 x 0.3) at the deck corners, and a railing made of horizontal bars at y = 1.0 and y = 1.8 around the deck perimeter. Group all structure meshes under a single Object3D named "lookout" so the whole assembly can be transformed as one unit.
+2. Props: place exactly 5 pallet props (BoxGeometry 1.2 x 0.15 x 1.0) on the deck at fixed positions you choose, each with a distinct name "pallet_0".."pallet_4", all children of "lookout". Pallets must rest on the deck (bottom at y = 0) and stay within the deck footprint.
+3. Camera and controls: a PerspectiveCamera (fov 60) with OrbitControls, initially positioned to look at the deck center from a viewpoint that shows the forested horizon. Provide window.resetView() that restores the initial camera position and target exactly.
+4. Picking: on pointer click, raycast against the pallet meshes only; the clicked pallet must be highlighted (e.g., emissive color change) and its name reported via window.getSelectedPallet() returning the name string or null.
+5. Deterministic transform API: provide window.setLookoutTransform({x, y, z, rotationY}) that sets the "lookout" group position and Y rotation (radians), and window.getLookoutTransform() returning {x, y, z, rotationY}. Values must round-trip exactly.
+6. Provide window.logStat() returning a JSON-serializable object with keys palletCount (5), selectedPallet (string or null), and lookoutTransform (the current transform object).
+
+Keep the scene deterministic (no random placement) and ensure the HDR background is visible behind the structure.

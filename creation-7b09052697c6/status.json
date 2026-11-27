@@ -1,0 +1,77 @@
+{
+  "id": "5c53bb40-ecdf-56c5-ad7e-053f88a9b3bd",
+  "sample_id": "creation-7b09052697c6",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Symmetrical Garden: Procedural Formal Garden with HDR Environment and Picking",
+  "status": "网页生成完成",
+  "preview_url": "creation-7b09052697c6/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 49,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-54-753Z.jpeg",
+          "evidence/page-2026-11-27T19-10-28-242Z.jpeg"
+        ],
+        "reason": "All core requested flows are delivered (HDR background/environment, ACES tone mapping, procedural symmetric garden, correct fountain/tree/bush geometry and lights, camera, OrbitControls, raycast picking, log_pick). Minor omission: RGBELoader loads with a deprecation warning that recommends HDRLoader, and emissive highlighting leaks to all instances of a type because materials are shared, beyond the requested picked mesh/children.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-19-288Z.jpeg",
+          "evidence/page-2026-11-27T19-10-28-242Z.jpeg",
+          "evidence/page-2026-11-27T19-10-37-277Z.jpeg"
+        ],
+        "reason": "Picking, repeated picks, status feedback, empty-space reset, orbit and zoom are reliable and discoverable via the on-screen instruction. Local issue: selecting one bush or tree highlights every mirrored instance of that type due to shared materials, which weakens selection precision.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-54-753Z.jpeg",
+          "evidence/page-2026-11-27T19-10-55-704Z.jpeg",
+          "evidence/page-2026-11-27T19-11-05-259Z.jpeg"
+        ],
+        "reason": "Shapes, dimensions, symmetry, depth, occlusion and lighting consistently match the brief across three camera views; fountain pedestal, cones on trunks, and mirrored bushes are spatially coherent.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-54-753Z.jpeg",
+          "evidence/page-2026-11-27T19-11-19-300Z.jpeg",
+          "evidence/page-2026-11-27T19-11-42-554Z.jpeg"
+        ],
+        "reason": "Reliable across desktop and mobile, repeated picks, reset, orbit, zoom and reload; no console errors, no failed requests, no external dependencies at runtime.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-54-753Z.jpeg",
+          "evidence/page-2026-11-27T19-10-55-704Z.jpeg",
+          "evidence/page-2026-11-27T19-11-19-300Z.jpeg"
+        ],
+        "reason": "Coherent composition with centered fountain, symmetric planting, HDR garden backdrop and readable serif title plus status pill. The flat untextured grass plane, visible ground edges and primitively simple materials keep it below a fully polished 4.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
+  "source": "polyhaven_hdris",
+  "seed_id": "symmetrical_garden",
+  "source_url": "https://polyhaven.com/a/symmetrical_garden",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

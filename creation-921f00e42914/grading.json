@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 67.5,
+  "browser_calls": 77,
+  "end_to_end_Q_vlm": 67.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-08-51-281Z.jpeg",
+        "evidence/page-2026-11-27T19-09-48-851Z.jpeg",
+        "evidence/page-2026-11-27T19-09-58-904Z.jpeg"
+      ],
+      "reason": "Core requested flows are implemented coherently: GLB loading and dynamic bounds, clamped separation, iridescence-only right-sphere toggle, orbit/zoom, picking, reset and state logging. The specific omissions are the initial camera's borderline 10% framing margin and the max-separation view cutting off both nodes.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-09-29-133Z.jpeg",
+        "evidence/page-2026-11-27T19-10-31-788Z.jpeg",
+        "evidence/page-2026-11-27T19-10-55-559Z.jpeg",
+        "evidence/page-2026-11-27T19-12-08-111Z.jpeg"
+      ],
+      "reason": "Individual controls, clicks, orbit, zoom and reset all provide feedback. However, a mobile reset/recovery sequence once blanked the scene until reload and a drag did not recover it, while a later fresh reset worked; this intermittent recovery failure is a meaningful sequence reliability problem. The non-focusable canvas also limits keyboard use.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-08-51-281Z.jpeg",
+        "evidence/page-2026-11-27T19-09-29-133Z.jpeg",
+        "evidence/page-2026-11-27T19-09-48-851Z.jpeg",
+        "evidence/page-2026-11-27T19-10-59-607Z.jpeg"
+      ],
+      "reason": "The sphere geometry, node placement, depth, occlusion and material difference are coherent across initial, orbit and zoom views, and initial projected framing is close to the required margin. Local spatial defects remain: the 3.0 separation sends both spheres partly off-screen, and the narrow viewport makes the model tiny.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-08-51-281Z.jpeg",
+        "evidence/page-2026-11-27T19-10-55-559Z.jpeg",
+        "evidence/page-2026-11-27T19-12-08-111Z.jpeg"
+      ],
+      "reason": "Desktop and reloaded mobile pages are stable, with no console errors or failed resources, but one mobile resize/reset sequence produced a blank scene requiring reload. Because initial mobile render, reload and a later fresh reset all rendered correctly, this is a local but significant repeat-operation instability.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-08-51-281Z.jpeg",
+        "evidence/page-2026-11-27T19-09-58-904Z.jpeg",
+        "evidence/page-2026-11-27T19-10-59-607Z.jpeg"
+      ],
+      "reason": "Desktop composition, restrained UI typography and the green-versus-iridescent comparison form a coherent presentation, and toggling preserves comparable framing. The very dark sphere bodies obscure most of their form against the dark background, and the mobile composition leaves the subject undersized.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 17
+}

@@ -1,0 +1,26 @@
+Build a browser-based 3D asset library browser using Three.js (or equivalent) that visualizes a set of assets as tiles arranged in a 3D grid, and filters that grid using an advanced query language modeled on Substance 3D Painter's search syntax. The scene is fully procedural; no external assets are required.
+
+Use this exact inline asset catalog of 12 assets (id, name, usage, path):
+1. id "a01", name "stone", usage "material", path "library/stone"
+2. id "a02", name "stone_wall", usage "material", path "library/stone/wall"
+3. id "a03", name "stone_floor", usage "material", path "library/stone/floor"
+4. id "a04", name "dirt", usage "material", path "library/ground/dirt"
+5. id "a05", name "drips", usage "material", path "library/ground/drips"
+6. id "a06", name "normal_map", usage "image", path "library/maps/normal"
+7. id "a07", name "normal_detail", usage "image", path "library/maps/normal"
+8. id "a08", name "albedo", usage "image", path "library/maps/albedo"
+9. id "a09", name "rust_generator", usage "generator", path "library/generators/rust"
+10. id "a10", name "noise_filter", usage "filter", path "library/filters/noise"
+11. id "a11", name "metal_shader", usage "shader", path "library/shaders/metal"
+12. id "a12", name "stone_generator", usage "generator", path "library/generators/stone"
+
+Each asset is rendered as a flat box tile (1x1x0.1 units) with a distinct color derived deterministically from its id.
+
+Requirements:
+1. Grid layout: visible assets are arranged in a 3D grid on the XZ plane, 4 columns wide, with 1.5-unit spacing, centered at the origin. When the visible set changes, tiles must animate (or snap) to their new grid positions; hidden tiles must be removed from the scene or scaled to zero.
+2. Query parsing: implement a text query parser supporting tokens: `n:<pattern>` (name), `u:<pattern>` (usage), `p:<pattern>` (path), and bare tokens (match name). A leading `-` on any token negates it. Multiple tokens are ANDed. Matching is case-insensitive substring by default; a trailing `!` means exact match, `^` means starts-with, `&` means ends-with.
+3. Camera framing: after each query, the camera must smoothly reframe to fit the bounding box of visible tiles, keeping a fixed viewing angle. If no tiles match, show an empty scene and keep the camera at its last valid framing.
+4. Saved queries: provide a way to save the current query string and re-apply it later; saved queries persist in memory and are listed in the UI.
+5. Expose `window.log_stat()` returning a JSON object with `{query, visibleCount, visibleIds, cameraPosition, tiles}` where `tiles` is an array of `{id, position:[x,y,z]}` giving each visible tile's world position, for deterministic evaluation.
+
+Provide a text input for the query and a live-updating result count. All behavior must be deterministic and require no network access.

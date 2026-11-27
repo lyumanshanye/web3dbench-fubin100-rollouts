@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-2d84089fb7e8",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the number of ticks in one frame is just that number divided by whatever playback speed I pick",
+      "action": "Select 15 fps and read ticks-per-frame via window.log_stat().",
+      "expected": "ticks-per-frame equals 9,408,000 (141,120,000 / 15). (Tolerance: exact integer)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "show a little star next to the time so I know it's been rounded",
+      "action": "Select 29.97 fps and inspect the displayed time string and log_stat().",
+      "expected": "Ticks-per-frame is non-integer and the time display includes a '*' marker.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "the cube should rotate exactly one full turn over a fixed number of frames I can set (default 48)",
+      "action": "With default 48 frames, scrub from frame 0 to frame 48 and read the pivot's Y rotation.",
+      "expected": "Rotation goes from 0 to 2*PI radians (one full turn) across 48 frames. (Tolerance: 0.02 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "switching fps keeps the same frame number but recomputes the ticks",
+      "action": "Set frame to 10 at 24 fps, switch to 15 fps, and read frame and tick time via log_stat().",
+      "expected": "Frame stays 10; tick time recomputes to 94,080,000 ticks (10 x 9,408,000), i.e. frame number times the new ticks-per-frame with no extra rounding of the product. (Tolerance: exact frame, tick within 1)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "expose a window.log_stat() that returns the current fps, frame, ticks-per-frame, and tick time",
+      "action": "Call window.log_stat() and inspect the returned object keys.",
+      "expected": "Returns an object containing fps, frame, ticksPerFrame, and tickTime.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

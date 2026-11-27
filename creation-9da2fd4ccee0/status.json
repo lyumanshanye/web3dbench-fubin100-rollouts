@@ -1,0 +1,17 @@
+{
+  "id": "ae70dc6b-3b62-5925-a952-048ddc674bc5",
+  "sample_id": "creation-9da2fd4ccee0",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Bezier-style control point editor with extrude, handle types, and tilt",
+  "status": "网页生成完成",
+  "preview_url": "creation-9da2fd4ccee0/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "curves_new/editing/control_points.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/curves_new/editing/control_points.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,115 @@
+{
+  "version": "3.0",
+  "task": "creation-cfd47202600a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Name the meshes \"extrude-1\", \"extrude-2\", \"extrude-3\"",
+      "action": "Load the page and query the scene for meshes named extrude-1, extrude-2, extrude-3.",
+      "expected": "All three named meshes exist in the scene graph. (Tolerance: exact name match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "after playSequence() completes, each mesh's effective depth (targetDepth * scale.z) equals its target within 1e-6",
+      "action": "Call window.playSequence(), wait for completion, then read each mesh's effective depth (targetDepth * scale.z or mesh.userData.currentDepth).",
+      "expected": "Effective depths equal 0.0044958, 0.003175, 0.003175 for extrude-1, extrude-2, extrude-3 respectively. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "At t=1.0 s extrude-1 is at its full depth (0.0044958) while extrude-2 and extrude-3 remain at 0; at t=1.25 s extrude-1 is still at full depth, extrude-2 is at 0 (gap active), and extrude-3 is at 0.",
+      "action": "Call window.playSequence() and sample effective depths at t=0, t=1.0s, t=1.25s, and t=3.5s.",
+      "expected": "At t=0 all depths 0; at t=1.0s extrude-1=0.0044958, extrude-2=0, extrude-3=0; at t=1.25s extrude-1=0.0044958, extrude-2=0, extrude-3=0; at t=3.5s all at target. (Tolerance: 0.05 s timing, 1e-6 depth)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Provide window.log_stat() returning a JSON-serializable object with keys: featureCount (3), totalDepth (sum of the three depths = 0.0108458)",
+      "action": "Call window.log_stat() after full build and parse the result.",
+      "expected": "featureCount === 3 and totalDepth ≈ 0.0108458. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking a mesh logs its name to console and highlights it (emissive color change) until another mesh is clicked.",
+      "action": "Simulate a click on extrude-2, then on extrude-3.",
+      "expected": "extrude-2 highlighted then un-highlighted when extrude-3 clicked; console logs names.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Sketch 4 (Fn1FHNnNQEcFpDF_1) has no profiles and must render nothing.",
+      "action": "Count line/mesh objects attributable to Sketch 4.",
+      "expected": "Zero rendered objects for Sketch 4. (Tolerance: exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "playSequence",
+      "signature": "window.playSequence(): void",
+      "description": "Starts the ordered extrude animation (1, 2, 3) with specified timing."
+    },
+    {
+      "name": "resetSequence",
+      "signature": "window.resetSequence(): void",
+      "description": "Resets all extrude effective depths to 0 (scale.z = 0) and clears in-progress animation."
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): object",
+      "description": "Returns {featureCount, totalDepth, perFeature:[{name,depth}]} where depth is the current effective depth.",
+      "returns": "JSON-serializable object"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "1b056962-13b3-5ecb-bea1-d1bd0c62b270",
+  "sample_id": "creation-2483727c1ad1",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Amber Inclusion Viewer: Transmission Shell, Isolated Specimen, and Bounds-Derived Framing",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "gltf_samples",
+  "seed_id": "MosquitoInAmber",
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MosquitoInAmber"
+}

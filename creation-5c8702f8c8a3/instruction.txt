@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, no network access) that displays a procedural cubic gyroid lattice and persists its view state. The bundled fixture ./fixtures/cubic_gyroid.STL (binary STL, sha256 4fd8b9496ae625f7834f5b3778807c2cd500e206b9a478b2694d9b9cb7fedaf4, 13824084 bytes) is provided for reference measurement only; do not assume any dimensions for it.
+
+1. Fixture measurement. On load, parse ./fixtures/cubic_gyroid.STL and compute its axis-aligned bounding box and triangle count. Expose window.getFixtureStats() returning {triangles, min:[x,y,z], max:[x,y,z], size:[x,y,z]}. All values must be derived from the parsed geometry, not hardcoded. Display the triangle count and the largest bounding-box extent (rounded to 2 decimals) in a text HUD.
+
+2. Procedural gyroid. Generate a gyroid surface inside a cube of side L = 10 units centered at the origin. Sample the implicit function f(x,y,z) = sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x) on a grid of N = 24 cells per axis (so 25 samples per axis), where each axis coordinate is sampled uniformly over the closed interval [-L/2, L/2] (i.e. x, y, z each in [-5, 5] when L = 10), inclusive of both endpoints. Render it as a THREE.Points cloud of every sample whose |f| < 0.15, colored by sign of f (positive = #4488ff, negative = #ff8844). Expose window.getLatticeStats() returning {points, L, N}.
+
+3. Camera framing. Frame the camera so the lattice cube fills the viewport: camera distance = 2.2 * L along +Z, looking at the origin, with a PerspectiveCamera of fov 50. OrbitControls must be enabled for rotation and zoom.
+
+4. Persistence. Save the full state to localStorage under key "gyroid-state-v1" as JSON: {camera:{position:[x,y,z], target:[x,y,z]}, lattice:{L, N, threshold}}. Provide window.saveState(), window.loadState() (returns the parsed object or null), and window.resetState() which restores L=10, N=24, threshold=0.15, camera at (0,0,22) looking at origin, and clears the stored key. On page load, if a saved state exists, restore it before the first render.
+
+5. Controls. Provide three range sliders bound to L (4–20, step 0.5), N (8–48, step 1), and threshold (0.05–0.5, step 0.01). Changing any slider regenerates the lattice and updates the HUD; the camera distance must rescale to 2.2 * L.
+
+6. Determinism. Regenerating with identical parameters must produce an identical point count. Expose window.getState() returning the current state object in the same shape as the persisted JSON.

@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-454f975f7fa5",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "load the GLB, put a camera in front of it so both spheroids are nicely in frame when the page opens",
+      "action": "Load the page and read the initial camera position and the world-space bounding box of the loaded scene.",
+      "expected": "Both spheroids are within the camera frustum at startup; the camera looks toward the scene center and the whole asset bounds project inside the viewport.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "When I click on a spheroid, highlight it somehow",
+      "action": "Raycast a click at the screen position of Spheroid002 and inspect the selected object and its highlight state.",
+      "expected": "The picked object resolves to node Spheroid002 (or its child primitives) and a visible highlight/selection state is applied to it.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "show its name and its material name in a little info panel",
+      "action": "After selecting Spheroid001, read the info panel text.",
+      "expected": "The panel shows the node name Spheroid001 and one of the material names (grooved or spiral) associated with that spheroid.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking empty space should clear the selection.",
+      "action": "Click a screen point that does not intersect either spheroid, then inspect the selection state and panel.",
+      "expected": "No object is selected and the info panel is cleared or shows an empty state.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "I'd also like a button that resets the camera back to that starting view.",
+      "action": "Orbit the camera away, then press the reset button and compare the camera to its initial pose.",
+      "expected": "Camera position and target return to the initial startup values within a small tolerance.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

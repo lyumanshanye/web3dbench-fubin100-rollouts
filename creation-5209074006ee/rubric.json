@@ -1,0 +1,135 @@
+{
+  "version": "3.0",
+  "task": "creation-5209074006ee",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Interpolation is performed directly on the material color channel values in the same color space the material stores them (i.e. the raw r/g/b values of material.color, no sRGB/linear conversion), so the midpoint at t=1 is exactly channel value 0.5 on red and blue (0x800080).",
+      "action": "Call window.setTime(1.0) then read window.logState().",
+      "expected": "Each object's material color is 0x800080, i.e. raw red and blue channels equal 0.5 and green equals 0.0. (Tolerance: each RGB channel within 0.02 of its target (0.5, 0.0, 0.5))",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "expose window.setRefraction(n) that sets a shared 'refraction' value in [1.0, 2.5] (clamped)",
+      "action": "Call window.setRefraction(3.0) and read logState().refraction and a material's opacity.",
+      "expected": "refraction clamps to 2.5 and opacity equals 1/2.5 = 0.4. (Tolerance: refraction exact 2.5; opacity within 0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "appends a PointLight positioned 5 units from the camera along the camera's forward direction",
+      "action": "Set a known camera pose, call window.addLight(), and compare returned position to camera position + 5*forward.",
+      "expected": "Returned light position is 5 units along camera forward from the camera position. (Tolerance: each coordinate within 0.05)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Cap total added lights at 8; further calls return null and add nothing.",
+      "action": "Call window.addLight() nine times and inspect the ninth return and scene light count.",
+      "expected": "Ninth call returns null and total added lights remain 8. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Animation progress is measured from the call timestamp (elapsed = now - callTime), and the app must expose window.tick(dt) that advances the animation clock by dt seconds deterministically",
+      "action": "Call window.animateObject('box','x',3,6,2), then call window.tick(1.0) once, and read box x from logState().",
+      "expected": "Box x is 4.5 (midpoint of 3->6 at elapsed 1.0s of 2.0s). (Tolerance: within 0.05)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.resetScene() that restores all objects to their initial positions, clears added lights, resets refraction to 1.0, and sets timeline to 0.",
+      "action": "Mutate state (add lights, animate, set refraction), call resetScene(), read logState().",
+      "expected": "Positions restored, added lights cleared, refraction 1.0, timeline 0. (Tolerance: positions within 0.001; refraction exact 1.0)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setTime",
+      "signature": "setTime(t: number): void",
+      "description": "Sets the looping 4s material-color timeline to t seconds (clamped to [0,4]) and updates all three materials."
+    },
+    {
+      "name": "setRefraction",
+      "signature": "setRefraction(n: number): void",
+      "description": "Sets shared refraction in [1.0,2.5] (clamped), stored in userData and reflected in opacity = 1/n."
+    },
+    {
+      "name": "addLight",
+      "signature": "addLight(): {x:number,y:number,z:number} | null",
+      "description": "Adds a PointLight 5 units along camera forward; returns its position, or null past 8 lights."
+    },
+    {
+      "name": "animateObject",
+      "signature": "animateObject(id: string, axis: string, from: number, to: number, duration: number): void",
+      "description": "Linearly animates an object's position on an axis from 'from' to 'to' over 'duration' seconds, progress measured from the call timestamp."
+    },
+    {
+      "name": "tick",
+      "signature": "tick(dt: number): void",
+      "description": "Advances the animation clock by dt seconds deterministically so tests can step time without frame timing."
+    },
+    {
+      "name": "resetScene",
+      "signature": "resetScene(): void",
+      "description": "Restores initial positions, clears added lights, resets refraction to 1.0, and sets timeline to 0."
+    },
+    {
+      "name": "logState",
+      "signature": "logState(): object",
+      "description": "Returns JSON-serializable state: object positions, material colors (hex), and current refraction."
+    }
+  ]
+}

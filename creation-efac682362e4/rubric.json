@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-efac682362e4",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], center:[x,y,z], size:[x,y,z]} in world units, rounded to 6 decimals.",
+      "action": "After load, call window.getModelBounds() and compare against bounds recomputed independently from the loaded geometry.",
+      "expected": "Returned min/max match the independently computed world AABB within tolerance; center equals (min+max)/2 and size equals max-min.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "let halfHeight = max(size.y, size.x / aspect) / 2 and set distance = (halfHeight / tan(22.5 degrees)) * 1.1",
+      "action": "Call window.frameModel() then window.getCameraState(); independently compute the expected distance from the measured box size, the viewport aspect, vertical fov 45, and the 10% margin, and compare.",
+      "expected": "Reported distance equals the independently computed value within tolerance, and the whole box projects inside the viewport with the stated 10% margin.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A miss (hit:false with null point, distance, and objectId) is only required when the ray does not intersect the mesh; do not assume any particular NDC coordinate misses.",
+      "action": "Call window.pickAt(0,0) at the framed view center and window.pickAt(1.0,1.0) at the NDC corner; for each result, independently raycast the same NDC against the loaded mesh and compare hit status.",
+      "expected": "Center pick returns hit:true with objectId \"RootNode\" and a point inside the model AABB; the corner pick's hit status matches the independent raycast, and any miss returns null point, distance, and objectId. (Tolerance: point within AABB plus 1e-3; boolean exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "place a small marker sphere (radius = 2% of the largest bounding-box dimension) at the hit point",
+      "action": "Perform a successful pick, then read window.getMarkerState(); then perform a pick whose independent raycast misses and read again.",
+      "expected": "After hit, marker visible with position equal to the hit point; after a verified miss, marker not visible. (Tolerance: position absolute 1e-3)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Provide window.resetView() that restores the camera to the state produced by frameModel() and clears the marker.",
+      "action": "Frame the model, orbit/zoom the camera, pick a point, then call window.resetView() and read camera and marker state.",
+      "expected": "Camera state equals the post-frameModel state and marker is not visible. (Tolerance: position absolute 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Orbit controls are allowed but must not change the values returned by getModelBounds().",
+      "action": "Record getModelBounds(), orbit the camera, and record it again.",
+      "expected": "Bounds are identical before and after camera movement. (Tolerance: exact equality)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

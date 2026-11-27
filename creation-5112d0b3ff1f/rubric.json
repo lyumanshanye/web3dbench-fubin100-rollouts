@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "creation-5112d0b3ff1f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position",
+      "action": "Simulate a pointer click at the screen center (where the sphere is) and read window.log_stat().",
+      "expected": "The active layer's stroke count increases by 1 and the recorded stroke point position lies on the sphere surface (|p| approx 1.0). (Tolerance: radius within 0.02 of 1.0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "an opacity in [0,1] defaulting to 1.0",
+      "action": "Add a new layer and read its opacity from window.log_stat().",
+      "expected": "The new layer's opacity equals 1.0 by default. (Tolerance: exact 1.0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "a blend mode in {normal, multiply, add}",
+      "action": "Set the active layer's blend mode to 'multiply' and read window.log_stat().",
+      "expected": "The reported blend mode for that layer is 'multiply'. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key 'paint-layers'",
+      "action": "Paint a stroke, then reload the page and read window.log_stat().",
+      "expected": "The layer count, blend modes, opacities, stroke counts, and stroke point positions match the pre-reload state. (Tolerance: exact match on counts, properties, and positions)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "A 'Reset' button clears storage and restores a single default layer named 'Layer 1' with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.",
+      "action": "Click Reset and read window.log_stat().",
+      "expected": "Exactly one layer named 'Layer 1', blend mode 'normal', opacity 1.0, zero strokes. (Tolerance: exact match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).",
+      "action": "Call window.goto_page(99) with 2 layers present and read the active layer index.",
+      "expected": "The active layer index is clamped to the last valid 0-based index (1). (Tolerance: exact integer)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation",
+      "action": "Drag to rotate the camera, then click the sphere center and read window.log_stat().",
+      "expected": "A new stroke point is recorded whose position lies on the sphere surface after rotation. (Tolerance: radius within 0.02 of 1.0)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

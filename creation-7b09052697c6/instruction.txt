@@ -1,0 +1,15 @@
+Build a single-page Three.js app (ES modules, no build step) that renders a procedural formal garden inspired by the bundled HDR panorama, and supports camera framing plus raycast picking. Load the environment from ./fixtures/symmetrical_garden_1k.hdr (a 2:1 equirectangular HDR, 1k) using RGBELoader, set it as scene.background and scene.environment, and set renderer.toneMapping = THREE.ACESFilmicToneMapping. All geometry is procedural; do not fetch any network assets.
+
+1. Ground and symmetry. Add a grass ground plane 40 x 40 units centered at the origin in the XZ plane (y = 0), colored a mid green. The garden is symmetric about the plane x = 0: every tree and bush must have a mirrored twin at (-x, y, z) with identical scale.
+
+2. Fountain. Place a cylindrical fountain at the origin: outer radius 2.0, height 0.8, base at y = 0 (so the outer rim top is at y = 0.8). Add a smaller inner cylinder (radius 1.2, height 1.2) as the central column, also with its base at y = 0, so its top is at y = 1.2 and it protrudes 0.4 above the outer rim. Give the fountain mesh the name "fountain".
+
+3. Trees and bushes. Create 4 trees at x = +6 and x = -6, z = -8 and z = +8 (i.e. (±6, 0, ±8)), each a cone (radius 1.2, height 3.0) on a cylinder trunk (radius 0.25, height 1.0). Create 6 bushes as spheres of radius 0.6 at x = ±3, z = -4, 0, +4. Name each tree "tree" and each bush "bush".
+
+4. Sun light. Add a DirectionalLight positioned at (10, 15, 5) with intensity 2.0, plus a low ambient light (intensity 0.3).
+
+5. Camera and picking. Use a PerspectiveCamera (fov 50, near 0.1, far 200) initially at (0, 8, 18) looking at the origin. On pointer click, raycast from the camera through the pointer; if the hit object (or its parent) is named "fountain", "tree", or "bush", highlight it by setting the emissive color to 0x333333 on the material of the picked mesh and, for grouped trees, on the materials of all child meshes, then log the hit name via window.log_pick(name). Clicking empty space clears all highlights by resetting the emissive color to 0x000000 on every previously highlighted mesh (and its children).
+
+6. Required function. Expose window.log_pick(name) that appends the picked object name to window.__picks (an array) and returns the array length.
+
+Use OrbitControls for navigation. The scene must render continuously and remain interactive.

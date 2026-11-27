@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-d082fd601182",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the two spheres should show up where the file puts them",
+      "action": "Load the page and read the world positions of the two sphere nodes via the scene graph.",
+      "expected": "Two sphere meshes present; their world X positions are approximately -0.55 and +0.55 with Y and Z near 0, matching the manifest translations. (Tolerance: ±0.02 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the camera should frame both nicely no matter what",
+      "action": "Inspect the camera after load and project both sphere centers into normalized device coordinates.",
+      "expected": "Both sphere centers project inside the viewport (|ndc.x| and |ndc.y| < 1) and the camera distance is derived from computed world bounds, not a fixed constant.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "click either sphere and have the page tell me which one I picked",
+      "action": "Raycast-click each sphere and read the on-screen selection readout.",
+      "expected": "Clicking the plain sphere reports the plain/glTF Logo sphere; clicking the sheen sphere reports the sheen sphere; the readout updates accordingly.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a simple toggle to flip sheen on and off on the sheen sphere",
+      "action": "Toggle sheen off and on and inspect the sheen sphere's material sheen state.",
+      "expected": "Sheen sphere material sheen is enabled by default, disabled after toggling off, and re-enabled after toggling on; the readout reflects the state.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "read them from the loaded model so it stays honest to the file",
+      "action": "Inspect source for hardcoded sphere positions/sizes versus values read from loaded geometry.",
+      "expected": "Positions and bounds are obtained from the loaded GLB (node transforms / computed bounding boxes), not hardcoded literals matching the manifest.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "2f5d1b94-7792-5a4c-bfd1-d7b7c4b1ca0c",
+  "sample_id": "creation-e7f1c40debff",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Exploded-View Assembly Inspector for a Bundled Card GLB",
+  "status": "网页生成完成",
+  "preview_url": "creation-e7f1c40debff/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "objaverse",
+  "seed_id": "d27fbcf83f84415680f7b3572b359b00",
+  "source_url": "https://sketchfab.com/3d-models/d27fbcf83f84415680f7b3572b359b00",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

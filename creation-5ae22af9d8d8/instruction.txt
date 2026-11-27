@@ -1,0 +1,17 @@
+Build a single-page Three.js boulder inspector that loads the bundled rock asset and lets the user orbit, click, and reset. All fixtures are local under ./fixtures; no network access at runtime.
+
+Fixtures (exact paths):
+- ./fixtures/rock_07_1k.fbx (FBX mesh; orientation and dimensions are unknown and must be measured from the loaded geometry)
+- ./fixtures/textures/rock_07_diff_1k.jpg (diffuse)
+- ./fixtures/textures/rock_07_nor_gl_1k.exr (OpenGL-convention normal map)
+- ./fixtures/textures/rock_07_rough_1k.exr (roughness)
+
+Requirements:
+1. Load the FBX with THREE.FBXLoader. After load, compute the world-space bounding box of the mesh. Do not assume any axis is up and do not target named sub-parts; treat the whole mesh as one pickable object with id "boulder".
+2. Normalize the boulder: translate it so its bounding-box center sits at the origin, then uniformly scale it so its largest bounding-box dimension equals exactly 2.0 world units. Apply this as a parent group transform so the mesh's own local transform is preserved. The boulder must rest so its lowest point is at y = 0 after normalization (i.e., lift the group by half its normalized height).
+3. Add a ground plane of size 20 x 20 centered at the origin at y = 0, and a PerspectiveCamera with fov 50, near 0.1, far 200. Frame the camera so the boulder's normalized bounding sphere (radius = half the largest dimension = 1.0) fits with the camera at distance 6.0 from the origin along +Z, looking at the origin. Provide OrbitControls with damping enabled.
+4. Implement raycast picking: on a left click, cast a ray from the pointer through the camera. If it hits the boulder, set the boulder material emissive color to 0x224466 and record the hit point; if it misses, clear the highlight (emissive 0x000000) and clear the recorded point. Expose window.getPickState() returning {hit: boolean, point: [x,y,z] | null, distance: number | null} where point is the world-space intersection and distance is the ray distance from the camera.
+5. Expose window.resetView() that restores the camera to its initial position (0, 3, 6) looking at (0, 1, 0) and clears any active highlight and pick state.
+6. Expose window.getSceneInfo() returning {bboxSize: [x,y,z], bboxCenter: [x,y,z], scaleFactor: number, cameraPosition: [x,y,z]} computed from the normalized scene. scaleFactor is the uniform scale applied to reach the 2.0 target.
+
+All numeric outputs must be derived from the loaded geometry; report values to 3 decimal places. The page must render continuously with requestAnimationFrame.

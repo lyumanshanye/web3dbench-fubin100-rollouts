@@ -1,0 +1,17 @@
+{
+  "id": "34c232be-d153-5da4-bf32-90356953ce94",
+  "sample_id": "creation-17138ea5f996",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Toolbag-style scene bundle save/load with relative asset paths",
+  "status": "网页生成完成",
+  "preview_url": "creation-17138ea5f996/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "invalid",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "tbscene.txt",
+  "source_url": "https://docs.marmoset.co/docs/tbscene/",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

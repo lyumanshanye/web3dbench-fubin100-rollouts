@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <title>World's Greatest Castle</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-10d9fb13bb6f/site/assets/index-D3vhAuF4.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-10d9fb13bb6f/site/assets/index-FQxSGwVa.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Interactive 3D model of a castle"></div>
+
+      <header class="title-card">
+        <p class="eyebrow">Interactive model</p>
+        <h1>World's Greatest Castle</h1>
+        <p class="hint">Drag to orbit · Scroll to zoom · Click the castle to pin a point</p>
+      </header>
+
+      <div class="controls">
+        <button id="rotate-toggle" type="button" aria-pressed="false">
+          <span class="button-icon" aria-hidden="true">Ⅱ</span>
+          <span class="button-label">Pause rotation</span>
+        </button>
+      </div>
+
+      <section id="point-panel" class="point-panel" aria-live="polite" hidden>
+        <p class="panel-label">Pinned point</p>
+        <div id="point-coordinates" class="coordinates"></div>
+        <button id="clear-point" type="button">Clear marker</button>
+      </section>
+
+      <div id="loading" class="loading">
+        <span class="spinner" aria-hidden="true"></span>
+        Loading castle…
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-7b09052697c6",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "set it as scene.background and scene.environment",
+      "action": "Inspect scene.background and scene.environment after load.",
+      "expected": "Both are set to a texture derived from the bundled HDR; no network requests are made. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "outer radius 2.0, height 0.8, base at y = 0 (so the outer rim top is at y = 0.8)",
+      "action": "Read the fountain outer and inner cylinder geometry parameters and world positions.",
+      "expected": "Outer cylinder centered at (0,0,0) with radius 2.0, height 0.8, base at y=0 (top y=0.8); inner column radius 1.2, height 1.2, base at y=0 (top y=1.2), protruding 0.4 above the outer rim. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "every tree and bush must have a mirrored twin at (-x, y, z) with identical scale",
+      "action": "Enumerate tree and bush meshes and check for mirrored pairs across x=0.",
+      "expected": "4 trees at (±6,0,±8) and 6 bushes at (±3,0,{-4,0,4}) with matching scales. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "On pointer click, raycast from the camera through the pointer",
+      "action": "Simulate a click on the fountain and on a tree; read window.__picks.",
+      "expected": "window.__picks contains the correct names (\"fountain\", \"tree\") in click order. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "setting the emissive color to 0x333333 on the material of the picked mesh and, for grouped trees, on the materials of all child meshes",
+      "action": "Click a bush and a tree, inspect emissive on the picked mesh and all tree children, then click empty space.",
+      "expected": "Emissive becomes 0x333333 on the picked mesh and all tree child materials; empty-space click resets emissive to 0x000000 on all previously highlighted meshes and children. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "initially at (0, 8, 18) looking at the origin",
+      "action": "Read camera position and target at startup.",
+      "expected": "Camera at (0,8,18) with fov 50, near 0.1, far 200, looking at origin. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

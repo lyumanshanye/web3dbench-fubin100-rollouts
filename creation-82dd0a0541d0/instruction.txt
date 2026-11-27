@@ -1,0 +1,10 @@
+Build a browser-based Three.js app that recreates a ZBrush-style 'Pro Projects' gallery as a 3D scene. There are no binary assets; all content comes from an inline JSON fixture you define in the app. Use a perspective camera looking at the gallery from a fixed default position, with OrbitControls for navigation.
+
+Requirements:
+1. Define an inline fixture array of at least 6 projects. Each project has: id (string), title (string), author (string), tip (string), brushes (array of strings), textures (array of strings), and accentColor (hex string). Render each project as a flat card mesh (a thin BoxGeometry, e.g. 1.6 x 2.0 x 0.08 units) arranged in a grid on the XY plane at z=0, with 3 columns and 0.3-unit gaps both horizontally and vertically, centered on the origin. For the 6-card case this means x in {-1.9, 0, 1.9} and y in {1.15, -1.15}. Each card's material color must equal its accentColor.
+2. Clicking a card (raycast picking) opens a detail overlay: a DOM panel showing the project's title, author, tip, and comma-joined brushes and textures. Clicking the same card again, or pressing Escape, closes the overlay. Only one overlay may be open at a time.
+3. Provide a text input for filtering. As the user types, cards whose title, author, or any brush/texture name contains the query (case-insensitive) remain visible; others are hidden (mesh.visible=false). Visible cards must reflow into the same 3-column grid with 0.3-unit horizontal and vertical gaps, preserving fixture order, with the grid re-centered on the origin (for 6 visible cards, x in {-1.9, 0, 1.9} and y in {1.15, -1.15}). An empty query shows all cards.
+4. Expose window.log_stat() returning a JSON-serializable object with: visibleCount (number of visible cards), openProjectId (string or null), and cardPositions (array of {id, x, y} for visible cards, rounded to 3 decimals).
+5. The camera must frame the full grid at startup regardless of how many cards are visible after filtering; recompute framing so the grid fits within the viewport with a small margin.
+
+Keep the scene deterministic: no random values, no network access, no external assets.

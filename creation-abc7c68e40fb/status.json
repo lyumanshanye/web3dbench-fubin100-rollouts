@@ -1,0 +1,77 @@
+{
+  "id": "f48a437b-8fc6-5dce-adbf-a809aa004bed",
+  "sample_id": "creation-abc7c68e40fb",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Spinning Fan Grill Viewer from Bundled STL",
+  "status": "网页生成完成",
+  "preview_url": "creation-abc7c68e40fb/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 49,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-42-180Z.jpeg",
+          "evidence/page-2026-11-27T19-07-08-227Z.jpeg",
+          "evidence/page-2026-11-27T19-07-43-966Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered: fixture STL loaded, auto-centering and camera fit, measured-axis spin, speed slider plus buttons, pause, live speed readout, and orbit/zoom, all verified across states.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-52-203Z.jpeg",
+          "evidence/page-2026-11-27T19-07-08-227Z.jpeg",
+          "evidence/page-2026-11-27T19-09-15-328Z.jpeg"
+        ],
+        "reason": "Sequences and recovery are reliable: speed changes via slider and buttons, pause/play repeated, boundary buttons disable correctly, orbit drag and zoom work, and reload restores a clean functional state.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-42-180Z.jpeg",
+          "evidence/page-2026-11-27T19-06-55-074Z.jpeg",
+          "evidence/page-2026-11-27T19-07-04-022Z.jpeg"
+        ],
+        "reason": "Shapes, occlusion, thickness and lighting of the grill are consistent from front, three-quarter, back and edge-on views; the measured bounding sphere is fully framed and the object is centered for spinning.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-15-328Z.jpeg",
+          "evidence/page-2026-11-27T19-09-26-937Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts stay usable with all controls reachable, repeated speed/pause operations and reload all worked, and console/network diagnostics showed no errors or failed resources.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-26-937Z.jpeg",
+          "evidence/page-2026-11-27T19-09-15-328Z.jpeg",
+          "evidence/page-2026-11-27T19-09-05-985Z.jpeg"
+        ],
+        "reason": "Coherent dark technical composition with clear hierarchy and consistent cyan accents, but the grill is fairly dim/low-contrast and noticeably small and under-lit on the narrow mobile viewport.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
+  "source": "thingiverse",
+  "seed_id": "320527",
+  "source_url": "https://www.thingiverse.com/thing:320527",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

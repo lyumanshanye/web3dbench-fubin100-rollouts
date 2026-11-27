@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-19e2461e3a96",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in world units, rounded to 6 decimals.",
+      "action": "Load the page, call window.getModelBounds(), and compare size against the manifest accessor extent after applying node transforms.",
+      "expected": "Returned size matches the computed world-space extent of the loaded mesh within tolerance; center equals (min+max)/2.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Scale the pivot uniformly so the model's largest bounding-box dimension becomes exactly 2.0 units",
+      "action": "Call window.getNormalization() and window.getModelBounds() after normalization.",
+      "expected": "Largest normalized bounding-box dimension equals 2.0 and the normalized center is at the world origin. (Tolerance: absolute 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Expose window.getCameraState() returning {position:[x,y,z], target:[x,y,z], fov}.",
+      "action": "Call window.getCameraState() and verify the target is near the normalized model center and the camera is positioned to frame the model.",
+      "expected": "Target within tolerance of origin and camera distance consistent with ~70% vertical fill of a 2.0-unit model.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "window.stepAnimation(dtSeconds) advances the animation by exactly dtSeconds and returns the pivot's current rotation.y in radians.",
+      "action": "Enable turntable at 90 deg/s, call stepAnimation(1.0) twice, and read returned rotation.y.",
+      "expected": "First call returns ~1.5708 rad, second ~3.1416 rad (modulo wrap), matching rate*time. (Tolerance: absolute 1e-3 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "With turntable disabled, stepAnimation must not change rotation.",
+      "action": "Disable turntable, record rotation.y, call stepAnimation(2.0), and re-read rotation.y.",
+      "expected": "rotation.y is unchanged after stepping while disabled. (Tolerance: exact equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Provide window.resetView() that restores the initial camera position/target and sets pivot rotation.y to 0",
+      "action": "Rotate and move the camera, call window.resetView(), then read getCameraState() and rotation.",
+      "expected": "Camera position/target match initial values and pivot rotation.y is 0. (Tolerance: absolute 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "window.log_stat() that returns a JSON string with keys {bounds, normalization, camera, rotationY}",
+      "action": "Call window.log_stat() and parse the returned JSON.",
+      "expected": "Parsed object contains all four keys with values consistent with the other getters. (Tolerance: exact key presence; values within 1e-4)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

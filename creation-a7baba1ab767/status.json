@@ -1,0 +1,15 @@
+{
+  "id": "669801a8-b95e-500a-8ee3-a51fadad3fbd",
+  "sample_id": "creation-a7baba1ab767",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Voxel Index Explorer: integer grid probes and neighbor sampling",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "geometry_nodes/volume/read/voxel_index.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/volume/read/voxel_index.html"
+}

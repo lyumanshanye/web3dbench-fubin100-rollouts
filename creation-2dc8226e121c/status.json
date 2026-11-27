@@ -1,0 +1,17 @@
+{
+  "id": "a9750ee9-0ddc-5c79-b169-5e5fbac10ca1",
+  "sample_id": "creation-2dc8226e121c",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Display Stand Viewer for a Bundled STL with Geometry-Derived Framing",
+  "status": "网页生成完成",
+  "preview_url": "creation-2dc8226e121c/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "thingiverse",
+  "seed_id": "537869",
+  "source_url": "https://www.thingiverse.com/thing:537869",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

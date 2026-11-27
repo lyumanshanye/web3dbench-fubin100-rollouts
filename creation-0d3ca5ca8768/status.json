@@ -1,0 +1,15 @@
+{
+  "id": "3723a49c-00ef-5cf6-ab54-755bf92c92aa",
+  "sample_id": "creation-0d3ca5ca8768",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "IOR Sphere Grid Explorer",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "gltf_samples",
+  "seed_id": "IORTestGrid",
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IORTestGrid"
+}

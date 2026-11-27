@@ -1,0 +1,17 @@
+{
+  "id": "4aa5401c-60a6-5b39-bc3c-b72dd543a136",
+  "sample_id": "creation-cfd47202600a",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Rebuild DeepCAD record 00523189 as an animated extrude sequence",
+  "status": "网页生成完成",
+  "preview_url": "creation-cfd47202600a/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00523189",
+  "source_url": "https://github.com/rundiwu/DeepCAD",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

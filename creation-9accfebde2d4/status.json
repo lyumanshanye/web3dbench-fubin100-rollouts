@@ -1,0 +1,15 @@
+{
+  "id": "eee9f246-8211-56ea-93a3-6b33d0cbe8d0",
+  "sample_id": "creation-9accfebde2d4",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Morph Deformer Sandbox: Modes, Spaces, Envelope and Tangential Constraints",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-DAC2AA0B-3E70-4F5C-A656-1219219092A1",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-CharacterAnimation/files/GUID-DAC2AA0B-3E70-4F5C-A656-1219219092A1.htm"
+}

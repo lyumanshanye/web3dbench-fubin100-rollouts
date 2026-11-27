@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-65d9ea56bc96",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Load it at runtime with fetch; do not hardcode the geometry values.",
+      "action": "Inspect network/source and call log_stat() after load.",
+      "expected": "Fixture is fetched from ./fixtures/00359409.json and log_stat() reports sketchCount 2 and extrudeCount 2. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "Extrude 2 references profile JGC in Sketch 1",
+      "action": "Call goto_step(2) and inspect scene meshes.",
+      "expected": "Exactly one solid mesh exists, built from the Sketch 1 rectangle extruded by 0.0254. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "treat it as a no-op solid that produces no mesh",
+      "action": "Call goto_step(3) and compare mesh count to step 2.",
+      "expected": "Mesh count is unchanged; Extrude 1 adds no visible mesh. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "The rebuilt solid's world bounds must match the fixture's properties.bounding_box within 1e-4 on every axis.",
+      "action": "Read log_stat().worldBounds and compare to fixture bounding_box.",
+      "expected": "min/max on x,y,z each within 1e-4 of the documented bounding box. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Provide a Play/Pause control that advances the step every 800 ms from 0 to 4 and then stops at 4.",
+      "action": "Press Play and sample goto_step state over time.",
+      "expected": "Step increments roughly every 800 ms and halts at 4. (Tolerance: ±150 ms)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Camera framing must be derived from the computed world bounds (not hardcoded)",
+      "action": "Change fixture bounds via a test override and observe camera distance.",
+      "expected": "Camera position/distance scales with computed bounds rather than a fixed constant.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

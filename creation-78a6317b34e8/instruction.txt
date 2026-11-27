@@ -1,0 +1,10 @@
+Build a single-page Three.js scene (ES modules, no network access) that demonstrates two background techniques from the Three.js backgrounds manual: an aspect-corrected background image plane and an inside-out skybox cube, with an orbit camera. Use only procedural geometry and inline data; no external image files are provided.
+
+Requirements:
+1. Background plane: create a plane mesh (id "bgPlane") placed behind the scene content, textured with a procedurally generated canvas texture whose logical image size is 1024x512 (aspect 2.0). Each frame, compute canvasAspect = canvas.clientWidth / canvas.clientHeight and imageAspect = 2.0, then aspect = imageAspect / canvasAspect. Set the texture offset/repeat exactly per the manual: offset.x = aspect > 1 ? (1 - 1/aspect)/2 : 0; repeat.x = aspect > 1 ? 1/aspect : 1; offset.y = aspect > 1 ? 0 : (1 - aspect)/2; repeat.y = aspect > 1 ? 1 : aspect. Expose window.log_bg_state() returning {canvasAspect, aspect, offsetX, offsetY, repeatX, repeatY}.
+2. Skybox: create a cube mesh (id "skybox") of side length 200 centered at origin, rendered with THREE.BackSide, using a CubeTexture built from six 1x1 procedural canvas faces colored per the manual's face order: pos-x red, neg-x green, pos-y blue, neg-y yellow, pos-z magenta, neg-z cyan. The camera must always remain inside this cube.
+3. Camera and controls: PerspectiveCamera with fov 75, near 0.1, far 100, initial position (0,0,3), OrbitControls targeting (0,0,0). Dragging must rotate the camera so all six skybox faces become visible.
+4. Expose window.log_camera() returning {x,y,z} of the camera position, and window.set_canvas_size(w,h) that sets the renderer canvas to w x h CSS pixels and updates the camera aspect.
+5. Provide a small on-screen readout (id "readout") showing the current aspect value to 3 decimals.
+
+All numeric outputs must be derived from the formulas above; do not hardcode offsets.

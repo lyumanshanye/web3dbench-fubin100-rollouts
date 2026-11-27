@@ -1,0 +1,13 @@
+Build a single-page Three.js app (ES modules, no build step, no network access) that renders a pitched roof made of overlapping ceramic tiles and lets the user click a tile to inspect it. Use only the bundled local fixtures under ./fixtures: grey_roof_tiles_diff_1k.jpg (diffuse), grey_roof_tiles_nor_gl_1k.jpg (OpenGL normal), and grey_roof_tiles_rough_1k.jpg (roughness).
+
+1. Roof geometry. Create a gable roof as two rectangular slopes meeting at a ridge along the world X axis. Each slope is 6.0 m wide (X) and 4.0 m long (down-slope, Z), pitched at 35 degrees from horizontal. The ridge sits at y = 3.0 m, centered at x = 0, z = 0. Cover each slope with individual tile meshes arranged in staggered rows: 12 tiles per row along X, 8 rows down the slope, tile footprint 0.5 m (X) by 0.5 m (down-slope). Offset every odd row by half a tile (0.25 m) in X. Each tile is a slightly curved box (or a thin box) 0.5 x 0.02 x 0.5 m, tilted so its lower edge lifts 0.03 m above the slope surface, giving a visible overlap. Assign each tile a stable integer id from 0 to 191 (row-major: id = row * 12 + col, per slope; use ids 0-95 for the +Z slope and 96-191 for the -Z slope).
+
+2. Material. Apply a MeshStandardMaterial to every tile using the three fixtures as map, normalMap, and roughnessMap respectively, with texture repeat set to (1, 1) per tile and normalScale (1, 1). Set metalness to 0.0.
+
+3. Camera and controls. Use a PerspectiveCamera (fov 50, near 0.1, far 100) positioned at (0, 6, 9) looking at (0, 2, 0). Provide OrbitControls-style drag-to-orbit and wheel-to-zoom (you may implement minimal orbit logic yourself).
+
+4. Picking. On pointer click, raycast against all tile meshes. If a tile is hit, highlight it (e.g., emissive color 0x2266ff) and clear any previous highlight. Expose window.log_stat() returning a JSON string with keys: selectedId (integer or null), hitPoint ([x,y,z] rounded to 3 decimals or null), and tileCount (total tile meshes, must equal 192). Also expose window.goto_tile(id) that programmatically selects the tile with the given id (updating the same highlight and selectedId state) and returns true, or false if id is out of range.
+
+5. Reset. Pressing the R key clears the selection (selectedId becomes null, no tile highlighted) without moving the camera.
+
+All numeric values above are exact requirements. Round reported hitPoint coordinates to 3 decimals.

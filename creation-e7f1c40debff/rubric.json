@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-e7f1c40debff",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Derive a normalization scale so the assembled model's largest bounding-box extent maps to 2.0 world units",
+      "action": "Load the page, call window.log_stat(), and inspect the assembled model's overall world bounding box.",
+      "expected": "The largest extent of the assembled model's world bounding box equals 2.0 within tolerance, and the model is centered near the origin.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "with a maximum offset of 0.6 world units at value 1",
+      "action": "Set the exploded control to 1 and read each part's world center via log_stat(); compare to the value-0 centers.",
+      "expected": "Each part's world center shifts by 0.6 along world +Y relative to its assembled position. (Tolerance: ±0.02 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "The assembled state (value 0) must reproduce the original relative part positions exactly.",
+      "action": "Set the exploded control to 0 and compare part world centers to the freshly loaded assembled state.",
+      "expected": "Part world centers at value 0 match the initial assembled centers. (Tolerance: ±0.001 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a part highlights it (e.g., emissive tint) and displays its name and its current world-space bounding-box size",
+      "action": "Raycast-click on the Card_Card_0 mesh and read the text panel and log_stat().selected.",
+      "expected": "The panel shows 'Card_Card_0' and its world-space size; log_stat().selected equals 'Card_Card_0'. (Tolerance: exact string match; size ±0.02)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking empty space clears the selection.",
+      "action": "After selecting a part, click a screen region with no geometry and read log_stat().selected.",
+      "expected": "log_stat().selected is null and the highlight is removed. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Frame the camera from the computed world bounds so the whole model is visible at load",
+      "action": "Load the page and check that all three parts project inside the viewport; then click the reset-camera button.",
+      "expected": "All parts are within the viewport at load and after reset, with the camera derived from computed bounds.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Expose window.log_stat() returning a JSON-serializable object with keys: exploded",
+      "action": "Call window.log_stat() and JSON.stringify the result.",
+      "expected": "Returns an object with exploded, selected, and parts (three entries with name, worldSize, worldCenter), serializable without error. (Tolerance: exact key presence)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

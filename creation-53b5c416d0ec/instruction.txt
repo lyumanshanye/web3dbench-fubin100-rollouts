@@ -1,0 +1,13 @@
+Build a single-page Three.js fog laboratory (no build step required; a plain HTML+module or bundled script is fine) that runs offline with no network access and no external assets. All geometry is procedural. Use a perspective camera with fov 45, near 0.1, far 5, positioned at (0, 0, 2) looking at the origin, and a renderer sized to the window.
+
+1. Scene content. Create a row of 5 cubes, each 1 unit per side, centered at x = -2, -1, 0, 1, 2, y = 0, z = 0, with distinct material colors. Give each cube a stable name: cube0 through cube4 (left to right). Add a second group of 2 "interior" boxes, each 0.5 units per side, at (0, 0.9, 0) and (0, -0.9, 0), named interior0 and interior1, whose materials have fog = false. All other materials keep fog = true.
+
+2. Fog state. Initialize scene.fog = new THREE.Fog('lightblue', 1, 2) and set scene.background to the same color so the scene fades seamlessly. Expose a helper object with getters/setters for near, far, and color (a CSS 6-digit hex string like '#aabbcc'). Setting near must raise far to at least near (far = max(far, near)); setting far must lower near to at most far (near = min(near, far)). Setting color must update both scene.fog.color and scene.background to the same value.
+
+3. Animation. Rotate every cube about the Y axis at 0.5 rad/s and every interior box about the X axis at 0.5 rad/s, driven by a clock delta so motion is frame-rate independent. Provide a pause/resume toggle that freezes rotation without resetting angles.
+
+4. Controls. Provide numeric inputs for near and far (range 0.1 to 5, step 0.1) and a color input. After any change, apply the clamping rules from requirement 2 and reflect the clamped values back into the inputs.
+
+5. State logging. Expose window.log_stat() returning a plain object with keys: near, far, color (lowercase '#rrggbb'), paused (boolean), and cubes (array of 5 objects each with name, x, y, z, rotationY rounded to 3 decimals). Also expose window.set_fog(near, far, colorHex) that applies the same clamping and color sync, and window.goto_state(near, far, colorHex, paused) that applies state and sets the pause flag.
+
+6. Reset. A Reset button restores near = 1, far = 2, color '#add8e6', paused = false, and all rotation angles to 0.

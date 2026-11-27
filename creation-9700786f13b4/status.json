@@ -1,0 +1,15 @@
+{
+  "id": "e24dae38-540b-5f3c-8ff5-832d00f317a1",
+  "sample_id": "creation-9700786f13b4",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Reconstruct DeepCAD record 00499409 as a parametric extruded plate with six holes",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00499409",
+  "source_url": "https://github.com/rundiwu/DeepCAD"
+}

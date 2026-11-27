@@ -1,0 +1,15 @@
+{
+  "id": "636c69ee-64ed-510c-b3d3-89070a1f85de",
+  "sample_id": "creation-5ef96d873209",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Heat-Glow Scene with Kelvin-Driven Emission",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "heat.txt",
+  "source_url": "https://docs.marmoset.co/docs/heat/"
+}

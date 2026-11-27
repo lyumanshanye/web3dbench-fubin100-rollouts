@@ -1,0 +1,15 @@
+{
+  "id": "f99aa05f-54c8-599f-8692-b02a95ff3aaf",
+  "sample_id": "creation-462000f84960",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "3D Shell-Extension Inspector for a File Dialog",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-when-opening-or-saving-a-file.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-when-opening-or-saving-a-file"
+}

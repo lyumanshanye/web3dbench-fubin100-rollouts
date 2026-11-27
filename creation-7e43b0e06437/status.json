@@ -1,0 +1,81 @@
+{
+  "id": "275c88d9-1ca7-5158-a886-4f1ebacae121",
+  "sample_id": "creation-7e43b0e06437",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Bunny Girl Headband Viewer with Saved Display Settings",
+  "status": "网页生成完成",
+  "preview_url": "creation-7e43b0e06437/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 43,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-57-410Z.jpeg",
+          "evidence/page-2026-11-27T19-12-24-328Z.jpeg",
+          "evidence/page-2026-11-27T19-12-33-092Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-077Z.jpeg"
+        ],
+        "reason": "All stated flows were delivered coherently: exact-model loading, automatic framing, orbit and zoom, spin and background controls, reload persistence limited to settings, and a full reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-12-24-328Z.jpeg",
+          "evidence/page-2026-11-27T19-12-43-587Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-077Z.jpeg",
+          "evidence/page-2026-11-27T19-13-11-175Z.jpeg"
+        ],
+        "reason": "Advertised controls are clear and responsive. Persistence, reset, reload recovery, repeated toggling, and narrow-layout interaction all worked without a broken sequence.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-57-410Z.jpeg",
+          "evidence/page-2026-11-27T19-12-07-928Z.jpeg",
+          "evidence/page-2026-11-27T19-12-12-086Z.jpeg",
+          "evidence/page-2026-11-27T19-12-39-057Z.jpeg"
+        ],
+        "reason": "The measured model appears well framed from the start, and varied camera views show consistent form, depth, occlusion, and soft material shading. No key-view geometry defects were observed.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-57-410Z.jpeg",
+          "evidence/page-2026-11-27T19-12-51-077Z.jpeg",
+          "evidence/page-2026-11-27T19-13-11-175Z.jpeg"
+        ],
+        "reason": "Initial load, reload, repeat toggles, reset, and mobile resize all remained functional. The GLB returned 200 and no console errors or warnings were recorded.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-57-410Z.jpeg",
+          "evidence/page-2026-11-27T19-12-24-328Z.jpeg",
+          "evidence/page-2026-11-27T19-12-54-349Z.jpeg"
+        ],
+        "reason": "The sculptural model, restrained color palette, typography, and floating control panel form a coherent, purposeful presentation. The controls remain readable across desktop and mobile.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
+  "source": "objaverse",
+  "seed_id": "6ddbd1b3b15b41ecad799ee9e73de3d6",
+  "source_url": "https://sketchfab.com/3d-models/6ddbd1b3b15b41ecad799ee9e73de3d6",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

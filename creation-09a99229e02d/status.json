@@ -1,0 +1,17 @@
+{
+  "id": "bd76f9b3-4b03-5cbe-8f6a-5453c8716de8",
+  "sample_id": "creation-09a99229e02d",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Harvested-Field Diorama with Stubble Rows, Bales, and HDR Sky",
+  "status": "网页生成完成",
+  "preview_url": "creation-09a99229e02d/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_hdris",
+  "seed_id": "harvest",
+  "source_url": "https://polyhaven.com/a/harvest",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

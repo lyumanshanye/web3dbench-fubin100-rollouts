@@ -1,0 +1,15 @@
+{
+  "id": "c6bd43bf-0224-580b-9da2-0fd2c64ee3dd",
+  "sample_id": "creation-954f2223be7d",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Multi-Scene Diagram Canvas with Scissored Viewports",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "threejs",
+  "seed_id": "multiple-scenes.html",
+  "source_url": "https://threejs.org/manual/multiple-scenes.html"
+}

@@ -1,0 +1,15 @@
+Build a single-page Three.js app (ES modules, no network access at runtime) that loads the bundled model ./fixtures/B07QTKCT1Q.glb and places it inside a procedurally generated shelf unit under explicit spatial constraints. The model's semantic front is unknown; do not assume any facing direction.
+
+1. Loading and measurement. Load the GLB with GLTFLoader. After load, compute the world-space axis-aligned bounding box of the whole loaded scene using THREE.Box3().setFromObject(scene). Do not hardcode dimensions. Report the measured size as window.log_stat() output under keys sizeX, sizeY, sizeZ (world units, 3 decimals). The manifest records a root node translation of [0.0, 0.366902977228165, 5.96046447753906e-08] and uniform scale 0.549909949302673, so your measured size must reflect those transforms applied to the mesh accessor bounds; the expected values are sizeX ~1.0998, sizeY ~0.7337, sizeZ ~0.6997 (tolerance +/-0.01 world units).
+
+2. Normalization. Uniformly scale the loaded model so its largest world dimension equals exactly 1.0 (scale factor = 1.0 / max(sizeX, sizeY, sizeZ)). After scaling, re-center the model so its bounding-box center sits at the origin of a group named "item".
+
+3. Shelf unit. Build a shelf from BoxGeometry panels: a back panel, two side panels, and three horizontal shelves. Interior width W = 1.6, interior depth D = 0.8, shelf spacing H = 0.7 (all world units, Y up). Shelves are at local Y = 0.0, 0.7, and 1.4. Panels are 0.05 thick. Name the group "shelf".
+
+4. Placement constraint. Place the "item" group on the middle shelf (local Y = 0.7) so that: (a) the item's bottom face rests exactly on the shelf top surface (shelf top = 0.7 + 0.025), (b) the item's bounding box stays fully inside the interior footprint (|x| <= W/2 - 0.05 and |z| <= D/2 - 0.05 for every corner), and (c) the item is centered in X and Z. If the normalized item cannot fit (any dimension exceeds the interior), clamp its scale down until it fits and log fitClamped = true via window.log_stat(). For this asset the normalized max dimension is 1.0, which is less than the interior width 1.6 and depth 0.8, so fitClamped must be false.
+
+5. Interaction. OrbitControls with damping. A raycaster must let the user click a shelf to select it; the selected shelf's material color changes to 0x44aa88 and the previously selected shelf reverts to 0x888888. Log the selected shelf index (0, 1, or 2) under key selectedShelf.
+
+6. Required function. Expose window.log_stat() returning a JSON-serializable object containing sizeX, sizeY, sizeZ, fitClamped, and selectedShelf. Also expose window.goto_shelf(n) that programmatically selects shelf n (0-2) and updates colors identically to a click.
+
+Use a perspective camera framed from the measured bounds, a neutral background, and a directional light plus ambient light.

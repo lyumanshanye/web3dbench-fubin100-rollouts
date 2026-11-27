@@ -1,0 +1,15 @@
+{
+  "id": "ed514d31-4f50-5a0a-af29-04f51924f131",
+  "sample_id": "creation-53b5c416d0ec",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Fog Lab with Clamped Near/Far, Synced Background, and Fog-Exempt Interior",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "threejs",
+  "seed_id": "fog.html",
+  "source_url": "https://threejs.org/manual/fog.html"
+}

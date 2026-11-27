@@ -1,0 +1,17 @@
+{
+  "id": "da90e023-ca06-5573-9f59-658633f7ec35",
+  "sample_id": "creation-efac682362e4",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Bundled GLB Inspector: Geometry-Derived Framing and Deterministic Picking",
+  "status": "网页生成完成",
+  "preview_url": "creation-efac682362e4/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B07BW8PWHT",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/T/B07BW8PWHT.glb",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

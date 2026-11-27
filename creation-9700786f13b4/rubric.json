@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "creation-9700786f13b4",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The assembled solid's world-space axis-aligned bounding box must equal min (-0.03,-0.03,0.0) and max (0.03,0.03,0.0035) within 1e-4 per component.",
+      "action": "Call window.log_stat() and read boundingBoxMin and boundingBoxMax.",
+      "expected": "boundingBoxMin = [-0.03,-0.03,0.0] and boundingBoxMax = [0.03,0.03,0.0035], each component within 1e-4. (Tolerance: 1e-4 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Subtract six cylindrical through-holes of radius 0.0025, axis parallel to +Z, spanning the full 0..0.0035 thickness",
+      "action": "Call window.log_stat() and inspect holeCount; raycast downward through each documented hole center to confirm no surface is hit inside the hole radius.",
+      "expected": "holeCount = 6 and each of the six centers is an actual opening through the full thickness. (Tolerance: hole radius 0.0025, center tolerance 1e-4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Tessellate the arc with at least 24 segments.",
+      "action": "Call window.log_stat() and read arcSegments; visually confirm the (0.03,-0.03) corner is rounded while the other three corners are sharp.",
+      "expected": "arcSegments >= 24 and the rounded corner spans from (0.03,-0.01) to (0.01,-0.03). (Tolerance: arcSegments integer >= 24)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Extrude the outer profile from z = 0 to z = 0.0035",
+      "action": "Call window.log_stat() and read extrudeDistance; verify the solid's z extent matches.",
+      "expected": "extrudeDistance = 0.0035 and z extent is [0, 0.0035]. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Also expose window.setHoleVisible(index, visible) toggling hole index 0..5",
+      "action": "Call window.setHoleVisible(3, false) then window.setHoleVisible(9, true); re-read log_stat() and raycast at (0.0,0.02).",
+      "expected": "Hole 3 becomes filled (raycast hits surface) and the out-of-range call throws nothing and changes nothing.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Provide a \"Reset view\" button restoring the initial camera pose.",
+      "action": "Drag-rotate and wheel-zoom the camera, then click \"Reset view\".",
+      "expected": "Camera position and target return to the initial framing pose. (Tolerance: 1e-3 on camera position components)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

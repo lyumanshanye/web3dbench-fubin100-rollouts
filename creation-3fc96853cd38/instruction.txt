@@ -1,0 +1,15 @@
+Build a single-page Three.js app (no build step required; ES modules from a local copy of three are fine) that demonstrates a Marmoset-style Cutout shading model on procedural geometry, and make camera picking obey the same cutout rule. There are no bundled model or texture files: generate everything procedurally.
+
+Requirements:
+
+1. Scene and geometry. Create a flat quad of size 4 x 4 units in the XY plane at z = 0, centered at the origin, with 128 x 128 segments. Give it a MeshBasicMaterial-like custom ShaderMaterial. Add a PerspectiveCamera at (0, 0, 6) looking at the origin, and an OrbitControls-style orbit (you may implement a minimal orbit yourself) so the user can rotate and zoom.
+
+2. Procedural alpha mask. Define the mask as a function of the quad's local UV in [0,1]^2: alpha(u,v) = 0.5 + 0.5 * sin(12 * u) * cos(12 * v). This value is the grayscale mask, in [0,1]. Expose a uniform `uAlpha` (default 1.0, range [0,1]) that multiplies the mask, and a uniform `uThreshold` (default 0.5, range [0,1]). A fragment is rendered only when `uAlpha * mask >= uThreshold`; otherwise it is discarded (hard edge, no blending).
+
+3. Channel selection. Provide a UI control with options R, G, B, A. For this procedural mask, define the four channels as: R = mask, G = 1 - mask, B = 0.5, A = 1.0. The selected channel's value replaces `mask` in the rule above. Default channel is R.
+
+4. Picking. On pointer click, raycast against the quad. A hit only counts if the hit point's UV, evaluated through the same channel + alpha + threshold rule, is visible. If the hit is on a clipped (discarded) region, report no hit. Display the last hit result (hit or miss, and the UV if hit) in a DOM readout.
+
+5. State logging. Expose `window.log_stat()` returning a JSON-serializable object with keys: `channel` (string), `alpha` (number), `threshold` (number), `visibleFraction` (number, the fraction of the 128x128 grid whose mask passes the rule, computed on the CPU with the same formula), and `lastHit` (null or {u, v}). Also expose `window.setParams({channel, alpha, threshold})` to update state programmatically and re-render.
+
+6. Determinism. All values must be derived from the formulas above; no randomness. The visible fraction must match the shader's discard rule exactly (same comparison, same channel mapping).

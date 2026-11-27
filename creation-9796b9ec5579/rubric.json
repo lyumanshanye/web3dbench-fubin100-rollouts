@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-9796b9ec5579",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Cover each slope with individual tile meshes arranged in staggered rows: 12 tiles per row along X, 8 rows down the slope",
+      "action": "Load the app, call window.log_stat(), and count tile meshes in the scene graph.",
+      "expected": "tileCount equals 192 (96 per slope) and tiles are arranged in 8 rows of 12 with odd rows offset by 0.25 m in X. (Tolerance: exact integer 192; offset within 0.001 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Assign each tile a stable integer id from 0 to 191 (row-major: id = row * 12 + col, per slope; use ids 0-95 for the +Z slope and 96-191 for the -Z slope).",
+      "action": "Call window.goto_tile(0), window.goto_tile(95), window.goto_tile(96), window.goto_tile(191), and window.goto_tile(192).",
+      "expected": "First four return true and set selectedId to the matching id; goto_tile(192) returns false and leaves selection unchanged. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "On pointer click, raycast against all tile meshes. If a tile is hit, highlight it (e.g., emissive color 0x2266ff) and clear any previous highlight.",
+      "action": "Simulate a pointer click at the screen center where a tile is visible, then read window.log_stat().",
+      "expected": "selectedId is a valid integer in [0,191], hitPoint is a 3-element array, and exactly one tile has the highlight emissive color. (Tolerance: hitPoint rounded to 3 decimals; single highlighted tile)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Apply a MeshStandardMaterial to every tile using the three fixtures as map, normalMap, and roughnessMap respectively",
+      "action": "Inspect each tile material's map, normalMap, and roughnessMap references and metalness.",
+      "expected": "All three maps are non-null and reference the bundled fixtures; metalness equals 0.0. (Tolerance: metalness within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Pressing the R key clears the selection (selectedId becomes null, no tile highlighted) without moving the camera.",
+      "action": "Select a tile, record camera position, dispatch an R keydown, then read log_stat() and camera position.",
+      "expected": "selectedId is null, no tile is highlighted, and camera position is unchanged. (Tolerance: camera position within 0.001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "The ridge sits at y = 3.0 m, centered at x = 0, z = 0.",
+      "action": "Query the world-space bounding box of the roof group.",
+      "expected": "The top of the roof reaches y = 3.0 m and the roof is centered at x = 0, z = 0. (Tolerance: 0.01 m)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

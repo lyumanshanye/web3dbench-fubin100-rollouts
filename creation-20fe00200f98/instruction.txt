@@ -1,0 +1,5 @@
+I'd love a little autumn lakeshore scene I can spin around and just watch. Please build it with Three.js in a single page, and use the bundled panorama at ./fixtures/promenade_de_vidy_1k.hdr as the sky and the lighting so it actually feels like a calm fall day by the water.
+
+Here's the vibe I'm after: a flat sandy beach strip along one side, a calm lake filling the rest, a few simple trees with autumn-colored canopies, a fallen log lying on the beach, and a low wooden fence running along the back. Let some leaves drift down slowly and settle, and make the water shimmer gently so it feels alive but peaceful.
+
+I want to be able to drag to orbit the camera and scroll to zoom, and there should be a button that resets the view. Please also add a small on-screen readout showing how many leaves have landed so far. Keep it all running smoothly and make sure it works even if the HDR is slow to load.

@@ -1,0 +1,15 @@
+{
+  "id": "c9494959-4201-5603-8c91-c00156e7f40c",
+  "sample_id": "creation-01bec3132c70",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Metallic Comparison Viewer from CompareMetallic GLB",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "gltf_samples",
+  "seed_id": "CompareMetallic",
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareMetallic"
+}

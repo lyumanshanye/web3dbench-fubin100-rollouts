@@ -1,0 +1,12 @@
+I want a little 3D masking playground inspired by ZBrush's masking tools. Build a single-page Three.js app (no network, no external assets) that shows a symmetric humanoid-ish blob mesh I can paint a mask onto, then refine it with buttons.
+
+Make the mesh procedurally: a sphere of radius 1 centered at the origin, subdivided enough to have a few thousand vertices, and give every vertex a mask value between 0 and 1 (start all at 0). Color each vertex from dark gray (mask 0) to bright orange (mask 1) so I can see the mask.
+
+Let me paint by clicking and dragging on the mesh: vertices near the hit point get their mask set to 1. Then give me buttons for the ZBrush-style operations I read about:
+- Boost Mask: push every partially masked vertex closer to fully masked, without changing which vertices are masked at all.
+- Dilute Mask: push masked vertices back toward unmasked.
+- Mirror By Posable Symmetry: copy the mask from one side of the mesh to the other at the same intensity, using the symmetry axis the topology gives you.
+- Flip By Posable Symmetry: swap the two sides' masks.
+- A Clear button to reset everything to 0.
+
+I also want a small readout showing how many vertices are fully masked, partially masked, and unmasked, and a way to log the current mask stats to the console. Keep the camera orbitable so I can look at both sides.

@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-65cdbb699c4a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "switch the text between left/center/right alignment and top/middle/bottom alignment",
+      "action": "Set horizontalAlign to 'left' then 'right' and read the world-space X bounds of the visible glyph meshes via the scene graph.",
+      "expected": "With 'left' the minimum glyph X equals the plaque's left inner margin; with 'right' the maximum glyph X equals the right inner margin; 'center' centers the glyph group on X=0. (Tolerance: ±0.02 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "change the character spacing and line spacing with sliders, and have the letters actually move around on the plaque",
+      "action": "Increase charSpacing from 0.15 to 0.35 and compare the X distance between the first two glyph centers before and after.",
+      "expected": "The gap between adjacent glyph centers grows by exactly 0.20 units and the glyph group stays within the plaque bounds. (Tolerance: ±0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a couple of \"artboards\" I can flip between, where each artboard shows a different short word, and only the active one is visible",
+      "action": "Switch the active artboard from 'A' to 'B' and count visible glyph meshes per artboard group.",
+      "expected": "Artboard A's glyph group has visible=false and artboard B's has visible=true; exactly one artboard group is visible at a time. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "reorder layers (each layer nudges its letters slightly in Z so I can see the stacking)",
+      "action": "Move the 'top' layer to index 0 in the layer stack and read each layer group's Z position.",
+      "expected": "Layer Z offsets follow the new order (0.00, 0.02, 0.04 assigned by stack index) and render order matches the stack order. (Tolerance: ±0.001 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "the blobs blending together smoothly instead of blowing out to white when I click the same spot over and over",
+      "action": "Call window.log_stat() after stamping the same plaque point 10 times and read the reported peak accumulated stamp value.",
+      "expected": "Peak accumulated value stays below 1.0 (asymptotic blend, no clamp to white) and log_stat() reports alignment, spacing, active artboard, layer order, and peak value. (Tolerance: peak < 1.0 and > 0.5)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "c6b83c7e-7662-5ac6-9ef1-e8afefc2e417",
+  "sample_id": "creation-87865af10162",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Maya-style Viewport Shading & Lighting Mode Simulator",
+  "status": "网页生成完成",
+  "preview_url": "creation-87865af10162/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 50,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-21-172Z.jpeg",
+          "evidence/page-2026-11-27T19-08-45-934Z.jpeg",
+          "evidence/page-2026-11-27T19-09-37-422Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: three objects with procedural checker, two lights, four button+hotkey modes with immediate scene updates, log_stat() with six correctly typed keys and correct defaults, 16:9 gate, orbit camera at the specified view.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-34-526Z.jpeg",
+          "evidence/page-2026-11-27T19-09-28-389Z.jpeg",
+          "evidence/page-2026-11-27T19-09-37-422Z.jpeg"
+        ],
+        "reason": "Controls are discoverable in a toolbar with hotkey badges, pressed state, status chips and toasts; sequences, reversals and reload recovery are all reliable.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-21-172Z.jpeg",
+          "evidence/page-2026-11-27T19-08-56-795Z.jpeg",
+          "evidence/page-2026-11-27T19-09-02-583Z.jpeg"
+        ],
+        "reason": "Shapes, positions, scale and materials match the brief; lighting, shadows, depth and occlusion are consistent across orbit views and shading/texture/light states.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-07-325Z.jpeg",
+          "evidence/page-2026-11-27T19-09-28-389Z.jpeg",
+          "evidence/page-2026-11-27T19-09-37-422Z.jpeg"
+        ],
+        "reason": "Stable across desktop/mobile viewports, repeated toggles, combined states and reload; zero console errors or failed requests; mobile layout fully usable.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-21-172Z.jpeg",
+          "evidence/page-2026-11-27T19-08-39-790Z.jpeg",
+          "evidence/page-2026-11-27T19-09-07-325Z.jpeg"
+        ],
+        "reason": "Coherent Maya-style dark viewport aesthetic with disciplined amber accents, legible toolbar typography, state-driven labels and a HUD that reinforces understanding of the display modes.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
+  "source": "maya",
+  "seed_id": "GUID-DE4AA402-E716-4BDF-ACA8-025A4BCFAF35",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-LightingShading/files/GUID-DE4AA402-E716-4BDF-ACA8-025A4BCFAF35.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

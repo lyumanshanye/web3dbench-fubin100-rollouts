@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-9da2fd4ccee0",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initialize with exactly 4 points: P0=(0,0), P1=(2,1), P2=(4,0), P3=(6,1), all handleType \"auto\", tilt 0.",
+      "action": "Load the page and call window.log_stat().",
+      "expected": "pointCount is 4 and points match the four specified coordinates with handleType \"auto\" and tilt 0. (Tolerance: exact for counts and handleType; coordinates within 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "duplicates the currently selected point, offsets the duplicate by (+1, 0) from the original, appends it immediately after the original in the array",
+      "action": "Select P1, press E, then call log_stat().",
+      "expected": "pointCount becomes 5 and the new point sits at (3,1) immediately after P1 in the array. (Tolerance: position within 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "\"aligned\" forces handleIn and handleOut to be exactly opposite (collinear through the point) with equal length",
+      "action": "Select a point, cycle handleType to \"aligned\", then read handleIn and handleOut for that point from log_stat().",
+      "expected": "handleIn equals -handleOut (opposite direction, equal length) within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Pressing Ctrl-T increases the selected point's tilt by 15 degrees (wrapping at 360)",
+      "action": "Select a point with tilt 0 and press Ctrl-T three times, then read tilt via log_stat().",
+      "expected": "tilt equals 45 degrees. (Tolerance: exact integer degrees)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose window.resetScene() restoring the initial 4 points.",
+      "action": "Extrude a point, then call window.resetScene() and log_stat().",
+      "expected": "pointCount returns to 4 with the original coordinates and tilt 0. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Clicking a point sphere selects it (highlight in a distinct color).",
+      "action": "Click the sphere at P2 and read selectedId from log_stat().",
+      "expected": "selectedId corresponds to P2 and its material color differs from unselected points.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

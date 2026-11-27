@@ -1,0 +1,11 @@
+Build a browser-based Three.js app that reconstructs the solid described by the bundled DeepCAD record at ./fixtures/00527562.json. Load and parse that JSON at runtime; do not hardcode the geometry as literals. The record contains one Sketch (entity F8u2PbcLaGYlk9Q_0) with an outer profile JGC whose loop is four Line3D curves, and one ExtrudeFeature (Fqe1AZzg144uhbq_0) with extent_type OneSideFeatureExtentType and AlongDistance value 0.0508.
+
+Requirements:
+1. Parse the sketch loop from the fixture and build a closed 2D profile in the sketch's local plane. The four line endpoints in the record are (0,0), (0.0508,0), (0.0508,0.0508), (0,0.0508) in local x/y, forming a 0.0508 x 0.0508 square. Construct the profile from these parsed points, not from constants.
+2. Apply the sketch transform from the record: origin (0,0,0), x_axis (1,0,0), y_axis (0,0,1), z_axis (0,-1,0). Extrude the profile by the parsed AlongDistance (0.0508) along the sketch's local z axis, mapped into world space by the transform. The resulting solid must be a closed box.
+3. The world-space bounding box of the solid must match the record's bounding_box: min (0,-0.0508,0), max (0.0508,0,0.0508), within a tolerance of 1e-4 on each axis. Expose window.getBounds() returning {min:[x,y,z], max:[x,y,z]} computed from the actual mesh geometry.
+4. Provide an orbit camera framed to the solid's computed bounds (not fixed constants), with a grid or ground reference. Provide a slider (range 0.01 to 0.20, default 0.0508) that re-extrudes the solid to the chosen depth and updates the bounding box live.
+5. Expose window.setDepth(d) that sets the extrusion depth, rebuilds the solid, and returns the new bounding box in the same format as getBounds(). Expose window.getDepth() returning the current depth.
+6. Render the solid with a distinct material and show a small on-screen readout of the current depth and bounding box min/max values, updated whenever depth changes.
+
+All geometry must be derived from the parsed fixture and the depth parameter; no external network access is required.

@@ -1,0 +1,15 @@
+Build a browser Three.js scene (ES modules, no network at runtime) that loads the bundled model at ./fixtures/B086VNNCNG.glb and acts as a single-object inspector with geometry-derived camera framing and click-to-pick behavior. The manifest records one node (index 0, name "RootNode") referencing mesh 0 with identity translation/rotation/scale, and one material named "B086VNNCNG_TRB_MDL_MR". Do not hardcode dimensions; measure them from the loaded geometry.
+
+1. Loading and bounds: Load the GLB, add it to the scene, and compute the world-space axis-aligned bounding box (Box3.setFromObject) after applying node transforms. Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in world units. All values must be derived from the loaded geometry, not constants.
+
+2. Geometry-derived framing: On load and on window.resetCamera(), position a PerspectiveCamera (fov 45, near 0.01, far 1000) so the whole bounding box is visible with margin. Compute the bounding-sphere radius r as box.getBoundingSphere(new THREE.Sphere()).radius (the Box3 bounding-sphere convention, not the half-diagonal), then compute the camera distance from r and fov: distance = r / sin(fov/2 in radians) * 1.15. Aim the camera at the box center along +Z (camera at center + [0, 0, distance]). Expose window.getCameraState() returning {position:[x,y,z], target:[x,y,z], distance:number}.
+
+3. Orbit controls: Allow mouse-drag orbit and wheel zoom around the box center. Clamp zoom so the camera distance stays within [0.5 * distance0, 4 * distance0], where distance0 is the initial framing distance from step 2.
+
+4. Raycast picking: On a left click (not a drag), raycast from the pointer through the camera against the loaded mesh. If it hits, place a small marker (a sphere of radius 0.02 * max(size)) at the hit point and record the hit. Expose window.getLastPick() returning {hit:boolean, point:[x,y,z]|null, distance:number|null}. Clicking empty space sets hit:false and clears the marker.
+
+5. Deterministic logging: Expose window.log_stat() returning a JSON-serializable object {bounds:getModelBounds(), camera:getCameraState(), lastPick:getLastPick()} so state can be read without screenshots.
+
+6. Reset: window.resetCamera() restores the step-2 framing and clears the last pick and marker. Provide a visible on-screen button that calls resetCamera().
+
+All required functions must be attached to window. The scene must render the model with a neutral background and a directional light so the mesh is visible.

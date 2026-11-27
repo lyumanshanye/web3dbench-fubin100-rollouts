@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-77995531daa3",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "use it as both scene.background and scene.environment",
+      "action": "Inspect scene.background and scene.environment after load.",
+      "expected": "Both reference the loaded HDR texture with EquirectangularReflectionMapping. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "Name the meshes 'deck', 'railLeft', 'railRight', and 'overpass'",
+      "action": "Query scene by name and read geometry parameters.",
+      "expected": "deck is 40x0.5x8 with top at y=0; railings 0.2 wide, 1.2 tall along Z edges; overpass 6x0.6x12 at y=6. (Tolerance: ±0.05 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "group the deck and both railings under a Group named 'bridgeRoot'",
+      "action": "Check parent relationships in the scene graph.",
+      "expected": "deck, railLeft, railRight are children of bridgeRoot; overpass is not a child of bridgeRoot. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "completing one full round trip every 8 seconds",
+      "action": "Call window.log_stat() at t=0, t=2, t=4, t=6 and t=8 and compare trafficX and trafficDir.",
+      "expected": "At t=0 trafficX≈-20 dir +1; at t=2 trafficX≈0; at t=4 trafficX≈+20; at t=6 trafficX≈0 dir -1; at t=8 trafficX≈-20. (Tolerance: ±0.1 units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "clicking the overpass mesh with the raycaster must toggle its material color",
+      "action": "Simulate a click ray hitting the overpass, then a click on empty space.",
+      "expected": "Overpass color toggles 0x888888<->0xff8800 on hit; empty-space click leaves color unchanged. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "handle window resize by updating camera aspect and renderer size",
+      "action": "Dispatch a resize event to a new viewport size.",
+      "expected": "camera.aspect matches new width/height and renderer size updates. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

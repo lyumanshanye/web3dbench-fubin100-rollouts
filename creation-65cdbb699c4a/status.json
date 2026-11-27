@@ -1,0 +1,17 @@
+{
+  "id": "ba570a2b-c3ab-5cdd-a1ce-f413fcd7ff78",
+  "sample_id": "creation-65cdbb699c4a",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Text-Resource Plaque with Layer Stack and Normal-Stamp Accumulation",
+  "status": "网页生成完成",
+  "preview_url": "creation-65cdbb699c4a/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "invalid",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/release-notes/old-versions/version-10-0.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/old-versions/version-10-0",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

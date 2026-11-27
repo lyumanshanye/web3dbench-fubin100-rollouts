@@ -1,0 +1,17 @@
+{
+  "id": "2148fd06-0291-5da3-a973-2b3457473bb5",
+  "sample_id": "creation-803a82b0e9ed",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "MultiUV GLB Inspector with UV-Set Probe and Documented Camera View",
+  "status": "网页生成完成",
+  "preview_url": "creation-803a82b0e9ed/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "gltf_samples",
+  "seed_id": "MultiUVTest",
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MultiUVTest",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

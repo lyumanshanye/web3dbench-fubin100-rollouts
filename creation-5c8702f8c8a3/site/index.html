@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubic Gyroid Lattice</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-5c8702f8c8a3/site/assets/index-DTYJcPY2.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-5c8702f8c8a3/site/assets/index-BQdpI7UZ.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <aside class="panel" aria-label="Viewer controls">
+      <header>
+        <h1>Cubic Gyroid</h1>
+        <p class="subtitle">sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x)</p>
+      </header>
+      <section class="hud" aria-live="polite">
+        <div>
+          <span class="label">Fixture triangles</span>
+          <strong id="fixture-triangles">Parsing…</strong>
+        </div>
+        <div>
+          <span class="label">Largest fixture extent</span>
+          <strong id="fixture-extent">—</strong>
+        </div>
+        <div>
+          <span class="label">Lattice points</span>
+          <strong id="lattice-points">—</strong>
+        </div>
+      </section>
+      <section class="sliders">
+        <label for="L">
+          <span>L <output id="L-value">10</output></span>
+          <input id="L" type="range" min="4" max="20" step="0.5" value="10" />
+        </label>
+        <label for="N">
+          <span>N <output id="N-value">24</output></span>
+          <input id="N" type="range" min="8" max="48" step="1" value="24" />
+        </label>
+        <label for="threshold">
+          <span>Threshold <output id="threshold-value">0.15</output></span>
+          <input id="threshold" type="range" min="0.05" max="0.5" step="0.01" value="0.15" />
+        </label>
+      </section>
+      <div class="legend">
+        <span><i class="positive"></i>f &gt; 0</span>
+        <span><i class="negative"></i>f &lt; 0</span>
+      </div>
+      <div class="buttons">
+        <button id="save" type="button">Save view</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </aside>
+    <canvas id="scene" aria-label="Three-dimensional cubic gyroid point cloud"></canvas>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, no network) that reconstructs the CAD record bundled at ./fixtures/00524212.json as 3D geometry. The fixture is a DeepCAD JSON document with entities: a Sketch ("Sketch 1") whose outer profile JGC is a rectangle, an ExtrudeFeature ("Extrude 1") that extrudes JGC along +Z by 1.97, and a second Sketch ("Sketch 2") whose outer profile JJy is a rectangle with a slot pattern. All sketch coordinates are in the XY plane (z=0); the sketch transform is identity. Units are arbitrary; use them directly as world units.
+
+1. Base solid: extrude Sketch 1 profile JGC from z=0 to z=1.97. JGC is the rectangle with corners (x,y) = (0,0), (-0.48,0), (-0.48,0.34), (0,0.34). Render it as a closed solid (BoxGeometry 0.48 x 0.34 x 1.97 positioned so its min corner is at x=-0.48, y=0, z=0). Give it a distinct material and name the mesh "base".
+
+2. Slot plate: extrude Sketch 2 profile JJy from z=0 to z=1.97. JJy is the rectangle x in [-0.24, 0.24], y in [-0.985, 0.985]. Inside it, the record defines a vertical slot pattern: the outer loop has a notch cut at y in [-0.985, -0.935] with x in [-0.19, 0.19], and the inner loops JJW, JJu, JJS, JJq, JJO, JJm, JJK, JJi, JJG, JJe, JJC are rectangular cutouts. Reconstruct the plate as the outer rectangle minus these rectangular cutouts, using the exact loop coordinates from the fixture (read them from the JSON at runtime; do not hardcode). Name the mesh "plate".
+
+3. Spatial constraint: the plate must be positioned so its bottom face is coplanar with the base solid's bottom face (both at z=0) and the plate's x-center is at x=0. The base solid's x-center is at x=-0.24. Expose a slider (range -1.0 to 1.0, step 0.01, default 0.0) that offsets the plate along X; the plate must never intersect the base solid when the offset is 0.0 (they are separated in X by at least 0.0).
+
+4. Camera and picking: frame the camera so both solids are fully visible from a 3/4 view. Implement raycast picking: clicking the base or plate highlights it (emissive color change) and logs its name to the console. Clicking empty space clears the highlight.
+
+5. Deterministic logging: implement window.log_stat() returning a JSON string with keys baseMin, baseMax, plateMin, plateMax (each an [x,y,z] array of the mesh's world-space bounding box), and plateOffsetX (current slider value). Implement window.setOffsetX(v) to set the slider programmatically and update the plate position.
+
+6. Reset: a "Reset" button restores the slider to 0.0 and clears any highlight.

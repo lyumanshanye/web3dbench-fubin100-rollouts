@@ -1,0 +1,15 @@
+{
+  "id": "a5b4c12f-a82c-56c6-82db-74547d42e686",
+  "sample_id": "creation-4b1d85bf6258",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Rebuild a DeepCAD rectangular extrusion from a local CAD JSON record",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00359897",
+  "source_url": "https://github.com/rundiwu/DeepCAD"
+}

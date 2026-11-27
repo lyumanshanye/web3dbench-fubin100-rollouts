@@ -1,0 +1,15 @@
+{
+  "id": "8fa5d3a4-0e75-5cd6-994a-dec4460dbded",
+  "sample_id": "creation-b64c7315634d",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Worn Concrete Room: Tiled Wall Panels with Constrained Object Placement",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "concrete_wall_005",
+  "source_url": "https://polyhaven.com/a/concrete_wall_005"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "formal-garden",
+  "version": "1.0.0",
+  "description": "Procedural Three.js formal garden",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "type": "module"
+}

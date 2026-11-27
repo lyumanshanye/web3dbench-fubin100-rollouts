@@ -1,0 +1,13 @@
+Build a single-page Three.js app that recreates the indexed-texture picking and palette-highlighting technique on a procedural globe. No external assets or network access are allowed; all region data must come from an inline fixture you define in the page.
+
+1. Globe geometry: create a sphere of radius 1 centered at the origin with 64 width segments and 32 height segments, using a MeshBasicMaterial. The camera is a PerspectiveCamera at (0, 0, 3) looking at the origin, so the globe fills a reasonable portion of the viewport.
+
+2. Index texture: procedurally generate a 512x256 RGBA DataTexture where each texel encodes a region id using the rule red = id & 0xFF, green = (id >> 8) & 0xFF, blue = 0, alpha = 255. Use NearestFilter for both min and mag filters. Define at least 6 named regions (ids 1..6) as latitude/longitude rectangles in an inline JSON fixture, e.g. {"id":1,"name":"NorthCap","latMin":60,"latMax":85,"lonMin":-180,"lonMax":180}. Texels not covered by any region get id 0 (ocean).
+
+3. Palette texture: build a 512x1 RGBA DataTexture (NearestFilter) where entry 0 is [100,200,255,255] and every other entry is a neutral gray [40,40,40,255] by default. When a region is selected, set its palette entry to [255,200,0,255].
+
+4. Shader: patch the globe material via onBeforeCompile so the fragment shader samples the index texture, decodes the id with the formula above, looks up the palette at u = (id + 0.5) / 512, and sets diffuseColor.rgb to the palette color.
+
+5. Picking: on pointerup, render the scene into a 1x1 WebGLRenderTarget using a picking material (MeshBasicMaterial with the index texture) and read the pixel back. Decode the id from the read bytes. If id > 0, select that region (deselecting any other); if id == 0, clear the selection. Expose window.log_stat() returning a JSON string with keys selectedId (number, 0 when none), selectedName (string or null), and paletteEntry (the 4-element array for the selected id, or null).
+
+6. Provide a visible readout element showing the selected region name or "none".

@@ -1,0 +1,11 @@
+I've got this little 3D fan grill model (it's the "final 50mm Aperture Fan Grill" from Thingiverse) sitting in ./fixtures/fan_grill_20140504-20277-16yveou-0.stl and I'd love a small Three.js page where I can just watch it spin like a fan and poke at it a bit.
+
+A few things I'm hoping for:
+
+- Load that STL from the fixtures folder and drop it into the scene. I don't actually know which way it's oriented or how big it is, so please figure that out from the mesh itself and center it nicely, then frame the camera so the whole thing fits on screen no matter what the real size turns out to be. For centering, get the mesh's bounding-box center within 5% of the bounding-box diagonal of the origin, and make sure the camera frustum fully contains the mesh's bounding sphere.
+- Make it spin around its own central axis like a fan blade, smoothly and continuously while it's running and not paused. Derive that central axis from the measured geometry (the axis through the bounding-box center along the mesh's thinnest bounding-box dimension) rather than assuming a fixed world axis, and rotate about it.
+- Give me a slider or a button to speed it up, slow it down, and pause it.
+- Let me drag to orbit around it and scroll to zoom, so I can look at it from the front and the side.
+- Show a little readout of how fast it's spinning right now, and make sure pausing actually freezes it where it is.
+
+I just want it to feel like a real spinning fan grill I can inspect from any angle. Keep it all local, no downloads at runtime.

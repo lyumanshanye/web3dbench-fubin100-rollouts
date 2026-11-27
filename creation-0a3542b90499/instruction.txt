@@ -1,0 +1,18 @@
+Build a single-page Three.js app (no build step required; ES modules from a local copy of three) that loads the bundled bench model and arranges it into a modular street-seating layout. All fixtures are delivered under ./fixtures exactly as listed; do not fetch anything at runtime.
+
+Fixtures:
+- ./fixtures/modular_street_seating_1k.fbx (the bench model; orientation and dimensions are UNKNOWN — you must measure them from the loaded geometry, do not hardcode).
+- ./fixtures/textures/modular_street_seating_timber_diff_1k.png, _timber_nor_gl_1k.png, _timber_rough_1k.png
+- ./fixtures/textures/modular_street_seating_supports_diff_1k.png, _supports_nor_gl_1k.png, _supports_rough_1k.png, _supports_metal_1k.png
+- ./fixtures/textures/modular_street_seating_armrests_diff_1k.png, _armrests_nor_gl_1k.png, _armrests_rough_1k.png, _armrests_metal_1k.png (optional; may be left unused)
+- ./fixtures/textures/modular_street_seating_connectors_diff_1k.png, _connectors_nor_gl_1k.png, _connectors_rough_1k.png
+
+Requirements:
+1. Load the FBX. Compute its world-space axis-aligned bounding box after load. Normalize so the model's longest horizontal extent equals 1.0 unit and its lowest point sits at y = 0. Expose the measured pre-normalization size via window.getModelInfo() returning {size:[x,y,z], center:[x,y,z]} in the model's original units.
+2. Place N modules (N from a UI slider, default 4, range 1–8) in a row along +X. Each module is a clone of the normalized bench. Adjacent modules must be separated by a gap of exactly 0.15 units between their measured X extents (no overlap, no fixed pitch). Recompute positions whenever N changes.
+3. Between each adjacent pair of modules, place one connector marker: a thin box of size 0.1 x 0.05 x 0.1 (X,Y,Z) centered at the midpoint of the gap at y = 0.025. Connector count must equal N-1 (0 when N=1).
+4. Apply the timber textures (diffuse, normal, roughness) to the bench material and the connectors textures (diffuse, normal, roughness) to the connector marker material. The supports and armrests texture sets are optional and may be left unused. Use the supplied files; do not require visual inspection to pass.
+5. Camera: frame the whole row so all modules are visible. Provide window.frameAll() that recomputes camera position/target from the current layout bounds. Also provide window.log_stat() returning a JSON-serializable object {moduleCount, connectorCount, rowMinX, rowMaxX, modelSize:[x,y,z]}.
+6. Deterministic animation: window.playTour(seconds) animates the camera along +X from rowMinX to rowMaxX over the given duration (default 3s), easing linearly, then stops at the end. Calling it again restarts from the beginning.
+
+All window functions must be defined on the global window object. The scene must render without console errors.

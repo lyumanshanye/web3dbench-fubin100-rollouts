@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, no network) that reconstructs the CAD part described by the bundled fixture ./fixtures/00524210.json and lets the user inspect it. Units are the fixture's own (treat as millimeters). Use a Y-up world; the fixture's sketch coordinates are (x, y) in the sketch plane and z is the extrude direction.
+
+1. Base body: Sketch 1 profile JGC is a closed polygon in the z=0 plane with vertices (x,y): (0,0), (-1.46,0), (-1.46,0.325), (-1.46,0.43), (-1.46,0.65), (0,0.65). Extrude it along +z by 2.49 (Extrude 1, NewBody). Build this as a real extruded solid (e.g. THREE.ExtrudeGeometry or a hand-built BufferGeometry), not a flat plane.
+
+2. Cut pocket: Sketch 2 profile JKC is a rectangle in its own plane with local corners (x,y): (-0.712,1.165), (0.712,1.165), (0.712,-1.165), (-0.712,-1.165). Its plane transform has origin (-0.73, 0.0, 1.245), x_axis=(1,0,0), y_axis=(0,0,1), z_axis=(0,-1,0). Map local (u,v) to world as origin + u*x_axis + v*y_axis, then cut inward along the plane normal by 0.036 (Extrude 2, CutFeature). Represent the cut as a visible recessed pocket (e.g. a subtracted box or an inset face); it must be positioned on the +z end face of the base body, not at the world origin.
+
+3. Sketch 3 (profile JOC, rectangle x in [-0.712,0.712], y in [0.009,0.459], plane origin (-0.73,0.036,1.951)) is reference-only: draw it as a thin wireframe outline (LineSegments) on its plane, not as a solid.
+
+4. Camera and controls: frame the whole model from its computed bounding box (do not hardcode a camera distance); provide OrbitControls-style rotate/zoom. Add a toggle (keyboard 'w' or a button) that switches the base body between solid and wireframe.
+
+5. Expose window.log_stat() returning a JSON-serializable object with at least: baseExtrudeDepth (2.49), cutDepth (0.036), boundingBoxMin and boundingBoxMax as [x,y,z] arrays matching the fixture's documented box (min [-1.46,0.0,0.0], max [0.0,0.65,2.49]) within 1e-3, and triangleCount of the base body. Also expose window.setView(name) accepting 'front','top','iso' to snap the camera.
+
+All geometry must be generated procedurally from these numbers; do not fetch anything at runtime.

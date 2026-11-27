@@ -1,0 +1,15 @@
+Build a single-page Three.js (r150+) app that renders a procedural derelict brick-factory diorama lit by the bundled HDR environment. Load the environment from ./fixtures/brick_factory_01_1k.hdr using RGBELoader; set it as scene.background and scene.environment (EquirectangularReflectionMapping). No network access; all assets are local. Use Y-up, meters as units.
+
+1. Ground and road: a dirt ground plane 40 x 40 m centered at origin (y=0), color #6b5a44. A road strip 4 m wide running along the X axis from x=-20 to x=+20 at z=+6, color #3a3a3a, raised 0.02 m above ground to avoid z-fighting.
+
+2. Factory shell (parametric): a rectangular brick building footprint 12 m (X) x 8 m (Z), wall height 6 m, wall thickness 0.4 m, brick color #8a4b32. Build the four walls as separate box meshes with a doorway gap 2 m wide x 3 m tall centered on the +Z wall. Expose a function window.buildFactory(params) that accepts {width, depth, height, wallThickness} and rebuilds the shell; default params must equal the values above.
+
+3. Roof and chimney: a gabled roof over the footprint with ridge height 3 m above the wall top, made of two slanted box panels. A cylindrical chimney radius 0.6 m, height 9 m, positioned at the building's +X/-Z corner, top at y=9.
+
+4. Tree: a procedural tree at (x=-8, z=-6): a cylinder trunk radius 0.25 m, height 3 m, plus a cone canopy radius 1.8 m, height 3 m sitting on top of the trunk.
+
+5. Camera and controls: PerspectiveCamera fov 55, positioned at (18, 12, 18) looking at (0, 3, 0). OrbitControls enabled with damping. Provide window.goto_view(name) supporting 'overview' (the initial camera), 'door' (camera at (0, 2, 14) looking at (0, 1.5, 4)), and 'chimney' (camera at (10, 10, -10) looking at the chimney top).
+
+6. Deterministic animation: a sun-angle slider (0-360 degrees, default 45) rotates a DirectionalLight around the Y axis at radius 30, elevation fixed at 30 degrees, with shadows enabled. Provide window.set_sun(deg) that sets the slider and light, and window.log_stat() returning {sunDeg, cameraPos:[x,y,z], buildingHeight, chimneyTopY}. The DirectionalLight object must be reachable in the scene graph (e.g. exposed as window.sunLight) so its world position can be read directly; log_stat() does not report light position.
+
+All numeric values above are exact requirements. Rebuilds must be idempotent (calling buildFactory twice with the same params yields identical geometry counts).

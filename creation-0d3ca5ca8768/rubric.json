@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-0d3ca5ca8768",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "loads ./fixtures/IORTestGrid.glb",
+      "action": "Load the page and confirm the GLB is fetched from the fixture path and its 23 nodes are added to the scene.",
+      "expected": "The scene contains the backdrop and 20 sphere nodes loaded from the fixture, not procedurally invented.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "when I click a sphere it should highlight and show me a little readout of that sphere's IOR value and its color",
+      "action": "Click a sphere node and read the on-screen readout.",
+      "expected": "The clicked sphere is highlighted and the readout shows the IOR value and Black/White color parsed from that node's name.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "have the camera frame the whole model nicely no matter what, so nothing is cut off",
+      "action": "On load, inspect the camera and the model's world-space bounds.",
+      "expected": "The camera is positioned so the full model bounds are within the view frustum with margin.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "spin the whole thing around with the mouse",
+      "action": "Drag the mouse across the canvas.",
+      "expected": "The view orbits around the model in response to mouse drag.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A reset button that puts the camera back to that nice framing",
+      "action": "Orbit away, then click the reset button.",
+      "expected": "The camera returns to the initial auto-framed position.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

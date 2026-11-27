@@ -1,0 +1,10 @@
+Build a single-page Three.js app (no build step required; ES modules from a local copy of three) that visualizes a voxel grid whose integer index space is mapped into object space by a user-editable 4x4 transform, mirroring the Set Grid Transform node concept. No binary fixtures are provided; generate all geometry procedurally.
+
+Requirements:
+1. Grid definition: a 5x4x3 voxel grid (X,Y,Z counts). Voxel (i,j,k) with i in [0,4], j in [0,3], k in [0,2] has index-space center (i+0.5, j+0.5, k+0.5). Render one unit cube per voxel (60 cubes) as a single InstancedMesh, each cube of edge length 1.0 centered on its transformed position.
+2. Transform: maintain a 4x4 column-major matrix M (default identity). World position of a voxel = M * (i+0.5, j+0.5, k+0.5, 1). With identity, voxel (0,0,0) center must be at (0.5,0.5,0.5) and voxel (4,3,2) center at (4.5,3.5,2.5). Provide UI controls to set translation (tx,ty,tz), rotation about Y in degrees, and uniform scale s; compose M = T * Ry * S in that order.
+3. Validity: compute valid = (determinant of the upper-left 3x3 is non-zero) AND (s != 0) AND (all three axis scale signs are equal, i.e. no mixed-sign scaling). When invalid, do not move the instances; keep the last valid transform applied, show a visible invalid indicator, and expose window.getState().valid === false. When valid, apply M and set valid true.
+4. Inverse sampling: a probe point P (default (2.5,2.0,1.5)) is shown as a small sphere. Compute index = inverse(M) * P; if the resulting (i,j,k) floor indices fall inside the grid bounds, highlight that voxel (e.g. emissive color) and report its integer indices; otherwise report no hit. With identity, P must resolve to voxel (2,1,1).
+5. Camera and state: frame the grid with a perspective camera and OrbitControls. Expose window.getState() returning { valid, matrix: number[16] (column-major), probeHit: [i,j,k] | null, voxelCount: 60 }. Expose window.setTransform({tx,ty,tz,rotYDeg,s}) to apply a transform programmatically and window.resetView() to restore identity and default probe.
+
+All numeric behavior above must be observable through getState() and the rendered instance positions.

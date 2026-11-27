@@ -1,0 +1,7 @@
+I'd like a little Three.js scene that shows off the "Heat" shader idea from the Marmoset docs — objects that glow warm because they're hot, not just because they're lit. Please build it from scratch (no external assets, everything procedural).
+
+Put three simple objects in a row on a dark ground plane: a sphere, a box, and a torus. Each one should have its own temperature in Kelvin, and the glow color and brightness should come from that temperature — hotter means brighter and shifting from deep red up through orange to a pale yellow-white. Let me drag a slider to change each object's temperature and see the glow update live. Also give each object its own intensity slider that scales its emission, and a "minimum temperature" floor so that even the coolest parts still glow a bit instead of going black. Add a clearcoat checkbox per object that, when on, dims the glow to 0.7x its normal brightness, as if the light is trapped under a coating.
+
+On top of that, I'd like a gentle idle animation where the temperatures slowly pulse up and down on a 4-second period so the scene feels alive, and a button to pause/resume it. Finally, let me click an object to select it and show its current temperature, intensity, and clearcoat state in a small readout panel.
+
+Keep it all deterministic and self-contained so it runs by just opening the page.

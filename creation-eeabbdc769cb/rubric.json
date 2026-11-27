@@ -1,0 +1,131 @@
+{
+  "version": "3.0",
+  "task": "creation-eeabbdc769cb",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Load the environment from ./fixtures/brick_factory_01_1k.hdr using RGBELoader",
+      "action": "Inspect scene.background and scene.environment after load.",
+      "expected": "Both are set to the loaded HDR texture with EquirectangularReflectionMapping; no network requests are made. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "a rectangular brick building footprint 12 m (X) x 8 m (Z), wall height 6 m, wall thickness 0.4 m",
+      "action": "Call window.buildFactory with default params and measure the shell bounding box.",
+      "expected": "Bounding box X extent ~12 m, Z extent ~8 m, wall height ~6 m, wall thickness ~0.4 m. (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a doorway gap 2 m wide x 3 m tall centered on the +Z wall",
+      "action": "Inspect the +Z wall geometry for the doorway opening.",
+      "expected": "A 2 m wide, 3 m tall gap centered on the +Z wall (x from -1 to +1, y from 0 to 3). (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "A cylindrical chimney radius 0.6 m, height 9 m, positioned at the building's +X/-Z corner, top at y=9",
+      "action": "Locate the chimney mesh and read its top Y and radius.",
+      "expected": "Chimney top at y≈9, radius≈0.6, positioned near the +X/-Z corner of the footprint. (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "'door' (camera at (0, 2, 14) looking at (0, 1.5, 4))",
+      "action": "Call window.goto_view('door') then read camera position and target.",
+      "expected": "Camera moves to (0, 2, 14) looking at (0, 1.5, 4). (Tolerance: ±0.1 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.set_sun(deg) that sets the slider and light",
+      "action": "Call window.set_sun(90), read window.log_stat().sunDeg, and read the DirectionalLight world position directly from the scene (window.sunLight).",
+      "expected": "log_stat().sunDeg == 90; the DirectionalLight world position is at radius 30 with elevation 30 degrees, i.e. y≈15.0 and horizontal radius≈25.98 (at deg=90, x≈0, z≈±25.98). (Tolerance: ±0.5 degrees; ±0.1 m on light position)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Rebuilds must be idempotent",
+      "action": "Call window.buildFactory twice with identical params and compare mesh counts.",
+      "expected": "Mesh/geometry counts are identical after both calls (no duplication). (Tolerance: exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "buildFactory",
+      "signature": "window.buildFactory(params)",
+      "description": "Rebuilds the factory shell from {width, depth, height, wallThickness}; defaults match the specified 12x8x6x0.4 values.",
+      "returns": "void"
+    },
+    {
+      "name": "goto_view",
+      "signature": "window.goto_view(name)",
+      "description": "Moves the camera to a named preset: 'overview', 'door', or 'chimney'.",
+      "returns": "void"
+    },
+    {
+      "name": "set_sun",
+      "signature": "window.set_sun(deg)",
+      "description": "Sets the sun-angle slider and rotates the DirectionalLight to the given angle (0-360).",
+      "returns": "void"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns {sunDeg, cameraPos:[x,y,z], buildingHeight, chimneyTopY}.",
+      "returns": "object"
+    }
+  ]
+}

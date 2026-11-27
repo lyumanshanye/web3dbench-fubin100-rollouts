@@ -1,0 +1,19 @@
+Build a single-page Three.js app (no build step, no network) that recreates Maya-style render-layer light overrides. The scene is fully procedural; no external assets are used.
+
+1. Scene setup. Create a ground plane (20 x 20 units, XZ plane, y=0) and three point lights with fixed IDs and scene-layer defaults:
+   - L1 "key": position (4, 6, 4), color #ffffff, intensity 1.0, enabled true
+   - L2 "fill": position (-5, 3, 2), color #88aaff, intensity 0.6, enabled true
+   - L3 "rim": position (0, 4, -6), color #ffaa66, intensity 0.8, enabled false
+   Add three small spheres (radius 0.4) at (0,0.4,0), (3,0.4,-2), (-3,0.4,2) as lit targets. Use a PerspectiveCamera at (0, 8, 14) looking at (0, 1, 0).
+
+2. Layers. Support exactly three render layers: "scene", "beauty", "fx". The "scene" layer always shows scene-layer values and cannot hold overrides. "beauty" and "fx" start with no overrides.
+
+3. Overrides. For the active layer (beauty or fx), the user can create an absolute override on any of: intensity, color, enabled, and position (x,y,z). An override stores a value; the resolved value for a light in a layer is the override value if present, else the scene value. Overrides on "scene" must be rejected (no state change).
+
+4. UI. A layer selector switches the active layer. A property panel lists each light's resolved intensity, color, enabled, and position for the active layer. Each light row includes an enabled checkbox that reflects the resolved enabled value for the active layer. Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white). Toggling a light's enabled checkbox while on a non-scene layer must create an absolute override on enabled (not mutate the scene value).
+
+5. 3D behavior. The rendered scene must reflect the active layer's resolved values: disabled lights contribute no illumination, intensity/color/position changes update the lighting. Switching layers must re-resolve and re-render immediately.
+
+6. Required functions. Expose window.log_stat() returning a JSON string with keys: activeLayer, lights (array of {id, intensity, color, enabled, position:[x,y,z], overridden:[property names]}) for the active layer, sceneLights (same array shape, always the scene-layer values), and overrideCount. Expose window.set_layer(name) to switch layers and window.set_override(lightId, property, value) to create/update an absolute override, returning false for invalid layer/light/property.
+
+All numeric values above are exact; positions are in world units, intensity is a non-negative float, color is a #rrggbb string.

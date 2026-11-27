@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-78a6317b34e8",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "offset.x = aspect > 1 ? (1 - 1/aspect)/2 : 0;",
+      "action": "Call window.set_canvas_size(800,400) (canvasAspect 2.0, aspect 1.0), then window.log_bg_state().",
+      "expected": "aspect == 1.0, offsetX == 0, offsetY == 0, repeatX == 1, repeatY == 1. (Tolerance: abs <= 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "repeat.y = aspect > 1 ? 1 : aspect;",
+      "action": "Call window.set_canvas_size(400,800) (canvasAspect 0.5, aspect 4.0), then window.log_bg_state().",
+      "expected": "aspect == 4.0, repeatX == 0.25, offsetX == 0.375, repeatY == 1, offsetY == 0. (Tolerance: abs <= 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "rendered with THREE.BackSide",
+      "action": "Inspect the skybox mesh material side property and geometry.",
+      "expected": "skybox material.side == THREE.BackSide and cube side length 200 centered at origin. (Tolerance: side length abs <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "initial position (0,0,3)",
+      "action": "Read window.log_camera() before any interaction.",
+      "expected": "camera position approximately (0,0,3). (Tolerance: abs <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Dragging must rotate the camera so all six skybox faces become visible.",
+      "action": "Simulate orbit drags and check camera stays within the skybox cube bounds.",
+      "expected": "camera distance from origin < 100 at all sampled times.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "showing the current aspect value to 3 decimals",
+      "action": "Set canvas size and read the #readout text.",
+      "expected": "readout text matches the computed aspect to 3 decimals. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

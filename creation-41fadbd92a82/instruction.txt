@@ -1,0 +1,11 @@
+Build a single-page Three.js app (no build step required; ES modules from a local copy of three are acceptable) that loads the bundled mesh at ./fixtures/X108G_legs.stl and presents it as a mirrored pair of support legs standing on a ground plane. The mesh orientation and size are unknown: you must measure them from the loaded geometry and must not assume any axis is up or any semantic part name.
+
+Requirements:
+1. Loading and measurement: parse the STL, compute its axis-aligned bounding box in local space, and expose window.getMeshMetrics() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z], triangleCount}. Values must be derived from the geometry, not hardcoded. Report triangleCount as the number of triangles actually parsed.
+2. Normalization: scale the mesh uniformly so its largest bounding-box extent equals 1.0 world unit, and translate it so its bounding-box center sits at the origin of its own group. The group's own transform must remain identity until the user changes controls.
+3. Mirrored pair: place two instances of the normalized mesh in a parent group, the second mirrored across the X axis (scale.x = -1) and offset by a separation value. Expose window.setSeparation(d) where d is in world units, clamped to [0.2, 3.0], default 1.0; the two instances must be at x = -d/2 and x = +d/2 relative to the pair group.
+4. Tilt and grounding: expose window.setTilt(deg) with deg clamped to [-45, 45], default 0, rotating the pair group about the Z axis. After any change to separation or tilt, the pair group's y position must be recomputed so the lowest world-space point of the pair touches y = 0 (ground contact), within 0.01 units.
+5. Camera and picking: frame the camera from the measured bounds so the whole pair is visible at the default state, and implement raycast picking that highlights the instance under the pointer; expose window.getPickedIndex() returning 0, 1, or -1.
+6. Determinism and reset: expose window.resetScene() restoring separation 1.0, tilt 0, and camera to the initial framed pose. All state changes must be applied synchronously so a test can call a setter and immediately read metrics.
+
+All numeric outputs must be computed from the loaded geometry; do not hardcode bounding-box numbers.

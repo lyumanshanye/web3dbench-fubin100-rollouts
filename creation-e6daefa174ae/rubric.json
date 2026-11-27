@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-e6daefa174ae",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "please load that exact file and don't rely on anything from the internet",
+      "action": "Load the page with network disabled and inspect the scene graph for a mesh sourced from the bundled fixture path.",
+      "expected": "A single mesh built from ./fixtures/hd_font_keychain_v4_1_20171020-11618-1udoll8-0.stl is present with no external network requests.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "just measure it from the mesh itself and make it fill the view nicely when the page opens",
+      "action": "On first load, read the mesh bounding box and the camera position/target, then check the mesh is framed within the viewport.",
+      "expected": "Camera distance and target are derived from the measured bounding box so the whole mesh is visible and roughly fills the view on load.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "hit a \"Save view\" button and have that exact camera position remembered",
+      "action": "Orbit/zoom to a new camera pose, click Save view, reload the page, and compare the restored camera position and target to the saved pose.",
+      "expected": "After reload the camera position and target match the saved pose within a small numeric tolerance.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "There should also be a \"Reset\" button that goes back to the nice default framing",
+      "action": "From a saved or moved view, click Reset and read the camera pose.",
+      "expected": "Camera returns to the same default framing computed from the measured bounds on first load. (Tolerance: position within 1e-3 units of the initial default pose)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "make sure it still works if there's nothing saved yet",
+      "action": "Clear any stored state, load the page, and check the status line and camera.",
+      "expected": "Page loads without errors, shows the default framing, and the status line indicates the default view.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

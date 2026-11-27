@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-9539e58c23a1",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the base (y = -2) must remain unscaled (factor 1.0) and the top (y = 2) must reach factor `1 + flareAmount`",
+      "action": "Set flareAmount to 1.0 and falloff to 1.0 via the channel input, then read log_stat().topRadius and inspect the base ring radius.",
+      "expected": "topRadius equals 2.0 (base radius 1.0 times factor 2.0) and the base ring radius remains 1.0. (Tolerance: absolute 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Dragging the handle vertically changes `flareAmount` proportionally (a 1-unit vertical drag changes flareAmount by 0.5, clamped to [0.0, 2.0])",
+      "action": "Simulate a vertical drag of the flarenHandle by 1.0 world unit starting from flareAmount 0.5, then read log_stat().flareAmount.",
+      "expected": "flareAmount becomes 1.0 (0.5 + 0.5), and the mesh geometry updates accordingly. (Tolerance: absolute 0.02)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Out-of-range typed values must be clamped to the valid range and the input must reflect the clamped value.",
+      "action": "Type 5.0 into the flareAmount input and -1.0 into the falloff input, then read log_stat().",
+      "expected": "flareAmount is clamped to 2.0 and falloff is clamped to 0.1, and both inputs display the clamped values. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a \"Delete Handle\" button removes the flarenHandle and flaren nodes from the scene and UI, but the mesh must retain its last-applied deformation",
+      "action": "Set flareAmount to 1.5, record log_stat().topRadius, click Delete Handle, then read log_stat() again.",
+      "expected": "handlePresent becomes false, and topRadius is unchanged from the recorded value (deformation preserved). (Tolerance: absolute 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose `window.log_stat()` returning a JSON-serializable object with keys `flareAmount`, `falloff`, `handlePresent` (boolean), and `topRadius`",
+      "action": "Call window.log_stat() on initial load and JSON.stringify the result.",
+      "expected": "Returns an object with keys flareAmount (0.5), falloff (1.0), handlePresent (true), and a numeric topRadius; it serializes without error. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Use an OrbitControls-style camera that frames the mesh from a distance derived from the mesh bounding sphere",
+      "action": "Inspect the camera position magnitude relative to the mesh bounding sphere radius on load.",
+      "expected": "Camera distance is a function of the bounding sphere radius (e.g., proportional to it), not a fixed hardcoded constant independent of geometry.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

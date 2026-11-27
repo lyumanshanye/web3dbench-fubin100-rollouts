@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-8d54daaa8855",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Only .ttf and .otf files are supported, and a font only imports if the extension is supported AND the license allows embedding.",
+      "action": "Load the fixture and inspect the set of tiles placed on the shelf grid versus the rejected pile.",
+      "expected": "Exactly the tiles whose ext is .ttf or .otf and whose licenseAllowsEmbedding is true appear in the shelf grid; all others appear in the rejected pile. (Tolerance: exact set membership)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "I'd like to tell the difference between a licensing rejection and a corrupted/unsupported one by color.",
+      "action": "Compare the material color of a licensing-rejected tile against a corrupted/unsupported-rejected tile.",
+      "expected": "The two rejection categories use visibly distinct colors, and both differ from the accepted-tile color.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Group the good ones by library so each library is its own row",
+      "action": "Inspect world positions of accepted tiles and group them by library.",
+      "expected": "All accepted tiles of the same library share one row (equal z or y coordinate) and different libraries occupy different rows. (Tolerance: row coordinate equal within 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Let me click a tile to see its details",
+      "action": "Raycast-click an accepted tile and read the displayed detail panel.",
+      "expected": "The panel shows the clicked tile's font name, library, and import status.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "show me a count of how many files in each library failed",
+      "action": "Read the per-library failure counts after load.",
+      "expected": "Each library's reported failure count equals the number of rejected tiles belonging to that library in the fixture. (Tolerance: exact integer)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

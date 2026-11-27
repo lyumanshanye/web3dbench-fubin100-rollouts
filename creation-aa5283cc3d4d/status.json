@@ -1,0 +1,15 @@
+{
+  "id": "a3520a63-2994-5706-99a1-d0b42062474a",
+  "sample_id": "creation-aa5283cc3d4d",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Voxel Grid Transform Viewer with Validity and Inverse Sampling",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "geometry_nodes/volume/write/set_grid_transform.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/volume/write/set_grid_transform.html"
+}

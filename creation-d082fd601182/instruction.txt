@@ -1,0 +1,5 @@
+I've got this little glTF sample called CompareSheen that's meant to show off what sheen does to a material — it's basically two spheres side by side, one plain and one with sheen. I'd love a small Three.js page where I can load ./fixtures/CompareSheen.glb and actually compare them.
+
+What I'm after: the two spheres should show up where the file puts them, and the camera should frame both nicely no matter what, so I'm not staring at empty space or clipping into a sphere. I want to be able to click either sphere and have the page tell me which one I picked (the plain one or the sheen one) and highlight it somehow. And a simple toggle to flip sheen on and off on the sheen sphere so I can see the difference — when it's off, the two should look the same material-wise.
+
+Please don't hardcode the sphere positions or sizes from memory — read them from the loaded model so it stays honest to the file. Keep it all local, no network calls. A little on-screen readout of what's selected and whether sheen is on would be great.

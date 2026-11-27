@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-6d631b4587f0",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "measure the world-space bounding box of the loaded scene after applying node transforms and use that measured box",
+      "action": "Load the page, read window.__stats for the measured pre-scale extents and scale factor.",
+      "expected": "Logged extents match the geometry-derived box (within tolerance) and the scale factor equals 1.0 divided by the largest horizontal extent.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Each instance sits with its measured bottom face resting on y = 0",
+      "action": "Inspect each of the six instance world bounding boxes.",
+      "expected": "Every instance's minimum Y equals 0 within tolerance; none float or sink.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the minimum gap between adjacent boxes must be at least 0.15 units",
+      "action": "Compute pairwise XZ bounding-box gaps for all six instances.",
+      "expected": "No overlaps and every adjacent gap is >= 0.15 units. (Tolerance: absolute 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "logs its grid index (0-5, row-major starting at back-left) plus its world position rounded to 3 decimals",
+      "action": "Click a known instance and read the log entry.",
+      "expected": "Logged index matches the clicked instance's row-major position and coordinates are rounded to 3 decimals. (Tolerance: exact string match on index; 1e-3 on coordinates)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "frame the whole grid so all six instances are visible at startup",
+      "action": "Project all six instance bounding-box corners with the startup camera.",
+      "expected": "All corners fall within the normalized device coordinate range [-1,1] on both axes. (Tolerance: absolute 1e-2 in NDC)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "a button labeled \"Reset\" restores the initial camera, clears selection, and re-lays out the grid at the default spacing",
+      "action": "Select an instance, move the camera, click Reset, then re-inspect state.",
+      "expected": "Camera returns to startup pose, selection cleared, grid spacing back to 1.25 units. (Tolerance: absolute 1e-3)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

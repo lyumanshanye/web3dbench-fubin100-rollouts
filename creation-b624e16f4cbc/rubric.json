@@ -1,0 +1,89 @@
+{
+  "version": "3.0",
+  "task": "creation-b624e16f4cbc",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Make the corrugation real geometry — a row of vertical ridges and valleys across the panel width, say 12 ridges",
+      "action": "Inspect the scene graph and count the ridge/valley segments forming the panel's corrugated front surface.",
+      "expected": "The panel front is built from 12 repeating ridge/valley segments (procedural geometry), not a flat plane with a normal map faking corrugation. (Tolerance: exact count of 12 segments)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the panel about 2.4 m wide and 1.8 m tall, and the ridges bulging out roughly 4 cm from the flat back",
+      "action": "Read the panel's world-space bounding box and the peak-to-back depth of the corrugation.",
+      "expected": "Width ≈ 2.4 m, height ≈ 1.8 m, and ridge peak offset ≈ 0.04 m from the flat back plane. (Tolerance: ±0.05 m on width/height, ±0.01 m on ridge depth)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Put the rusty maps on the front face, tiled a few times so the rust reads at a believable scale, and use the normal and roughness maps properly",
+      "action": "Inspect the front-face material for map, normalMap, and roughnessMap assignments and their repeat settings.",
+      "expected": "All three supplied fixtures are bound to the correct slots (diffuse→map, nor_gl→normalMap, rough→roughnessMap) with repeat > 1 on both axes. (Tolerance: repeat values > 1; correct slot mapping)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Work out the ridge index from the click's local x on the panel: each ridge is 0.2 m wide (2.4 m / 12), so index = clamp(floor((localX + 1.2) / 0.2), 0, 11), and report the local position in panel-local coordinates within [-1.2, 1.2] on x and [-0.9, 0.9] on y.",
+      "action": "Raycast a click at a known point on the panel and read the reported ridge index and local position.",
+      "expected": "The reported ridge index equals clamp(floor((localX + 1.2) / 0.2), 0, 11) for the click's panel-local x, and the reported local position lies within x ∈ [-1.2, 1.2] and y ∈ [-0.9, 0.9]. (Tolerance: ridge index exact; local position within panel extents)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "make sure it still looks right if I resize the window",
+      "action": "Resize the viewport and check the renderer and camera aspect update.",
+      "expected": "Camera aspect and renderer size follow the new window dimensions without distortion.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

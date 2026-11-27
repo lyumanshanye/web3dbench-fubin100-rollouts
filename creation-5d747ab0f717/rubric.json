@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "creation-5d747ab0f717",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "uniformly scale it so its largest bounding-box dimension equals 1.0 world unit",
+      "action": "Load the scene, read window.log_stat(), and inspect the normalized model's world bounding box.",
+      "expected": "Largest bounding-box dimension is 1.0 and the bounding-box center is at the origin. (Tolerance: ±0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "radii (in world units) bullseye 0.05, ring 0.10, ring 0.15, ring 0.20, outer 0.25",
+      "action": "Call window.throw_dart at points at radii 0.03, 0.08, 0.13, 0.18, 0.23, and 0.30 along +X.",
+      "expected": "Returns 50, 25, 20, 10, 5, and 0 respectively. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "must add exactly one visible dart marker per call",
+      "action": "Call window.throw_dart three times and read dartCount from window.log_stat().",
+      "expected": "dartCount equals 3 and three distinct markers are present. (Tolerance: exact count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Provide window.reset_view() to restore the initial camera position and orientation.",
+      "action": "Orbit the camera, call window.reset_view(), and compare camera transform to the initial state.",
+      "expected": "Camera position and orientation match the initial framing. (Tolerance: ±0.001 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "totalScore",
+      "action": "Throw darts scoring 50, 20, and 0, then read totalScore from window.log_stat().",
+      "expected": "totalScore equals 70. (Tolerance: exact integer match)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "The target group must be positioned so it is coplanar with the normalized model's front face.",
+      "action": "Inspect the target group's Z position relative to the normalized model's front face.",
+      "expected": "Target plane Z matches the model front face within tolerance.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

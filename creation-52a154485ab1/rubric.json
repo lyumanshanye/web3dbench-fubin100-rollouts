@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-52a154485ab1",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments",
+      "action": "Inspect the panel mesh geometry parameters via the live scene.",
+      "expected": "PlaneGeometry width 1.2, height 1.6, widthSegments 96, heightSegments 128. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3)",
+      "action": "Sample several vertices and compare their z to the formula using pre-displacement local x,y.",
+      "expected": "Vertex z matches the formula within tolerance for sampled vertices.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps",
+      "action": "Read the three texture objects' wrap and repeat properties.",
+      "expected": "All three maps have RepeatWrapping on S and T and repeat (3,3). (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "expose window.setFoldAmplitude(a) that scales the first sine term's 0.06 coefficient by a",
+      "action": "Call setFoldAmplitude(0) then setFoldAmplitude(2) and read returned max |z|.",
+      "expected": "At a=0 max|z| ~ 0.02; at a=2 max|z| ~ 0.14 (formula-consistent, not clamped to 0.08). (Tolerance: abs 5e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point",
+      "action": "Simulate a click at the panel center and check for a marker sphere at the hit point.",
+      "expected": "A sphere of radius 0.02 exists at the raycast hit point. (Tolerance: abs 1e-3)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}",
+      "action": "Call getPanelState() at default amplitude and after setFoldAmplitude(2), inspecting fields.",
+      "expected": "vertexCount = 97*129 = 12513, repeat = [3,3]; maxAbsZ within [0,0.08] at default amplitude and up to ~0.14 after setFoldAmplitude(2). (Tolerance: exact for counts, abs 1e-4 for maxAbsZ)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "pressing 'R' restores fold amplitude to 1.0 and removes any marker",
+      "action": "Set amplitude to 2, place a marker, press R, then read state.",
+      "expected": "Amplitude back to 1.0 (maxAbsZ matches a=1) and marker removed. (Tolerance: abs 1e-4)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

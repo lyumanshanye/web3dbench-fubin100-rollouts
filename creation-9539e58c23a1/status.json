@@ -1,0 +1,17 @@
+{
+  "id": "5077e50a-bfa5-5319-b44a-5b41ca21ad2f",
+  "sample_id": "creation-9539e58c23a1",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Browser Flare Nonlinear Deformer Playground",
+  "status": "网页生成完成",
+  "preview_url": "creation-9539e58c23a1/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-9DF10225-79CF-4978-BABA-D580B003B6E9",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-CharacterAnimation/files/GUID-9DF10225-79CF-4978-BABA-D580B003B6E9.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

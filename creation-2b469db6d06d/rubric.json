@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-2b469db6d06d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in world units.",
+      "action": "Load the page, call window.getModelBounds(), and compare size to the accessor bounds span (max-min) since node transform is identity.",
+      "expected": "size approximates [1.9627, 0.6593, 2.0792] within tolerance; center approximates [0.0009, 0.3296, 0.0].",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Compute the bounding-sphere radius r as box.getBoundingSphere(new THREE.Sphere()).radius (the Box3 bounding-sphere convention, not the half-diagonal), then compute the camera distance from r and fov: distance = r / sin(fov/2 in radians) * 1.15.",
+      "action": "Call window.getCameraState() after load and recompute expected distance using r = Box3.getBoundingSphere().radius from the measured bounds and fov 45.",
+      "expected": "Reported distance equals r / sin(22.5deg) * 1.15 within tolerance, where r is the Box3 bounding-sphere radius.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Aim the camera at the box center along +Z (camera at center + [0, 0, distance]).",
+      "action": "Read getCameraState() and check position relative to center.",
+      "expected": "position.x ~= center.x, position.y ~= center.y, position.z ~= center.z + distance. (Tolerance: abs 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If it hits, place a small marker (a sphere of radius 0.02 * max(size)) at the hit point and record the hit.",
+      "action": "Project a known surface point (e.g., the box center offset to a front-facing surface point) to screen coordinates, click there, and call window.getLastPick().",
+      "expected": "hit is true, point is a finite 3-vector near the model surface, distance is a positive number.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking empty space sets hit:false and clears the marker.",
+      "action": "Click a corner of the viewport away from the model and call window.getLastPick().",
+      "expected": "hit is false, point is null, distance is null. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Clamp zoom so the camera distance stays within [0.5 * distance0, 4 * distance0]",
+      "action": "Wheel-zoom in and out repeatedly, then read getCameraState().distance.",
+      "expected": "distance never below 0.5*distance0 nor above 4*distance0. (Tolerance: abs 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "window.resetCamera() restores the step-2 framing and clears the last pick and marker.",
+      "action": "After orbiting and picking, call window.resetCamera() and read getCameraState() and getLastPick().",
+      "expected": "Camera returns to initial framing distance and +Z position; lastPick.hit is false. (Tolerance: abs 0.01)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

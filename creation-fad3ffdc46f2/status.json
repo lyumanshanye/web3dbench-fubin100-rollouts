@@ -1,0 +1,15 @@
+{
+  "id": "aa6821d4-39cc-595b-9fab-4d136ff4a6c3",
+  "sample_id": "creation-fad3ffdc46f2",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Geometry Bake Cache with Frame-by-Frame Simulation",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "geometry_nodes/baking.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/baking.html"
+}

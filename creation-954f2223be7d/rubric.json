@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-954f2223be7d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Every shape should spin around its Y axis at 0.1 radians per second of elapsed time",
+      "action": "Call window.log_stat() at two frames separated by a measured wall-clock interval dt (e.g. read performance.now() alongside each call), then compute the rotation delta divided by dt for each diagram.",
+      "expected": "Each diagram's Y rotation delta divided by the measured dt equals 0.1 rad/s within tolerance, and each reported rotation equals 0.1 * elapsedSeconds since page load within tolerance.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "each camera's aspect should follow its own slot's width/height so nothing looks squashed",
+      "action": "Read each scene camera's aspect after layout and compare to its slot's getBoundingClientRect width/height.",
+      "expected": "Camera aspect matches the slot's width/height ratio for all three diagrams. (Tolerance: relative 2%)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If a slot is scrolled off the canvas, skip drawing it.",
+      "action": "Scroll so one diagram slot is fully outside the canvas client area, then read the drawn-count readout and log_stat().",
+      "expected": "The offscreen diagram is excluded from the drawn count while the remaining visible diagrams are still counted. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "one showing a red cube (BoxGeometry 1,1,1)",
+      "action": "Inspect the scene graph for the cube diagram and read its geometry parameters and material color.",
+      "expected": "Cube geometry has width/height/depth 1 and material color is red (0xff0000). (Tolerance: exact dimensions; color channel tolerance 0.02)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "a window.log_stat() I can call from the console that returns that same count plus each diagram's name and current Y rotation in radians",
+      "action": "Call window.log_stat() from the console and inspect the returned object.",
+      "expected": "Returns an object with a drawn count and a per-diagram list of name and Y rotation in radians matching the readout. (Tolerance: count exact; rotation absolute 0.02 rad)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

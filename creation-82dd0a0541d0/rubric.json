@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-82dd0a0541d0",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "arranged in a grid on the XY plane at z=0, with 3 columns and 0.3-unit gaps both horizontally and vertically, centered on the origin. For the 6-card case this means x in {-1.9, 0, 1.9} and y in {1.15, -1.15}.",
+      "action": "Load the app with the full fixture and inspect card meshes and their world positions.",
+      "expected": "Six or more card meshes exist at z=0, arranged in 3 columns with 0.3-unit horizontal and vertical gaps, grid centered on origin; for 6 cards x in {-1.9, 0, 1.9} and y in {1.15, -1.15}. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Each card's material color must equal its accentColor.",
+      "action": "Compare each card mesh material color to its fixture accentColor.",
+      "expected": "Every card's material color matches its accentColor hex value. (Tolerance: exact hex match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking a card (raycast picking) opens a detail overlay: a DOM panel showing the project's title, author, tip, and comma-joined brushes and textures.",
+      "action": "Simulate a click on a card and read the overlay DOM text.",
+      "expected": "Overlay appears containing that project's title, author, tip, and comma-joined brushes and textures.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "As the user types, cards whose title, author, or any brush/texture name contains the query (case-insensitive) remain visible; others are hidden (mesh.visible=false).",
+      "action": "Type a query matching a subset of projects and inspect mesh.visible flags.",
+      "expected": "Only matching cards remain visible; non-matching cards have visible=false.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Visible cards must reflow into the same 3-column grid with 0.3-unit horizontal and vertical gaps, preserving fixture order, with the grid re-centered on the origin (for 6 visible cards, x in {-1.9, 0, 1.9} and y in {1.15, -1.15}).",
+      "action": "After filtering, read card positions via log_stat().",
+      "expected": "Visible cards occupy a 3-column grid in fixture order with 0.3-unit horizontal and vertical gaps, centered on origin; for 6 visible cards x in {-1.9, 0, 1.9} and y in {1.15, -1.15}. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.log_stat() returning a JSON-serializable object with: visibleCount (number of visible cards), openProjectId (string or null), and cardPositions (array of {id, x, y} for visible cards, rounded to 3 decimals).",
+      "action": "Call window.log_stat() before and after filtering and opening a project.",
+      "expected": "Returns object with correct visibleCount, openProjectId, and rounded cardPositions. (Tolerance: 0.001 units)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

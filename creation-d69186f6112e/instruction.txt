@@ -1,0 +1,15 @@
+Build a single-page Three.js app (ES modules, no network access) that loads the bundled model at ./fixtures/049ea88db3c246299f3412fb22d58ce9.glb and places procedural markers under explicit spatial constraints. The GLB is a Sketchfab export with default scene 0 ("Sketchfab_Scene") containing node 0 ("Sketchfab_model") whose child node 1 ("England SmithCladdaugh.stl.cleaner.materialmerger.gles") has five mesh children named Object_2, Object_3, Object_4, Object_5, Object_6. Node 0 carries a rotation matrix that maps glTF Y-up to Z-up; do not hardcode any dimensions — measure them from the loaded geometry.
+
+1. Bounds and normalization: After loading, compute the world-space axis-aligned bounding box of the whole model (apply all node transforms). Report it via window.log_stat() as JSON with keys min, max, size (each a 3-number array, world units, rounded to 3 decimals). Then uniformly scale and recenter the model so its bounding-box center sits at the world origin and its largest bounding-box extent equals 10 units. The scale factor must be derived from the measured bounds, not a constant. After normalization, log the post-normalization whole-model bounds under key normalizedBounds as {min, max, size} (3-number arrays, rounded to 3 decimals).
+
+2. Per-mesh report: For each of the five meshes, compute its world-space bounding-box center and size after normalization and expose them through window.log_stat() under key meshes as an array of {name, center, size} in the fixed order Object_2..Object_6, rounded to 3 decimals.
+
+3. Marker placement: Create five small sphere markers (radius 0.15) colored distinctly. Place each marker at the top face of its corresponding mesh: x and z equal to that mesh's normalized bounding-box center x and z, and y equal to that mesh's normalized bounding-box max y plus 0.15. Markers must be children of the same parent as the normalized model so they move with it.
+
+4. Constraint check: Provide window.check_constraints() returning an object {ok: boolean, violations: string[]}. A violation is recorded if any marker's center lies outside the whole-model normalized bounding box expanded by 0.5 units on every axis, or if any two markers are closer than 0.2 units apart. ok is true only when violations is empty. The default placement is not guaranteed to satisfy these constraints; ok must reflect the actual measured violations rather than being hardcoded.
+
+5. Camera and picking: Frame the camera so the entire normalized model is visible from a fixed initial direction, and implement raycast picking: clicking a marker highlights it (emissive color change) and logs its name via window.log_stat() under key picked. Clicking empty space clears the highlight.
+
+6. Deterministic animation: Add a toggle (keyboard "R") that rotates the whole normalized model group about the world Y axis at 0.5 rad/s using a fixed timestep accumulator; toggling again stops it. Rotation must be reproducible from elapsed time, not frame count.
+
+Expose window.log_stat() (returns the last logged JSON object) and window.check_constraints() as top-level functions.

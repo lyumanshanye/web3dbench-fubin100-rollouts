@@ -1,0 +1,13 @@
+Build a single-page Three.js (r150+ via CDN or bundled) scene showing a hanging denim cloth panel using the three bundled texture maps. All coordinates are in meters, Y is up, and the camera looks down -Z toward the panel.
+
+1. Fixtures: load ./fixtures/denmin_fabric_02_diff_1k.jpg as map, ./fixtures/denmin_fabric_02_nor_gl_1k.jpg as normalMap (OpenGL convention, normalScale = (1,1)), and ./fixtures/denmin_fabric_02_rough_1k.jpg as roughnessMap. Set metalness = 0.0, roughness = 1.0 (modulated by the map), and set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps. The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments, positioned so its center is at (0, 0.8, 0) and it hangs in the XY plane facing +Z.
+
+2. Fold displacement: displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3), where x and y are the vertex's local coordinates before displacement. Recompute vertex normals after displacement. At the default fold amplitude of 1.0, the maximum |z| must not exceed 0.08; this 0.08 cap applies only to the default amplitude=1 configuration and does not constrain scaled amplitudes.
+
+3. Picking: on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point and log the hit's local UV to the console as `UV: u,v` with 3 decimals. Clicking empty space removes the marker.
+
+4. Transform control: expose window.setFoldAmplitude(a) that scales the first sine term's 0.06 coefficient by a (a in [0,2], clamp outside), rebuilds displacement, and returns the resulting maximum |z|. The returned max |z| is not clamped to 0.08; it follows the formula, so at a=2 the first term peaks at 0.12 and max |z| is approximately 0.14. Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}.
+
+5. Camera: PerspectiveCamera fov 50, positioned at (0, 0.8, 2.5) looking at (0, 0.8, 0). Add a hemisphere light and a directional light from (1,2,3).
+
+6. Reset: pressing 'R' restores fold amplitude to 1.0 and removes any marker.

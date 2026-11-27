@@ -1,0 +1,15 @@
+Build a single-page Three.js app (no build step, no network) that emulates a "For Each Element" zone: it iterates over the faces of an input grid and generates one unique building per selected face, then combines them into one output group. Use a perspective camera, OrbitControls-style orbit (you may implement simple orbit yourself), and a fixed directional light plus ambient light.
+
+1. Input geometry: a flat grid on the XZ plane (y = 0) with 4 columns and 3 rows of square cells, each cell 2 units wide, so the grid spans x in [0, 8] and z in [0, 6]. Each cell is one quad face; number faces row-major starting at 0 (row 0 is z in [0, 2], row 1 is z in [2, 4], row 2 is z in [4, 6]).
+
+2. Selection: a per-face boolean attribute `selected`. Initialize it to true for faces whose index is even and false for odd indices. Only selected faces are iterated; unselected faces produce no building.
+
+3. Per-element generation: for each selected face with index i, build a box building centered on that face's center (x = 2*col + 1, z = 2*row + 1), sitting on y = 0 (base at y = 0). Building height h(i) = 1 + ((i * 7) mod 5) * 0.5 units. Footprint is 1.2 x 1.2 units (x and z), so the box spans center +/- 0.6 in x and z. Give each building a distinct color derived deterministically from i (e.g., hue = (i * 47) mod 360 degrees).
+
+4. Attribute propagation: on each generated building, store the source face index as `elementIndex` and copy the `selected` value; expose these via a `window.log_stat()` function that returns a JSON-serializable object: `{ totalFaces: 12, selectedCount: <n>, buildings: [ { elementIndex, height, centerX, centerZ, colorHue } ... ] }` sorted by elementIndex ascending.
+
+5. Combined output: all buildings live in one THREE.Group named `buildings`. Provide a UI toggle (checkbox or button) that flips the `selected` attribute for all faces (invert selection) and rebuilds the group; after inversion the number of buildings must equal 12 minus the previous count.
+
+6. Camera: frame the whole grid so all buildings are visible on load; camera target near the grid center (4, 0, 3).
+
+All numeric values above are exact; heights and centers must match to within 1e-6.

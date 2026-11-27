@@ -1,0 +1,11 @@
+Build a browser-based 3D scene editor (Three.js) that models a Toolbag-style scene document and supports saving and loading a portable scene bundle. The scene contains a small set of objects, each with a stable string id and a type drawn from: mesh, material, light, camera, turntable, backdrop, fog. Use a procedural scene (no external assets): one box mesh at the origin, one directional light, one perspective camera, and a turntable group that rotates the box about the world Y axis.
+
+Requirements:
+1. Maintain an in-memory scene document as JSON with a top-level `objects` array. Each object has `id` (string), `type` (one of the seven types above), and a `transform` with `position` [x,y,z] in meters and `rotationY` in degrees. The box mesh additionally carries `attributes` with boolean flags `normals`, `uvs`, `vertexColor`, `subD`, `displacement`, and `animation`.
+2. Implement `window.saveSceneBundle()` that returns a JSON object with `format: "tbscene"`, `version: 1`, the `objects` array, and an `assets` array. Each asset entry has `id`, `kind` (material/mesh/texture/sky), and `path` written as a relative path beginning with `Assets/` (e.g. `Assets/box.mesh`). No absolute paths or URLs may appear.
+3. Implement `window.loadSceneBundle(bundle)` that validates the bundle: reject (return `{ok:false, error}`) if `format` is not `tbscene`, if any object `type` is unknown, or if any asset `path` is absolute or contains `..`. On success it rebuilds the Three.js scene from the document and returns `{ok:true, objectCount}`.
+4. Implement `window.log_stat()` returning a JSON-serializable snapshot with `objectCount`, `assetCount`, `turntableAngleDeg` (current turntable rotation about Y, 0–360), and `meshWorldPosition` [x,y,z] of the box.
+5. Round-trip fidelity: saving, mutating the scene (move the box to [2,0,0], set turntable to 90 degrees), then loading the saved bundle must restore the original box position and turntable angle within 0.001.
+6. The turntable must animate deterministically: given a fixed elapsed time in seconds, `turntableAngleDeg` equals `(elapsedSeconds * 30) mod 360`.
+
+Expose all four functions on `window`. The scene must render in the browser with the box visible and the turntable rotating.

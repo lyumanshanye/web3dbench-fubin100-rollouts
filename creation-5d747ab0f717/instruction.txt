@@ -1,0 +1,10 @@
+Build a browser-based 3D dartboard range using Three.js and the bundled local fixtures. The scene must load ./fixtures/dartboard_1k.fbx and apply the supplied PBR textures (./fixtures/textures/dartboard_diff_1k.jpg, dartboard_nor_gl_1k.exr, dartboard_rough_1k.exr, dartboard_metal_1k.exr). No network access is allowed; all assets are local.
+
+Requirements:
+1. Model normalization: Because the FBX orientation and dimensions are unknown, compute the model's world-space bounding box after load. Recenter it so its bounding-box center sits at the origin, and uniformly scale it so its largest bounding-box dimension equals 1.0 world unit. Expose the measured pre-normalization bounding-box size via window.log_stat().
+2. Procedural target overlay: Build a flat concentric scoring target as a separate group, facing the camera along +Z, with radii (in world units) bullseye 0.05, ring 0.10, ring 0.15, ring 0.20, outer 0.25. Assign scores 50, 25, 20, 10, 5 from innermost to outermost; anything beyond 0.25 scores 0. The target group must be positioned so it is coplanar with the normalized model's front face.
+3. Deterministic throwing: Provide window.throw_dart(x, y) that places a dart marker at world (x, y) on the target plane and returns the integer score for that point using the radii above. Points outside radius 0.25 return 0. The function must be pure with respect to scoring (same input yields same score) and must add exactly one visible dart marker per call.
+4. Camera and framing: Use a perspective camera framed from the normalized model bounds so the full target (radius 0.25) is visible. Provide window.reset_view() to restore the initial camera position and orientation.
+5. State logging: Implement window.log_stat() returning a JSON-serializable object with keys modelSize (pre-normalization bounding-box [x,y,z]), normalizedScale, dartCount, and totalScore.
+
+All required functions must be attached to window. Keep the scene interactive with orbit-style camera controls.

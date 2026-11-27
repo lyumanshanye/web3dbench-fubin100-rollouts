@@ -1,0 +1,15 @@
+{
+  "id": "4e0ea17d-d105-585b-aa4f-cc17a7cea595",
+  "sample_id": "creation-f6780f8d8571",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "3D Asset Library Browser with Advanced Query Filtering",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/interface/assets/advanced-search-queries.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/assets/advanced-search-queries"
+}

@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "creation-97f9ed13d404",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a single ground mesh named \"paving\" lying in the XZ plane at y = 0, spanning 24 m (X) by 24 m (Z)",
+      "action": "Inspect the scene graph for a mesh named 'paving' and read its geometry bounding box in world space.",
+      "expected": "Paving exists, is flat at y=0, and its XZ extent is 24 m by 24 m centered at the origin. (Tolerance: ±0.05 m on each extent and center)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set texture repeat so one texture tile covers 4 m x 4 m (i.e. repeat = (6, 6) over the 24 m plane)",
+      "action": "Read the paving material's map.repeat and wrap settings, and confirm normalMap and roughnessMap are assigned.",
+      "expected": "map.repeat = (6,6), wrapS/wrapT = RepeatWrapping, normalMap and roughnessMap present, metalness = 0. (Tolerance: exact on repeat integers; wrap enum exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "a closed ring of 4 box meshes forming a raised border around the paving, each named \"kerb_n\", \"kerb_e\", \"kerb_s\", \"kerb_w\"",
+      "action": "Locate the four kerb meshes and check their world-space bounding boxes against the paving edges.",
+      "expected": "Four kerbs exist, each 0.4 m wide with top at y=0.3, inner faces at |x|=12 or |z|=12, and none intrudes into the paving interior. (Tolerance: ±0.02 m on width, height, and inner-face position)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Any prop whose footprint edge would cross the kerb inner boundary must be clamped so its center is at most 11.0 m in the offending axis",
+      "action": "Call window.log_stat() and inspect prop_4's reported position and clampedCount.",
+      "expected": "prop_4's footprint edge stays within |x|,|z| <= 11.5, so its center is clamped from (11.5,11.5) to (11.0,11.0); clampedCount = 1, and the other four props are unclamped. (Tolerance: ±0.01 m on clamped coordinate; clampedCount exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "place exactly 5 identical box props named \"prop_0\"..\"prop_4\", each 1.0 m x 1.0 m x 1.0 m, resting on the paving (base at y = 0)",
+      "action": "Count prop meshes and read each one's world-space bounding box.",
+      "expected": "Exactly 5 props named prop_0..prop_4, each 1 m cube with base at y=0. (Tolerance: ±0.02 m on dimensions and base height)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "PerspectiveCamera, fov 50, positioned at (18, 14, 18) looking at (0, 0, 0)",
+      "action": "Read the active camera's fov, position, and forward direction.",
+      "expected": "fov = 50, position ≈ (18,14,18), and the camera forward vector dotted with (origin - camera position) is positive. (Tolerance: ±0.1 on fov and position components)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Expose window.log_stat() returning a JSON-serializable object with keys: pavingRepeatX, pavingRepeatZ, propCount, clampedCount, and propPositions",
+      "action": "Call window.log_stat() twice and JSON.stringify the results.",
+      "expected": "Both calls return identical JSON-serializable objects with all five keys; propPositions has 5 entries in index order. (Tolerance: exact equality between the two calls)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

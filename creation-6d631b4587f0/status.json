@@ -1,0 +1,17 @@
+{
+  "id": "08adc484-094f-5349-abaa-6d6bc44b7df4",
+  "sample_id": "creation-6d631b4587f0",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Shelf Grid Placement of a Measured Flat Asset with Collision-Free Slots",
+  "status": "网页生成完成",
+  "preview_url": "creation-6d631b4587f0/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "invalid",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B073P1JGP2",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/2/B073P1JGP2.glb",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

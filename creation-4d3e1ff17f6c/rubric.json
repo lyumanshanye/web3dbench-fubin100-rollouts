@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-4d3e1ff17f6c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "using the bundled textures in ./fixtures",
+      "action": "Load the page and inspect the wall material's map, normalMap, and roughnessMap references.",
+      "expected": "The wall material uses the three bundled fixture textures for color, normal, and roughness respectively.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "give it a bit of real surface relief rather than a perfectly flat plane",
+      "action": "Inspect the wall mesh geometry for non-zero vertex displacement along its normal direction.",
+      "expected": "The wall geometry has measurable relief (vertices displaced from a flat plane) rather than a single flat quad.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "repeat the textures a few times so the detail reads at a good scale",
+      "action": "Read the on-screen repeat readout and inspect the texture repeat values.",
+      "expected": "Texture repeat is greater than 1 in at least one axis and matches the displayed repeat count.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "I want to be able to orbit the camera around the wall with the mouse",
+      "action": "Drag the mouse across the canvas and observe the camera position change relative to the wall.",
+      "expected": "Dragging orbits the camera around the wall while the wall stays in view.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add a button that resets the camera back to a nice front-on view",
+      "action": "Orbit away from the initial view, then click the reset button.",
+      "expected": "The camera returns to the initial front-on framing of the wall.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

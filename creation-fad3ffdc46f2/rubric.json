@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-fad3ffdc46f2",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "each frame's cube positions depend on the previous frame (like a simulation bake), so the result is deterministic and repeatable",
+      "action": "Trigger the bake, step through all 10 frames, and record each frame's cube positions via window.log_stat().",
+      "expected": "Each frame's y equals the previous frame's y plus 0.1 * sin(frame) with 1-based frame index starting from y = 0; re-running the bake from the same initial state yields identical positions. (Tolerance: exact match on logged positions across two runs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "the counter should show the index of the most recently completed frame, starting at 0 before any frame is baked",
+      "action": "Start the bake and read the on-screen bake progress text before baking and mid-bake.",
+      "expected": "The displayed counter reads 0 before any frame is baked and equals the index of the most recently completed frame as baking proceeds. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "When it's done I want a list of the baked geometry pieces with their material references",
+      "action": "Complete the bake and inspect the reference list in the DOM.",
+      "expected": "The list contains one entry per baked geometry piece, each showing its material reference.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a way to swap a material on one of them after baking and see the color change",
+      "action": "Swap the material on one baked piece and inspect the scene.",
+      "expected": "The targeted piece's material/color changes while other pieces are unaffected.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "reload a previously baked state and get exactly the same positions back",
+      "action": "Bake, save the state, mutate the scene, then reload the baked state and compare positions.",
+      "expected": "Reloaded positions exactly match the originally baked positions. (Tolerance: exact match)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

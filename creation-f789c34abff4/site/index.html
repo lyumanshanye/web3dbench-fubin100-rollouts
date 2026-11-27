@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111210" />
+    <link rel="icon" href="data:," />
+    <title>Product turntable</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-f789c34abff4/site/assets/index-K6OFyG6F.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-f789c34abff4/site/assets/index-6akTC0yh.css">
+  </head>
+  <body>
+    <main class="viewer" aria-label="3D product viewer">
+      <div id="scene" class="scene"></div>
+
+      <header class="masthead">
+        <p class="eyebrow">Product study</p>
+        <h1>B077PR596W</h1>
+      </header>
+
+      <aside class="dimensions" aria-live="polite">
+        <p class="panel-label">Measured size <span>model units</span></p>
+        <dl>
+          <div><dt>Width</dt><dd id="width">—</dd></div>
+          <div><dt>Height</dt><dd id="height">—</dd></div>
+          <div><dt>Depth</dt><dd id="depth">—</dd></div>
+        </dl>
+      </aside>
+
+      <section class="controls" aria-label="Turntable controls">
+        <button id="spin-toggle" class="spin-toggle" type="button" disabled>
+          <span class="icon" aria-hidden="true"></span>
+          <span id="spin-label">Pause spin</span>
+          <kbd>Space</kbd>
+        </button>
+        <div class="scrubber">
+          <div class="scrubber-heading">
+            <label for="angle">Rotation</label>
+            <output id="angle-readout" for="angle">0°</output>
+          </div>
+          <input id="angle" type="range" min="0" max="360" step="0.1" value="0" disabled />
+        </div>
+      </section>
+
+      <p class="hint">Drag to orbit · Scroll to zoom</p>
+      <div id="status" class="status" role="status">Loading model…</div>
+    </main>
+  </body>
+</html>

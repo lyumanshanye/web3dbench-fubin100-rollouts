@@ -1,0 +1,15 @@
+{
+  "id": "250cc9a5-1911-5e63-a2ad-af7f3e9bf004",
+  "sample_id": "creation-d1c020e9bbc8",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Wax Preview Shader on a Sculpted Head",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "zbrush",
+  "seed_id": "Content/html/reference-guide/render/preview-wax/preview-wax.html.md",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/reference-guide/render/preview-wax/preview-wax.html"
+}

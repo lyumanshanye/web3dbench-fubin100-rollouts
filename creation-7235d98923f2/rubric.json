@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-7235d98923f2",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Locate each by name (do not rely on child index order).",
+      "action": "Call window.getNodeInfo('BasketRight') and window.getNodeInfo('BasketLeft') after load.",
+      "expected": "Both return non-null objects; BasketRight worldPosition x is positive (~+0.16) and BasketLeft worldPosition x is negative (~-0.16), matching the manifest translations. (Tolerance: abs 0.01 on world position components)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "compute the world-space bounding box of the whole scene by traversing all meshes and applying world matrices",
+      "action": "Call window.getSceneBounds() and compare size to a reference computed from the manifest accessor bounds and node transforms.",
+      "expected": "Returned min/max/center/size are finite and consistent with the geometry-derived bounds; size is not a hardcoded constant. (Tolerance: abs 0.02 on each bound component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "when off, hides the left-side nodes (visible=false) so only the occluded side shows",
+      "action": "Call window.setCompareMode(false) then inspect left-side node visibility; then setCompareMode(true).",
+      "expected": "With compare off, BasketLeft/FruitLeft/LogoLeft have visible=false; with compare on, all six nodes visible=true. getCompareMode reflects the state. (Tolerance: exact boolean)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a mesh logs to console the picked node's name and its material name.",
+      "action": "Simulate a click raycast onto a known mesh and read window.getLastPick().",
+      "expected": "getLastPick() returns the correct nodeName and materialName for the clicked mesh; null before any pick. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "rotates the whole scene group about the world Y axis at exactly 0.5 radians per second",
+      "action": "Enable spin, advance the clock by 2.0 s, read window.getSpinAngle().",
+      "expected": "Spin angle is approximately 1.0 rad (0.5 rad/s * 2 s) within tolerance; disabling spin freezes the angle.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "A 'Reset' button restores compare mode to on, spin to off, spin angle to 0, and camera to the initial measured framing.",
+      "action": "Change compare mode and spin, then call window.resetView() and read state.",
+      "expected": "getCompareMode()=true, getSpinAngle()=0, spin off, and camera position matches the initial measured framing. (Tolerance: abs 0.01 on camera position components)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

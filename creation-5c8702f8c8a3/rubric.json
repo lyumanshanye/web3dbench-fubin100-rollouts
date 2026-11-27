@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-5c8702f8c8a3",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.getFixtureStats() returning {triangles, min:[x,y,z], max:[x,y,z], size:[x,y,z]}.",
+      "action": "Call window.getFixtureStats() after load and compare triangle count and bounding box against an independent STL parse of the fixture.",
+      "expected": "Triangle count matches the parsed STL and min/max/size are consistent (size = max - min) within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "each axis coordinate is sampled uniformly over the closed interval [-L/2, L/2]",
+      "action": "Call window.getLatticeStats() and inspect the rendered Points object's vertex count, then independently recompute the count by sampling x, y, z each uniformly over [-5, 5] with 25 samples per axis at L=10, N=24, threshold=0.15.",
+      "expected": "points equals the independently recomputed number of samples with |f|<0.15 over the [-L/2, L/2] domain, and the Points object has that many vertices. (Tolerance: exact point count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "camera distance = 2.2 * L along +Z, looking at the origin",
+      "action": "Read camera position and target after initial load and after changing L to 16.",
+      "expected": "Camera sits at (0,0,22) initially and (0,0,35.2) after L=16, both looking at origin. (Tolerance: 0.05 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Save the full state to localStorage under key \"gyroid-state-v1\" as JSON",
+      "action": "Move the camera, call window.saveState(), reload the page, and read window.getState().",
+      "expected": "Stored JSON matches the getState() shape and the restored camera position/target equal the saved values. (Tolerance: 0.01 units)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.resetState() which restores L=10, N=24, threshold=0.15, camera at (0,0,22) looking at origin, and clears the stored key",
+      "action": "Change sliders, call window.resetState(), then check getState() and localStorage.",
+      "expected": "State returns to defaults and the localStorage key is removed (loadState() returns null). (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Regenerating with identical parameters must produce an identical point count.",
+      "action": "Regenerate the lattice twice with the same L, N, threshold and compare point counts.",
+      "expected": "Both regenerations yield the same point count. (Tolerance: exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

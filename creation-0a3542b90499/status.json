@@ -1,0 +1,15 @@
+{
+  "id": "5cba44c4-67e9-55e0-9be3-8172910c4080",
+  "sample_id": "creation-0a3542b90499",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Modular Street Seating Layout with Measured Bounds and Camera Tour",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "modular_street_seating",
+  "source_url": "https://polyhaven.com/a/modular_street_seating"
+}

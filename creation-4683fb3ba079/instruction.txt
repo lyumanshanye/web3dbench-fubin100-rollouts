@@ -1,0 +1,15 @@
+Build a single-page Three.js app (ES modules, no build step, no network access) that loads the bundled altar model at ./fixtures/c93234cef0e84efab8a41f2858a28cd6.glb and presents it as an interactive, tiered altar arrangement. The GLB is a Sketchfab export whose scene root is named "GLTF_SceneRootNode"; do not assume any orientation or size — measure everything from the loaded geometry.
+
+1. Normalization. After load, compute the world-space bounding box of the whole scene. Create a group named "altarRoot" and reparent the loaded scene under it. Scale altarRoot uniformly so the largest bounding-box dimension equals 10 units, and translate it so the bounding-box center sits at the origin (0,0,0) and the minimum Y is at 0. Report the pre-normalization box size via window.log_stat().
+
+2. Tier assignment. Provide a UI control (three buttons or a select) that assigns the currently selected node to tier 1, 2, or 3. Tier heights are absolute post-normalization Y values, expressed as fractions of the measured normalized height H (the Y extent of altarRoot's world bounding box after step 1): tier 1 top surface at y = 0.0, tier 2 at y = 0.5 * H, tier 3 at y = 0.9 * H. Because these are fractions of H, every tier height is guaranteed to lie within the model's vertical extent regardless of the model's actual proportions. Assigning a node to a tier moves that node (preserving its X/Z) so its own bounding-box minimum Y equals that tier's height. Keep a registry of assignments and expose it through window.log_stat() as an array of {name, tier}.
+
+3. Selection and picking. Clicking a mesh selects its nearest named ancestor (a node with a non-empty name that is not "Object_<n>") and highlights it with an emissive tint. Clicking empty space clears the selection. The selected node's name must appear in a status line and in window.log_stat().
+
+4. Papel picado sway. Every node whose name contains "papel picado" (case-insensitive) sways deterministically. The sway offset is applied in each node's local space: the node's local rotation about its own Y axis equals its original local Y rotation plus 0.15 * sin(2*PI*t/4) radians, where t is elapsed seconds since load. The check measures the resulting world-Y rotation delta relative to the node's original world-Y rotation, which for these nodes equals the local offset. Provide a pause/resume toggle; when paused, sway freezes at its current value.
+
+5. Camera. Frame the normalized scene with a PerspectiveCamera whose distance is derived from the normalized bounding sphere so the whole altar is visible, and support orbit-style drag rotation plus wheel zoom clamped to [0.5x, 3x] of the initial distance.
+
+6. Reset. A "Reset" button restores all tier assignments, the selection, and the sway phase to their initial state.
+
+Expose window.log_stat() returning a JSON-serializable object with keys: bboxSize (pre-normalization [x,y,z]), selectedName (string or null), tiers (array of {name, tier}), and swayPaused (boolean).

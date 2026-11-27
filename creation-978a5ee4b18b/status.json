@@ -1,0 +1,17 @@
+{
+  "id": "bf40c932-866d-5403-bec8-3600e640993e",
+  "sample_id": "creation-978a5ee4b18b",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "3D Frame-Sequence Visualizer from imgcvt Range Specifiers",
+  "status": "网页生成完成",
+  "preview_url": "creation-978a5ee4b18b/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-D6A449FD-95CB-468D-B8E5-5F2CD895C97F",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-Rendering/files/GUID-D6A449FD-95CB-468D-B8E5-5F2CD895C97F.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,86 @@
+{
+  "version": "3.0",
+  "task": "creation-d1c020e9bbc8",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Fresnel should decide whether the wax shows on the parts facing me or on the edges angled away — negative for the front, positive for the sides.",
+      "action": "Set Fresnel to a negative value and then a positive value with other sliders fixed; sample the wax intensity on a front-facing point versus a grazing-angle point.",
+      "expected": "With negative Fresnel the front-facing point shows more wax than the grazing point; with positive Fresnel the grazing point shows more wax than the front-facing point.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Temperature should tint the wax cold blue when negative and hot red when positive.",
+      "action": "Set Temperature to a negative value and read the wax tint color, then set it positive and read again.",
+      "expected": "Negative temperature yields a tint with blue channel dominant; positive temperature yields a tint with red channel dominant.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Radius should spread the wax out from a spot on the model.",
+      "action": "Increase Radius from a low to a high value and measure the world-space area of the mesh region showing wax.",
+      "expected": "The wax-affected area grows monotonically as Radius increases.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "I'd also like to save my slider settings and have them come back when I reload the page",
+      "action": "Change several sliders, reload the page, and read back the slider values.",
+      "expected": "Slider values after reload match the values set before reload. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "a reset button that puts everything back to defaults",
+      "action": "Change sliders, click reset, and read back all slider values.",
+      "expected": "All sliders return to their documented default values after reset. (Tolerance: exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

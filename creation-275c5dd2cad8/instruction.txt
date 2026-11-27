@@ -1,0 +1,15 @@
+Build a single-page Three.js scene (ES modules, no build step) that loads the bundled crate model and arranges normalized copies of it into a deterministic stack. All fixtures are local under ./fixtures and must be loaded from those exact paths.
+
+1. Loading and measurement. Load ./fixtures/wooden_crate_01_1k.fbx with FBXLoader. The model's orientation and dimensions are unknown; do not assume them. After load, compute the world-space axis-aligned bounding box of the loaded object (Box3.setFromObject) and derive: center C, size vector S, and the longest axis L = argmax(S). Normalize the model so that its longest dimension equals exactly 1.0 world unit: apply uniform scale k = 1.0 / max(S.x, S.y, S.z) to the loaded root, then re-center it so its bounding-box center sits at the local origin. Record the measured pre-scale size in a global window.measurement = { size: [sx, sy, sz], longestAxis: "x"|"y"|"z", scale: k }.
+
+2. Material. Apply ./fixtures/textures/wooden_crate_01_diff_1k.jpg as the map of a MeshStandardMaterial on every mesh of the crate. Set roughness 0.8 and metalness 0.0. Do not attempt to load the EXR maps.
+
+3. Stack layout. Create 6 crate instances using the normalized geometry. Let h be the normalized bounding-box y-size (the crate's height after scaling, i.e. h = S.y * k). Each crate's x/z position is taken directly from the inline layout fixture below; its y position is computed by stacking so that each crate's lowest point rests on the surface beneath it. Use this inline layout fixture (x, z in world units):
+[[0,0],[1.1,0],[0,1.1],[1.1,1.1],[0.55,0.55],[0.55,0.55]]
+The first four crates form a 2x2 base layer resting on the ground plane at y = 0, so each has center y = h/2. The fifth crate sits centered on top of the base layer, so its center y = h + h/2. The sixth crate is a second stacked crate directly above the fifth, so its center y = 2h + h/2. Each crate must be a separate Object3D whose world position is queryable.
+
+4. Camera framing. Place a PerspectiveCamera (fov 50) and frame the whole stack: compute the world-space axis-aligned bounding box of all placed crates, take its eight corners, and position the camera along the direction (1, 0.8, 1) normalized at a distance such that all eight projected corners lie inside the viewport with at least 10% margin, where margin is the fraction of viewport width/height between the projected extent of those corners and the nearest viewport edge. Camera must look at the stack center. Add OrbitControls with damping enabled.
+
+5. Interaction. Clicking a crate with the raycaster toggles a highlight (emissive color 0x2266ff, emissiveIntensity 0.6) on that crate only; clicking empty space clears all highlights. Expose window.log_stat() returning a JSON string with { crateCount, measurement, highlighted: [indices] }.
+
+6. Determinism. No random values; reloading the page must reproduce identical positions and measurement values.

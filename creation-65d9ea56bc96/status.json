@@ -1,0 +1,15 @@
+{
+  "id": "c56915dd-70df-54cf-80cb-0c02aaf5b10c",
+  "sample_id": "creation-65d9ea56bc96",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Rebuild DeepCAD record 00359409 as an animated parametric feature tree",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00359409",
+  "source_url": "https://github.com/rundiwu/DeepCAD"
+}

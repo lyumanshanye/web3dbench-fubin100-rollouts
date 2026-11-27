@@ -1,0 +1,118 @@
+{
+  "version": "3.0",
+  "task": "creation-ba887754ad52",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "position x = (c - 1.5) * 2.0, z = (r - 1) * 2.0, y = 0.5",
+      "action": "Inspect the 12 box meshes' world positions after load.",
+      "expected": "Body i sits at x=(i%4-1.5)*2, z=(floor(i/4)-1)*2, y=0.5, each box 1x1x1. (Tolerance: absolute 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A body may belong to at most one set; assigning it to a new set removes it from any previous set.",
+      "action": "Assign body 3 to set0, then assign body 3 to set1, then call log_stat().",
+      "expected": "memberCounts.set0 no longer contains 3 and memberCounts.set1 contains 3; body 3 appears in exactly one set. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "The palette is exactly 8 colors: [0xff0000, 0xff8800, 0xffff00, 0x00cc00, 0x00cccc, 0x0000ff, 0x8800ff, 0xff00ff].",
+      "action": "Set set0 overrideDefaultComponentColor=true and componentColor=5 with body 0 as member; read log_stat().colorOf[0].",
+      "expected": "colorOf[0] equals \"0000ff\". (Tolerance: exact string match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "When false, members render 0x888888.",
+      "action": "Set set0 overrideDefaultComponentColor=false with body 0 as member; read log_stat().colorOf[0].",
+      "expected": "colorOf[0] equals \"888888\". (Tolerance: exact string match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose window.loadSets() which restores state from that key, re-applies colors, and returns the number of sets restored (0 if the key is absent or JSON is invalid).",
+      "action": "Configure 2 sets, call saveSets(), reload the page, then call loadSets() and log_stat().",
+      "expected": "loadSets() returns 2 and memberCounts/colorOf match the pre-reload state. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "a button labeled \"Reset\" clears localStorage key \"bulletRigidSets\", removes all memberships, sets all overrides to false and componentColor to 0, and re-renders.",
+      "action": "After configuring sets, click Reset, then check localStorage and log_stat().",
+      "expected": "localStorage key absent, all memberCounts 0, all colorOf entries \"888888\". (Tolerance: exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "saveSets",
+      "signature": "window.saveSets()",
+      "description": "Serializes all sets to localStorage key \"bulletRigidSets\" and returns the JSON string.",
+      "returns": "string"
+    },
+    {
+      "name": "loadSets",
+      "signature": "window.loadSets()",
+      "description": "Restores sets from localStorage, re-applies colors, returns number of sets restored (0 if absent/invalid).",
+      "returns": "number"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns {setCount, activeSetId, memberCounts, colorOf} describing current set state and rendered body colors.",
+      "returns": "object"
+    }
+  ]
+}

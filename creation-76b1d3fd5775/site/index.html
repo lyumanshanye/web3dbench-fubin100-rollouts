@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procedural Mask Stack</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d5ff69'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-DFbo3r_F.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-jGOYWG8u.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="viewport" id="viewport" aria-label="Interactive masked sphere">
+      <canvas id="scene"></canvas>
+      <div class="hint">Click the sphere to sample</div>
+      <div class="readout" id="readout" aria-live="polite">acc —</div>
+    </section>
+    <aside class="panel">
+      <header>
+        <p class="eyebrow">Procedural surface study</p>
+        <h1>Mask Stack</h1>
+        <p class="lede">Ordered per-fragment masks composited on a UV sphere.</p>
+      </header>
+      <div class="toolbar">
+        <button id="merge" class="primary">Merge visible</button>
+        <button id="reset">Reset</button>
+      </div>
+      <p class="status" id="status">3 layers</p>
+      <section class="layers" id="layers" aria-label="Mask layers"></section>
+      <footer>
+        <span><i class="dot"></i> live shader</span>
+        <span>64 × 32 UV sphere</span>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "version": "3.0",
+  "task": "creation-f6780f8d8571",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "visible assets are arranged in a 3D grid on the XZ plane, 4 columns wide, with 1.5-unit spacing, centered at the origin",
+      "action": "Apply an empty query so all 12 assets are visible, then read the tiles array from log_stat().",
+      "expected": "Tiles form a 4-column, 3-row grid: X offsets [-2.25, -0.75, 0.75, 2.25] and Z offsets [-1.5, 0, 1.5], with row/column indices mapping deterministically to X/Z coordinates. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "implement a text query parser supporting tokens: `n:<pattern>` (name), `u:<pattern>` (usage), `p:<pattern>` (path), and bare tokens (match name)",
+      "action": "Enter query 'u:image' and inspect visibleIds.",
+      "expected": "Only a06, a07, a08 remain visible; all others are hidden. (Tolerance: exact set match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A leading `-` on any token negates it.",
+      "action": "Enter query 'u:image n:-normal' and inspect visibleIds.",
+      "expected": "Visible set is exactly [a08] (image-usage assets whose name does not contain 'normal'). (Tolerance: exact set match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "a trailing `!` means exact match, `^` means starts-with, `&` means ends-with",
+      "action": "Enter queries 'n:stone!', 'n:sto^', and 'n:wall&' and compare visibleIds.",
+      "expected": "'n:stone!' returns exactly [a01]; 'n:sto^' returns [a01, a02, a03, a12]; 'n:wall&' returns [a02]. (Tolerance: exact set match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "the camera must smoothly reframe to fit the bounding box of visible tiles",
+      "action": "Apply a query that reduces the visible set to a single tile, then read cameraPosition.",
+      "expected": "Camera moves closer to the single tile's bounding box compared to the full-grid framing. (Tolerance: qualitative distance decrease)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "If no tiles match, show an empty scene and keep the camera at its last valid framing.",
+      "action": "Enter a query matching nothing, then read log_stat.",
+      "expected": "visibleCount is 0 and cameraPosition equals the previous valid framing. (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "provide a way to save the current query string and re-apply it later",
+      "action": "Save a query, change the query, then re-apply the saved query.",
+      "expected": "Re-applying restores the original visible set and query string. (Tolerance: exact set match)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a JSON object with query, visibleCount, visibleIds, cameraPosition, and tiles (per-tile world positions) for deterministic evaluation.",
+      "returns": "{query: string, visibleCount: number, visibleIds: string[], cameraPosition: [number, number, number], tiles: [{id: string, position: [number, number, number]}]}"
+    }
+  ]
+}

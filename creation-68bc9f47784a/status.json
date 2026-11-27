@@ -1,0 +1,15 @@
+{
+  "id": "8f3d38ff-4d37-5136-90a3-a60c8324fbea",
+  "sample_id": "creation-68bc9f47784a",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Oak Veneer Wall Panel Configurator",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "black_oak_veneer",
+  "source_url": "https://polyhaven.com/a/black_oak_veneer"
+}

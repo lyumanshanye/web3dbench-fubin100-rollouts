@@ -1,0 +1,15 @@
+{
+  "id": "c58484a0-69ce-5ebc-9570-6c5c38a9fd1c",
+  "sample_id": "creation-9796b9ec5579",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Overlapping Roof-Tile Roof with Raycast Tile Picking",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_textures",
+  "seed_id": "grey_roof_tiles",
+  "source_url": "https://polyhaven.com/a/grey_roof_tiles"
+}

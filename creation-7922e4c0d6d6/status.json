@@ -1,0 +1,15 @@
+{
+  "id": "c7fd57a5-97b3-5e0f-9d51-b4200b8f6a77",
+  "sample_id": "creation-7922e4c0d6d6",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Split-to-Instances Grid: Group Faces by Integer ID and Instance Them",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "geometry_nodes/geometry/operations/split_to_instances.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/geometry/operations/split_to_instances.html"
+}

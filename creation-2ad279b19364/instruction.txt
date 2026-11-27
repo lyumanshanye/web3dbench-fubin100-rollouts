@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, no network) that visualizes how a normal map perturbs shading on a simple surface, and exposes the documented Surface-module settings as live controls. The scene is fully procedural; there are no binary fixtures.
+
+1. Geometry and camera. Create a flat plane mesh 4 x 4 units in the XY plane (normal +Z), centered at the origin, subdivided into 64 x 64 segments. Place a PerspectiveCamera at (0, 0, 6) looking at the origin, and a single DirectionalLight from (2, 3, 5). Use a MeshStandardMaterial with a mid-gray base color.
+
+2. Synthetic normal-map fixture. Generate an in-memory 64 x 64 RGB texture procedurally: for texel (i, j) with u = i/63, v = j/63, encode R = 0.5 + 0.4*sin(6*pi*u), G = 0.5 + 0.4*sin(6*pi*v), B = 1.0. Treat these as the raw [0,1] samples. Do not load any external image.
+
+3. Settings pipeline. The sampled channels map to vector components as R -> x, G -> y, B -> z. Implement a function that, for a given UV, samples the fixture and produces a final world-space shading normal by applying, in this order: (a) optional Scale & Bias remap n = 2*s - 1 per channel; (b) optional per-axis Flip X / Flip Y / Flip Z negating that component; (c) optional Generate Z, which overwrites Z with sqrt(max(0, 1 - x^2 - y^2)) after normalizing x,y; (d) normalize; (e) if Object Space is off (tangent space), treat the vector as tangent-space and map it to world space using the plane's tangent frame (T = +X, B = +Y, N = +Z); if Object Space is on, use the vector directly as the world normal. Apply the result to the material's normal via a custom shader or onBeforeCompile so the lighting visibly changes.
+
+4. UI. Provide checkboxes for Scale & Bias, Flip X, Flip Y, Flip Z, Generate Z, and Object Space, all defaulting to Scale & Bias = on and the rest off. Provide a Reset button restoring those defaults.
+
+5. Probe. Expose window.probeNormal(u, v) that returns {x, y, z} of the final world-space shading normal for the given UV under the current settings, rounded to 4 decimals. Also expose window.getSettings() returning the six booleans.
+
+6. Determinism. All state changes must be reflected immediately in both the rendered surface and probeNormal output; no animation loop is required beyond rendering on change.

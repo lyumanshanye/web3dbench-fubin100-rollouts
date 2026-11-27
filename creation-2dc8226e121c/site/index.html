@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Spaceship — Model Viewer</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-2dc8226e121c/site/assets/index-Ru2oqtcO.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-2dc8226e121c/site/assets/index-DX58kgh5.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Interactive 3D model viewer"></div>
+      <header class="title-card">
+        <p class="eyebrow">Display specimen</p>
+        <h1>Support Spaceship</h1>
+        <p class="subtitle">Measured · Normalized · Turntable</p>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <div class="readout-row">
+          <span class="label">Selection</span>
+          <span id="selection-value">None</span>
+        </div>
+        <div class="readout-row">
+          <span class="label">Rotation</span>
+          <span id="rotation-value">0.0°</span>
+        </div>
+        <div class="readout-row">
+          <span class="label">Measured</span>
+          <span id="size-value">Loading…</span>
+        </div>
+      </aside>
+      <div class="toolbar">
+        <button id="spin-button" type="button" aria-pressed="false">
+          <span class="status-dot"></span>
+          <span id="spin-label">Start spin</span>
+        </button>
+        <button id="reset-button" type="button">Reset view</button>
+      </div>
+      <div id="loading" class="loading">
+        <span class="loading-mark"></span>
+        Loading geometry
+      </div>
+      <footer class="hint">Drag to orbit · Scroll to zoom · Click the model to select</footer>
+    </main>
+  </body>
+</html>

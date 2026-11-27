@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-20fe00200f98",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "use the bundled panorama at ./fixtures/promenade_de_vidy_1k.hdr as the sky and the lighting",
+      "action": "Load the page and inspect the scene environment and background.",
+      "expected": "The HDR at ./fixtures/promenade_de_vidy_1k.hdr is loaded and set as both scene.background and scene.environment.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "a flat sandy beach strip along one side, a calm lake filling the rest",
+      "action": "Inspect scene geometry for a beach mesh and a water mesh occupying distinct regions.",
+      "expected": "A beach plane and a separate water plane exist, with the water covering the majority of the ground area.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a fallen log lying on the beach, and a low wooden fence running along the back",
+      "action": "Inspect the scene graph for a log object on the beach and a fence made of repeated posts.",
+      "expected": "A log mesh sits on the beach region and a fence of multiple posts runs along the back edge.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Let some leaves drift down slowly and settle",
+      "action": "Observe the animation over a few seconds and read the landed-leaf counter.",
+      "expected": "Leaves fall over time and the on-screen landed count increases as they settle.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "drag to orbit the camera and scroll to zoom, and there should be a button that resets the view",
+      "action": "Drag to orbit, scroll to zoom, then click the reset button.",
+      "expected": "Orbit and zoom respond to input, and the reset button returns the camera to its initial view.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

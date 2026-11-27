@@ -1,0 +1,15 @@
+{
+  "id": "23560f1f-1ff5-54e6-9d0e-974ec8a48b77",
+  "sample_id": "creation-82dd0a0541d0",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Pro Projects 3D Gallery with Detail Overlay and Filtering",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "zbrush",
+  "seed_id": "Content/html/getting-started/basic-concepts/zbrush-projects/zbrush-pro-projects.html.md",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/getting-started/basic-concepts/zbrush-projects/zbrush-pro-projects.html"
+}

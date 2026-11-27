@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-432ca2a1fcb1",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.log_stat() returning a JSON string with keys: hopperCount (3), treeCount (10), sleeperCount (24), selectedHopper (id string or null), cameraPos ([x,y,z] rounded to 2 decimals).",
+      "action": "Call window.log_stat() after load and parse the JSON.",
+      "expected": "hopperCount=3, treeCount=10, sleeperCount=24, selectedHopper=null, cameraPos=[25,18,45]. (Tolerance: counts exact; cameraPos ±0.05)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "each with two rails 1.5 m apart (rail centers at x = center ± 0.75)",
+      "action": "Inspect scene graph for track A and B rail meshes and measure X separation of rail centers.",
+      "expected": "Track A rails at x=-6.75 and -5.25; track B at x=5.25 and 6.75; separation 1.5 m. (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "place three identical hopper structures (box body 6 m X, 5 m Y, 8 m Z) straddling track A at z = -30, 0, +30",
+      "action": "Locate hopper bodies by id and read their world positions and bounding box.",
+      "expected": "hopper_neg30 at (-6,2.5,-30), hopper_0 at (-6,2.5,0), hopper_pos30 at (-6,2.5,30); body size 6x5x8. (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "On pointer click, raycast against the three hopper bodies; the clicked hopper's body material emissive color must switch to 0x2266ff and all others reset to 0x000000.",
+      "action": "Dispatch a synthetic pointer click whose ray hits hopper_0's body, then read emissive colors and log_stat.",
+      "expected": "hopper_0 emissive=0x2266ff, others 0x000000, selectedHopper='hopper_0'. (Tolerance: exact color match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "pressing key R restores camera to initial position, clears selection (emissive reset, selectedHopper null).",
+      "action": "After selecting a hopper, dispatch keydown 'R' and re-read state.",
+      "expected": "cameraPos back to [25,18,45], all emissive 0x000000, selectedHopper=null. (Tolerance: cameraPos ±0.05)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Add 12 sleepers per track spaced every 8 m from z=-44 to z=+44",
+      "action": "Count sleeper meshes per track and check Z spacing.",
+      "expected": "12 sleepers per track at z=-44,-36,...,+44; 24 total. (Tolerance: ±0.05 m)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): string",
+      "description": "Returns a JSON string with hopperCount, treeCount, sleeperCount, selectedHopper, and cameraPos (rounded to 2 decimals).",
+      "returns": "JSON string"
+    }
+  ]
+}

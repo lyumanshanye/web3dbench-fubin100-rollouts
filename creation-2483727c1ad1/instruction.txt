@@ -1,0 +1,18 @@
+Build a browser-based Three.js viewer for the bundled amber specimen at ./fixtures/MosquitoInAmber.glb (a GLB whose inspected node manifest is given below). The goal is a small interactive inspection tool that layers a translucent amber shell over an embedded specimen and lets the user explore it with deterministic, loggable state.
+
+Inspected node manifest (from the bundled file; treat as authoritative):
+- Scene 0 "OSG_Scene" -> node 0 "RootNode (gltf orientation matrix)" (rotation [-0.5,0.5,0.5,0.5]) -> node 1 -> node 2 (matrix with a Y/Z swap) -> node 3 "RootNode" (scale 0.1) -> children 4, 6, 8.
+- Node 4 "5_amber_lr" -> node 5 "5_amber_lr_PBR_0" (mesh 0, material "material").
+- Node 6 "6_eclats" -> node 7 "6_eclats_eclats_0" (mesh 1, material "eclats").
+- Node 8 "2_mosquito_lr" -> node 9 "2_mosquito_lr_original.o_material_0_0" (mesh 2, material "original.o_material_0").
+- Position accessor bounds (local, pre-transform): mesh 0 min [-0.3683,-0.4764,-0.4854] max [0.5109,0.4960,0.5113]; mesh 1 min [-0.3396,-0.4265,-0.4343] max [0.4663,0.4322,0.4637]; mesh 2 min [-0.1756,-0.2954,-0.3230] max [0.2290,0.4788,0.2917].
+
+Requirements:
+1. Load the GLB and locate the three mesh nodes by name. Do not hardcode world dimensions: compute the world-space bounding box of the whole model after applying all node transforms, then frame the camera so the model fills roughly 70% of the viewport height, with the camera looking at the box center. Because the deepest shared ancestor (node 3 "RootNode") applies a uniform scale of 0.1, the resulting world-space extents must be on the order of 0.1x the local accessor extents (e.g. mesh 0's local span of roughly 0.88-0.99 becomes roughly 0.09-0.10 in world space); modelBounds must therefore not equal the raw accessor bounds.
+2. Apply a transmission-style material to the amber shell (mesh 0): transmission in [0,1] default 0.9, IOR default 1.5, thickness default 0.5. Expose these three values through a control panel with the stated defaults and ranges (transmission 0..1, IOR 1..2.5, thickness 0..2).
+3. Provide a toggle that hides the amber shell (mesh 0) so the specimen (mesh 2) is visible alone, and a toggle that highlights the specimen by tinting its material emissive color to a fixed value while the shell is hidden. The highlight tint must only be applied while the shell is hidden; when the shell is shown again the specimen's emissive color must return to its original value.
+4. Implement orbit-style camera control (drag to rotate, wheel to zoom) with zoom clamped so the camera distance stays within [0.5x, 3x] of the initial framed distance.
+5. Expose window.log_stat() returning a JSON-serializable object with keys: transmission, ior, thickness, shellVisible, specimenHighlighted, cameraDistance, modelBounds (min and max arrays). Values must reflect current state.
+6. Provide a reset button that restores the default material values, shows the shell, clears the highlight (including removing the emissive tint from the specimen material), and returns the camera to the initial framed pose.
+
+All rendering must be local; no network access at runtime.

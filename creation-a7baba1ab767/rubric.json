@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-a7baba1ab767",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "show me its integer index (X, Y, Z) — the cell coordinates, not the world position",
+      "action": "Click the voxel whose cell spans x in [3,4], y in [2,3], z in [5,6] and read the probe readout via window.log_stat().",
+      "expected": "Reported index is X=3, Y=2, Z=5 (integer cell coordinates), not the voxel center world position. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "see the six face neighbors of the probed voxel highlighted, found by just adding or subtracting 1 on one axis",
+      "action": "Probe an interior voxel and inspect the highlighted set and the neighbor list in log_stat().",
+      "expected": "Exactly six neighbors are highlighted, at index offsets (±1,0,0), (0,±1,0), (0,0,±1) from the probed voxel. (Tolerance: exact set match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "when it's off, the range must read exactly 1, 1, 1",
+      "action": "With block mode off, probe any voxel and read the range values from log_stat().",
+      "expected": "Range X, Range Y, Range Z all equal exactly 1. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "when it's on, the probe covers a 2 x 2 x 2 group of voxels and the readout shows the per-axis range (2, 2, 2)",
+      "action": "Enable block mode, probe a voxel, and read the range and block start index from log_stat().",
+      "expected": "Range values are 2, 2, 2 and the block start index is the minimum corner of the 2x2x2 group containing the probed voxel. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "make sure out-of-range indices are rejected with a visible message instead of breaking anything",
+      "action": "Type an index outside the grid (e.g., X=8, since valid X is 0-7) and submit.",
+      "expected": "A visible rejection message appears, the probe state is unchanged, and no runtime error is thrown.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-87865af10162",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Smooth Shade All (hotkey 5): toggles between smooth shading (default) and flat shading on the sphere and box.",
+      "action": "Load the app, read window.log_stat(), then dispatch key '5' and read log_stat() again; press '5' a second time and re-read.",
+      "expected": "smoothShade is true initially; after pressing 5, smoothShade becomes false and sphere/box material.flatShading becomes true; pressing 5 again restores smoothShade=true and flatShading=false. (Tolerance: exact boolean)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Hardware Texturing (hotkey 6): toggles the checker texture on/off.",
+      "action": "Press key '6' and inspect sphere material map and log_stat().hardwareTexture.",
+      "expected": "hardwareTexture flips to false and sphere material.map is null with color 0x888888; pressing 6 again restores the map. (Tolerance: exact boolean)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Use All Lights (hotkey 7): toggles between the two authored scene lights (on) and a single default ambient light of intensity 0.6 (off).",
+      "action": "Read log_stat().activeLightCount initially, press '7', read activeLightCount and inspect light objects.",
+      "expected": "Initially activeLightCount is 2; after pressing 7 the directional and point lights are disabled and a single ambient light of intensity 0.6 is active, so activeLightCount is exactly 1. (Tolerance: exact integer count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Resolution Gate (hotkey 8): toggles a wireframe rectangle overlay drawn in front of the camera representing the 16:9 frame",
+      "action": "Press key '8' and read log_stat().resolutionGate; verify an overlay object exists in the scene graph.",
+      "expected": "resolutionGate becomes true and a wireframe rectangle overlay is present; pressing 8 again sets it false and hides the overlay. (Tolerance: exact boolean)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "log_stat() must return an object with keys: smoothShade (bool), hardwareTexture (bool), useAllLights (bool), resolutionGate (bool), spherePosition ([x,y,z]), and activeLightCount (integer count of enabled lights).",
+      "action": "Call window.log_stat() on load and validate the returned object's keys and types.",
+      "expected": "Object contains all six keys with correct types; spherePosition equals [0,1,0] within tolerance.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Defaults on load: smoothShade=true, hardwareTexture=true, useAllLights=true, resolutionGate=false.",
+      "action": "Load the app fresh and read log_stat() without any input.",
+      "expected": "smoothShade=true, hardwareTexture=true, useAllLights=true, resolutionGate=false. (Tolerance: exact booleans)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

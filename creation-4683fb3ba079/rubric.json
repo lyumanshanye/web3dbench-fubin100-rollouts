@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "creation-4683fb3ba079",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Scale altarRoot uniformly so the largest bounding-box dimension equals 10 units",
+      "action": "Load the app, read window.log_stat().bboxSize, and inspect the world bounding box of altarRoot.",
+      "expected": "The largest dimension of altarRoot's world bounding box is 10 within tolerance, and bboxSize reports the pre-normalization size.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the minimum Y is at 0",
+      "action": "Inspect altarRoot's world bounding box after normalization.",
+      "expected": "The minimum Y of the normalized scene equals 0 within tolerance and the center X/Z is at the origin.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Assigning a node to a tier moves that node (preserving its X/Z) so its own bounding-box minimum Y equals that tier's height.",
+      "action": "Measure the normalized height H from altarRoot's world bounding box, select a named node, assign it to tier 3, and read its world bounding-box minimum Y and X/Z before and after.",
+      "expected": "The node's minimum Y equals 0.9 * H within tolerance while its X/Z are unchanged; log_stat().tiers contains {name, tier:3}.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a mesh selects its nearest named ancestor",
+      "action": "Click a mesh leaf named \"Object_<n>\" and read log_stat().selectedName and the status line.",
+      "expected": "The selected name is the nearest non-Object_ ancestor, not the leaf, and it is highlighted. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "the node's local rotation about its own Y axis equals its original local Y rotation plus 0.15 * sin(2*PI*t/4) radians",
+      "action": "Sample a papel picado node's world-Y rotation delta relative to its original world-Y rotation at t=1s and t=2s.",
+      "expected": "At t=1s the sway offset is 0.15 rad and at t=2s it is 0 rad, relative to the node's original rotation. (Tolerance: ±0.01 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "when paused, sway freezes at its current value",
+      "action": "Pause sway, wait 2 seconds, and re-read the papel picado rotation.",
+      "expected": "The rotation is unchanged while paused and log_stat().swayPaused is true. (Tolerance: ±0.001 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "A \"Reset\" button restores all tier assignments, the selection, and the sway phase to their initial state.",
+      "action": "Make tier assignments and a selection, then click Reset and read log_stat().",
+      "expected": "tiers is empty, selectedName is null, and sway phase restarts from t=0. (Tolerance: exact state match)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111419'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23ff8a3d'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23ff8a3d' opacity='.45'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%23ff8a3d' opacity='.65'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23ff8a3d' opacity='.25'/%3E%3C/svg%3E" />
+    <title>Glyph Forge — Text Resource Playground</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-65cdbb699c4a/site/assets/index-CzILzW48.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-65cdbb699c4a/site/assets/index-BBMxzqQ4.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-title">Glyph Forge</div>
+            <div class="brand-sub">Text Resource · Playground</div>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <span class="status-dot"></span>
+          <span id="status-label">Live layout</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="reset-btn" class="btn ghost" title="Reset everything">↺ Reset</button>
+          <button id="stamp-btn" class="btn stamp" title="Drop a soft normal stamp at a random spot on the plaque">✦ Stamp</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel left-panel">
+          <section class="block">
+            <div class="block-head">
+              <h2>Artboards</h2>
+              <span id="artboard-count" class="pill"></span>
+            </div>
+            <div id="artboard-list" class="artboard-list"></div>
+          </section>
+
+          <section class="block">
+            <h2>Alignment</h2>
+            <div class="field-label">Horizontal</div>
+            <div class="segmented" data-group="h">
+              <button data-value="left">Left</button>
+              <button data-value="center">Center</button>
+              <button data-value="right">Right</button>
+            </div>
+            <div class="field-label">Vertical</div>
+            <div class="segmented" data-group="v">
+              <button data-value="top">Top</button>
+              <button data-value="middle">Middle</button>
+              <button data-value="bottom">Bottom</button>
+            </div>
+          </section>
+
+          <section class="block">
+            <div class="slider-row">
+              <label for="char-spacing">Character spacing</label>
+              <output id="char-spacing-out">0.00</output>
+            </div>
+            <input id="char-spacing" type="range" min="0" max="1.2" step="0.01" value="0.18" />
+            <div class="slider-row">
+              <label for="line-spacing">Line spacing</label>
+              <output id="line-spacing-out">1.20</output>
+            </div>
+            <input id="line-spacing" type="range" min="0.8" max="2.6" step="0.01" value="1.55" />
+          </section>
+        </aside>
+
+        <section class="viewport-wrap">
+          <div id="viewport" class="viewport">
+            <canvas id="scene"></canvas>
+            <div class="viewport-hud">
+              <div class="hud-tag"><span class="hud-dot"></span><span id="hud-artboard">ORBIT</span></div>
+              <div class="hud-hint">Drag to orbit · Scroll to zoom · Shift-drag to pan</div>
+            </div>
+            <div id="stamp-toast" class="stamp-toast"></div>
+          </div>
+          <div class="viewport-footer">
+            <div class="metric"><span class="metric-k">TEXT</span><span id="metric-text" class="metric-v">—</span></div>
+            <div class="metric"><span class="metric-k">GLYPHS</span><span id="metric-glyphs" class="metric-v">—</span></div>
+            <div class="metric"><span class="metric-k">LAYERS</span><span id="metric-layers" class="metric-v">—</span></div>
+            <div class="metric"><span class="metric-k">PEAK NORMAL</span><span id="metric-peak" class="metric-v">0.000</span></div>
+            <div class="metric grow"><span class="metric-k">STAMPS</span><span id="metric-stamps" class="metric-v">0</span></div>
+          </div>
+        </section>
+
+        <aside class="panel right-panel">
+          <section class="block layer-block">
+            <div class="block-head">
+              <h2>Layer Stack</h2>
+              <span class="pill">Z offset</span>
+            </div>
+            <p class="hint">Reorder to lift layers off the plaque. Top of list sits highest.</p>
+            <div id="layer-list" class="layer-list"></div>
+          </section>
+          <section class="block">
+            <div class="block-head"><h2>Normal Stamps</h2><span id="stamp-count" class="pill">0</span></div>
+            <p class="hint">Each stamp blends softly into the height field — repeated clicks saturate gently instead of clipping to white.</p>
+            <div class="stamp-readout">
+              <div><span>Peak</span><b id="peak-readout">0.000</b></div>
+              <div class="peak-bar"><i id="peak-bar-fill"></i></div>
+            </div>
+            <button id="clear-stamps" class="btn ghost wide">Clear stamps</button>
+          </section>
+        </aside>
+      </main>
+      <footer class="footer">
+        <span>Substance-inspired Text Resource study · three.js</span>
+        <span class="footer-right">Console: <code>window.log_stat()</code></span>
+      </footer>
+    </div>
+  </body>
+</html>

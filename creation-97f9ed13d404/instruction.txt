@@ -1,0 +1,16 @@
+Build a single-page Three.js (r160+, ES modules, no build step) scene called the Cobblestone Plaza. All assets are local under ./fixtures; no network access at runtime.
+
+Fixtures (exact paths, already bundled):
+- ./fixtures/cobblestone_floor_02_diff_1k.jpg (diffuse/albedo)
+- ./fixtures/cobblestone_floor_02_nor_gl_1k.jpg (OpenGL-convention normal map)
+- ./fixtures/cobblestone_floor_02_rough_1k.jpg (roughness)
+
+Requirements:
+1. Paving: a single ground mesh named "paving" lying in the XZ plane at y = 0, spanning 24 m (X) by 24 m (Z), centered at the origin. Use MeshStandardMaterial with map = diffuse, normalMap = normal (normalScale (1,1)), roughnessMap = roughness, metalness = 0. Set texture repeat so one texture tile covers 4 m x 4 m (i.e. repeat = (6, 6) over the 24 m plane) and set wrapS/wrapT to RepeatWrapping. The paving must be a flat plane (no vertex displacement).
+2. Kerb ring: a closed ring of 4 box meshes forming a raised border around the paving, each named "kerb_n", "kerb_e", "kerb_s", "kerb_w". Each kerb is 0.4 m wide, 0.3 m tall (top at y = 0.3), and its inner face sits exactly on the paving edge at |x| = 12 or |z| = 12. Kerbs must not overlap the paving interior.
+3. Props: place exactly 5 identical box props named "prop_0".."prop_4", each 1.0 m x 1.0 m x 1.0 m, resting on the paving (base at y = 0). Positions are given by this inline fixture (metres, XZ): prop_0 (0,0), prop_1 (5,0), prop_2 (0,5), prop_3 (5,5), prop_4 (11.5,11.5). The clamp boundary applies to each prop's footprint edge, not its center: since each prop is 1 m wide (half-width 0.5 m), a prop's footprint edge must stay within |x| <= 11.5 and |z| <= 11.5, so its center must satisfy |x| <= 11.0 and |z| <= 11.0. Any prop whose footprint edge would cross the kerb inner boundary must be clamped so its center is at most 11.0 m in the offending axis; report the clamp in the console.
+4. Camera: PerspectiveCamera, fov 50, positioned at (18, 14, 18) looking at (0, 0, 0). OrbitControls enabled with damping.
+5. Determinism: no random values; the scene must be identical on every reload.
+6. Expose window.log_stat() returning a JSON-serializable object with keys: pavingRepeatX, pavingRepeatZ, propCount, clampedCount, and propPositions (array of [x, z] in prop index order).
+
+Acceptance is judged from the live scene graph and log_stat() output, not from screenshots.

@@ -1,0 +1,15 @@
+{
+  "id": "8206c5be-c849-550b-952e-e336e07203e1",
+  "sample_id": "creation-96643d223c38",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural AO Ray-Distance Viewer with Pole-Safe Orbit",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "version-3-06.txt",
+  "source_url": "https://docs.marmoset.co/docs/version-3-06/"
+}

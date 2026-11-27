@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no network access, no external assets) that edits a 2D control-point curve in the XY plane (Z=0) and renders it in 3D. Use a perspective camera looking down -Z at the XY plane, with a grid helper on Z=0. All coordinates are in world units; angles in degrees.
+
+1. Data model. Maintain an ordered array of control points, each with: id (string), position {x,y} (Z fixed at 0), handleType in {"auto","vector","aligned","free"}, handleIn {x,y} and handleOut {x,y} (offsets relative to the point), and tilt (degrees, default 0). Initialize with exactly 4 points: P0=(0,0), P1=(2,1), P2=(4,0), P3=(6,1), all handleType "auto", tilt 0. Render each point as a small sphere (radius 0.08) and each handle as a line segment from the point to point+handle, with a small sphere at the handle tip.
+
+2. Extrude. Pressing E (or clicking an "Extrude" button) duplicates the currently selected point, offsets the duplicate by (+1, 0) from the original, appends it immediately after the original in the array, and connects it so the polyline remains continuous. If no point is selected, do nothing and show a status message "select a point first".
+
+3. Handle types. Pressing V cycles the selected point's handleType through auto -> vector -> aligned -> free -> auto. Rules: "vector" sets handleIn and handleOut collinear with the direction to the previous/next point (sharp corner allowed); "aligned" forces handleIn and handleOut to be exactly opposite (collinear through the point) with equal length, giving a smooth curve; "free" leaves the two handles independent; "auto" recomputes handles as one third of the distance to each neighbor along the local tangent. After any change, re-render the curve.
+
+4. Tilt. Pressing Ctrl-T increases the selected point's tilt by 15 degrees (wrapping at 360); Alt-T resets the selected point's tilt to 0. Render tilt as a short normal indicator line at the point rotated about the curve tangent by the tilt angle, and interpolate tilt linearly between adjacent points when drawing the curve ribbon.
+
+5. Curve rendering. Draw the curve as a smooth polyline sampled at 32 segments per span using the handle offsets as cubic Bezier control points. Recompute geometry whenever points, handles, or tilt change.
+
+6. Selection and logging. Clicking a point sphere selects it (highlight in a distinct color). Expose window.log_stat() returning a JSON-serializable object: {pointCount, selectedId, points:[{id,x,y,handleType,tilt,handleIn:{x,y},handleOut:{x,y}}]}, where handleIn and handleOut are the current handle offsets relative to the point. Expose window.resetScene() restoring the initial 4 points.

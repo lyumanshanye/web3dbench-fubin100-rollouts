@@ -1,0 +1,15 @@
+{
+  "id": "cfaccd6d-26ea-530f-8ade-ab5e960a55ed",
+  "sample_id": "creation-e482166f7c70",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Virtual Memory Budget Sandbox",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-with-low-virtual-memory.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-with-low-virtual-memory"
+}

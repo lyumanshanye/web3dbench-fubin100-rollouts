@@ -1,0 +1,10 @@
+Build a browser-based Three.js scene that displays the bundled low-poly katana model on a procedural display stand and enforces a spatial tilt constraint. Load the model from ./fixtures/9bfe9f76b3124bf99f8f6fd5edaba88b.glb (single mesh under node Object_4, material Material). Do not hardcode model dimensions: measure them at runtime.
+
+Requirements:
+1. Normalization: after loading, compute the world-space axis-aligned bounding box of the katana mesh (apply all node transforms). Report its size and center via window.log_stat(). Scale the model uniformly so its longest bounding-box dimension equals 2.0 world units, and recenter it so the bounding-box center sits at the origin of a group named katanaGroup. The stand base is a cylinder of radius 0.6 and height 0.1 centered at y = -1.1.
+2. Constraint: katanaGroup may rotate about the world X axis (tilt) within [-35, +35] degrees and about the world Y axis (yaw) within [-60, +60] degrees. katanaGroup must be a direct child of the scene root with no rotated ancestor, so its local axes coincide with the world axes. Any requested value outside a range must be clamped to the nearest bound, and log_stat() must report both the requested and applied angles in degrees.
+3. Interaction: pointer drag horizontally changes yaw and vertically changes tilt, scaled so a 200 px drag spans the full allowed range of that axis. A reset control returns both angles to 0.
+4. Camera: frame the scene from the measured bounds so the whole katana plus stand is visible; the camera must not be inside the bounding sphere of the katana.
+5. Logging: expose window.log_stat() returning a JSON-serializable object with keys bboxSize (array of 3 numbers, the measured pre-scale world-space size), bboxCenter (array of 3, the measured pre-recenter world-space center of the katana mesh), scale (number), tiltRequested, tiltApplied, yawRequested, yawApplied (degrees). Also expose window.setAngles(tiltDeg, yawDeg) that applies clamping and updates the scene.
+
+All geometry must be derived from the bundled fixture; no network access at runtime.

@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "creation-e8d4a9033acf",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose a global `setExtrude(depth)` where depth in [0, 0.5] sets the solid thickness",
+      "action": "Call setExtrude(0.3) then read getState().bounds and measure the Z extent of the rendered text group.",
+      "expected": "Z extent of bounds equals 0.3 within tolerance; setExtrude(0) yields Z extent 0.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`\"scanline\"` must report failure via `window.getState().fillError === true` while `\"delaunay\"` fills it",
+      "action": "Load the self-intersecting figure-eight glyph, call setFillSolver(\"scanline\") then setFillSolver(\"delaunay\"), reading fillError after each.",
+      "expected": "fillError true for scanline, false for delaunay on the self-intersecting glyph. (Tolerance: exact boolean)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setOffset(amount)` moves every outline control point along its outward normal",
+      "action": "Call setOffset(0.05) and compare the X/Y bounds of a single glyph against setOffset(0).",
+      "expected": "Glyph bounds expand outward on X and Y by approximately the offset amount. (Tolerance: abs 0.02)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "alignment must shift the whole text block relative to the object origin on X only",
+      "action": "Call setAlign(\"center\") and setAlign(\"right\") and compare bounds min/max X and the block centroid X.",
+      "expected": "Center places block centroid at X=0; right places block max X at 0; Y and Z bounds unchanged across alignments. (Tolerance: abs 0.02)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "In `\"truncate\"` mode, characters that do not fit the last box must not be rendered.",
+      "action": "Set a small last text box, call setOverflow(\"truncate\"), and read visibleCharCount; compare with setOverflow(\"overflow\").",
+      "expected": "visibleCharCount in truncate is strictly less than in overflow for the same text and boxes. (Tolerance: integer comparison)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Frame the camera from the computed bounds so the whole text is visible at load.",
+      "action": "At load, project the bounds corners through the camera and check they fall within the viewport frustum.",
+      "expected": "All bounds corners project inside normalized device coordinates [-1,1]. (Tolerance: abs 0.05)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "a reset that restores defaults (extrude 0.1, offset 0, solver \"delaunay\", spacing 1.0/1.0/1.0, align \"left\", overflow \"overflow\")",
+      "action": "Change several parameters, trigger reset, then read getState().",
+      "expected": "getState() matches the documented defaults exactly. (Tolerance: exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

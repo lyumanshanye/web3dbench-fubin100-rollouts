@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three.js Disposal Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-54c81e57b19b/site/assets/index-D2Jncn27.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-54c81e57b19b/site/assets/index-B29_nqWn.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="3D scene"></div>
+
+      <section class="panel" aria-live="polite">
+        <p class="eyebrow">Resource disposal lab</p>
+        <h1>Level <span id="level-value">1</span></h1>
+        <p class="description" id="level-description"></p>
+
+        <dl class="stats">
+          <div>
+            <dt>GPU geometries</dt>
+            <dd id="stat-geometries">—</dd>
+          </div>
+          <div>
+            <dt>GPU textures</dt>
+            <dd id="stat-textures">—</dd>
+          </div>
+          <div>
+            <dt>Disposed geometries</dt>
+            <dd id="stat-disposed-geometries">0</dd>
+          </div>
+          <div>
+            <dt>Disposed materials</dt>
+            <dd id="stat-disposed-materials">0</dd>
+          </div>
+        </dl>
+
+        <button id="next-level" type="button">Next level <kbd>Space</kbd></button>
+        <p class="hint">Drag to orbit · Scroll to zoom</p>
+      </section>
+
+      <footer class="console" aria-live="polite">
+        <span class="console-label">log_stat()</span>
+        <code id="console-output"></code>
+      </footer>
+    </main>
+  </body>
+</html>

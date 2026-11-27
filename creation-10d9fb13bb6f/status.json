@@ -1,0 +1,79 @@
+{
+  "id": "ad66dcf0-40ac-5a06-85f8-3120d0709dbb",
+  "sample_id": "creation-10d9fb13bb6f",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Castle Viewer with Auto-Framing Turntable and Click Marker",
+  "status": "网页生成完成",
+  "preview_url": "creation-10d9fb13bb6f/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 88.8,
+    "browser_calls": 55,
+    "end_to_end_Q_vlm": 88.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-52-267Z.jpeg",
+          "evidence/page-2026-11-27T19-10-25-375Z.jpeg",
+          "evidence/page-2026-11-27T19-12-13-228Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered in tested states: self-contained castle viewer, orbit/zoom, gentle auto-rotate with pause/resume, surface pinning with coordinates, empty-space rejection and centered full-figure framing on desktop and mobile.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-34-640Z.jpeg",
+          "evidence/page-2026-11-27T19-12-08-511Z.jpeg",
+          "evidence/page-2026-11-27T19-12-31-449Z.jpeg"
+        ],
+        "reason": "Sequences and recovery are reliable and natural: pause/resume, orbit, zoom, repeated pin placement, miss-click rejection, Clear marker and keyboard activation all behaved consistently, with clear button state feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-58-201Z.jpeg",
+          "evidence/page-2026-11-27T19-10-30-649Z.jpeg",
+          "evidence/page-2026-11-27T19-10-44-546Z.jpeg",
+          "evidence/page-2026-11-27T19-12-13-228Z.jpeg"
+        ],
+        "reason": "Key views are coherent: the castle has believable depth, turret occlusion and cylinder shading, sits centered on a ground ring, and zoom/orbit produce consistent parallax. Exact bounding-box centering and camera-distance derivation were not measurable, so the top anchor is not fully certified.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-12-36-651Z.jpeg",
+          "evidence/page-2026-11-27T19-12-31-449Z.jpeg",
+          "evidence/page-2026-11-27T19-12-49-320Z.jpeg"
+        ],
+        "reason": "Both desktop and mobile layouts load and operate reliably, repeated toggles and pin/clear cycles work, reload restores the scene, and resource requests succeed. The only console error is a non-blocking favicon 404.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-52-267Z.jpeg",
+          "evidence/page-2026-11-27T19-12-03-988Z.jpeg",
+          "evidence/page-2026-11-27T19-12-17-761Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D form a coherent, elegant expression; HUD and castle stay legible at both sizes. On mobile the castle nearly fills the width and the ground ring is clipped, a minor composition inconsistency rather than a failure.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
+  "source": "thingiverse",
+  "seed_id": "887224",
+  "source_url": "https://www.thingiverse.com/thing:887224",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

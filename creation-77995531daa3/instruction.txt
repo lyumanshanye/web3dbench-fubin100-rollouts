@@ -1,0 +1,11 @@
+Build a single-page Three.js app (ES modules, no build step) that renders a procedural bridge/overpass scene lit by the bundled HDR panorama at ./fixtures/cedar_bridge_1k.hdr. Load that file with RGBELoader, set its mapping to EquirectangularReflectionMapping, and use it as both scene.background and scene.environment. Do not fetch any other remote asset.
+
+Requirements:
+1. Geometry: construct a road deck as a BoxGeometry of length 40 (X), width 8 (Z), thickness 0.5 (Y), centered at origin with its top surface at y=0. Add two railings as thin boxes (0.2 wide, 1.2 tall) running along both Z edges of the deck, and a single overpass span as a box (length 12 along Z, width 6 along X, thickness 0.6) crossing above the deck at y=6. Name the meshes 'deck', 'railLeft', 'railRight', and 'overpass' so they are addressable by name.
+2. Hierarchy: group the deck and both railings under a Group named 'bridgeRoot'. The overpass must be a separate top-level object, not a child of bridgeRoot.
+3. Camera and controls: use a PerspectiveCamera (fov 55) positioned at (18, 10, 18) looking at (0, 2, 0), with OrbitControls enabled. On load, frame the scene so the whole bridge is visible.
+4. Animation: a small marker sphere named 'traffic' (radius 0.4) travels along the deck centerline from x=-20 to x=+20 and back, completing one full round trip every 8 seconds, driven by elapsed time so it is deterministic. Expose window.log_stat() returning a JSON string with keys {t, trafficX, trafficDir} where t is elapsed seconds rounded to 3 decimals, trafficX is the marker's world X rounded to 3 decimals, and trafficDir is +1 or -1.
+5. Picking: clicking the overpass mesh with the raycaster must toggle its material color between the default gray (0x888888) and highlight orange (0xff8800); clicking empty space does nothing.
+6. Resize: handle window resize by updating camera aspect and renderer size.
+
+Keep the scene deterministic (no random values) and ensure the HDR loads before the first render frame.

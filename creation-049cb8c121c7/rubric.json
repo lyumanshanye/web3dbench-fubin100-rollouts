@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-049cb8c121c7",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "I want those to be the world-space dimensions after all the model's own transforms are applied, not just the raw per-piece numbers from the file",
+      "action": "Load the page and read the reported width/height/depth readout; independently compute world-space bounds by traversing the loaded meshes and applying node transforms, then compare.",
+      "expected": "Reported dimensions match geometry-derived world-space bounds within tolerance; values are not hardcoded constants and reflect post-transform world extents.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "frame the camera so the whole thing fits on screen with a bit of breathing room",
+      "action": "Inspect the camera after load and project the model's world bounding box corners into clip space.",
+      "expected": "All eight bounding-box corners project inside the viewport with margin, and the model occupies a reasonable fraction of the view.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "when I click on a part I'd like that part to get highlighted and its name shown somewhere on the page",
+      "action": "Raycast a click at the screen center onto the model and check the highlighted mesh and displayed name.",
+      "expected": "The clicked mesh is highlighted and a displayed label identifies it as one of Object_2..Object_6, allowing the exact mesh name or a normalized variant (e.g. trimmed, case-changed, or with a prefix/suffix).",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a small \"Spin\" button that slowly rotates the model around the vertical axis would be fun, and it should stop when I press it again",
+      "action": "Press Spin, sample the model's rotation over time, then press again and sample.",
+      "expected": "Rotation about the vertical axis increases while spinning and stops after the second press.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "make sure it still works if I reload",
+      "action": "Reload the page and confirm the model loads and the viewer is interactive again.",
+      "expected": "After reload the model is present, camera framed, and picking still works.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

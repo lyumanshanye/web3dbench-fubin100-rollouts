@@ -1,0 +1,15 @@
+{
+  "id": "a7537249-ddde-5ba0-be4b-ec4c74c324a6",
+  "sample_id": "creation-149bb4d14279",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Curvature Mask Viewer with Face Picking",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/effects/generators/curvature.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/curvature"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "0a1d0649-7494-5e7c-a1e8-f579c5b257fc",
+  "sample_id": "creation-bf9e465e32d9",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Fake-Shadow Bouncing Spheres with Shadow-Camera Inspector",
+  "status": "网页生成完成",
+  "preview_url": "creation-bf9e465e32d9/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 92.5,
+    "browser_calls": 51,
+    "end_to_end_Q_vlm": 92.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-35-948Z.jpeg",
+          "evidence/page-2026-11-27T19-06-47-348Z.jpeg",
+          "evidence/page-2026-11-27T19-07-25-407Z.jpeg"
+        ],
+        "reason": "All stated requirements were delivered and verified: fake-shadow hierarchy/scale/height, exact animation formulas for height and opacity, default and customized shadow-camera frustum, visible helper, log_stat/inspect_shadows/set_time hooks, desktop/mobile layouts and reloads. The only issues are local polish/validation, not missing requested flows.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-47-348Z.jpeg",
+          "evidence/page-2026-11-27T19-06-59-092Z.jpeg",
+          "evidence/page-2026-11-27T19-07-09-547Z.jpeg"
+        ],
+        "reason": "Core controls work: every field updates the camera and helper, Reset restores defaults in both pointer and keyboard flows, and repeated edits/reload are reliable. Local issue: invalid values are accepted as displayed text but silently clamped in the camera without feedback, so displayed fields can misrepresent live state.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-35-948Z.jpeg",
+          "evidence/page-2026-11-27T19-06-43-851Z.jpeg",
+          "evidence/page-2026-11-27T19-08-03-145Z.jpeg"
+        ],
+        "reason": "Shapes, checkerboard scale, transparent depth-sorted sphere shading, static demo shadows, occlusion and the 3D frustum are consistently coherent. Across frozen time states the ring geometry changes correctly. Minor visual opacity of the 4x shadow planes and off-frame spheres do not undermine the task's spatial readability.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-35-948Z.jpeg",
+          "evidence/page-2026-11-27T19-07-54-398Z.jpeg",
+          "evidence/page-2026-11-27T19-08-03-145Z.jpeg"
+        ],
+        "reason": "Page loaded reliably on desktop and mobile, repeated reloads restored the expected state, no stale overlays persisted, keyboard focus was usable and Reset remained reachable. Console had only a nonblocking favicon 404 and framework warnings; no crashes or missing essential resources were observed.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-35-948Z.jpeg",
+          "evidence/page-2026-11-27T19-07-25-407Z.jpeg",
+          "evidence/page-2026-11-27T19-08-03-145Z.jpeg"
+        ],
+        "reason": "Pastel spheres, checker ground and orange/red helper lines form a readable diagnostic composition; the white and pale-grey 4x fake shadows are intentional and visible. Defects are local: helper lines cross right through the panel-adjacent sphere cluster, the demo frustum runs off-frame, and the mobile view crops much of the demo without adapting the camera.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
+  "source": "threejs",
+  "seed_id": "shadows.html",
+  "source_url": "https://threejs.org/manual/shadows.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

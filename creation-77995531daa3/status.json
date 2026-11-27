@@ -1,0 +1,75 @@
+{
+  "id": "49952a72-9b88-51f4-81f5-2c1af761187b",
+  "sample_id": "creation-77995531daa3",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Cedar Bridge Overpass with HDR Environment",
+  "status": "网页生成完成",
+  "preview_url": "creation-77995531daa3/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 80.0,
+    "browser_calls": 38,
+    "end_to_end_Q_vlm": 80.0,
+    "full_task_pass": null,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-43-151Z.jpeg",
+          "evidence/page-2026-11-27T19-07-50-986Z.jpeg",
+          "evidence/page-2026-11-27T19-08-10-584Z.jpeg"
+        ],
+        "reason": "Core flows (HDR-lit bridge scene, animated traffic, click toggle, orbit, resize, log_stat) all work, but the initial framing does not show the whole bridge as required—the deck is cropped at both ends in the default desktop view and heavily cropped on mobile—and several internal specs (naming, hierarchy, HDR mapping, exact camera fov/position) could not be confirmed.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-07-04-351Z.jpeg",
+          "evidence/page-2026-11-27T19-07-35-674Z.jpeg",
+          "evidence/page-2026-11-27T19-07-15-559Z.jpeg"
+        ],
+        "reason": "Toggle on/off, empty-space no-op, repeated clicks at different camera angles, orbit/zoom, and traffic reversal all behaved reliably with immediate visible feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-07-29-010Z.jpeg",
+          "evidence/page-2026-11-27T19-08-10-584Z.jpeg"
+        ],
+        "reason": "Key views are coherent: flat deck with thin edge railings, distinct overpass slab floating above, marker on the centerline, correct relative scale and HDR-based lighting with soft shadows. Local defects: railings are extremely subtle/nearly flush, and default view clips the deck ends.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-07-50-986Z.jpeg",
+          "evidence/page-2026-11-27T19-08-10-584Z.jpeg"
+        ],
+        "reason": "Loaded and reloaded reliably with only a favicon 404; both viewports render at full resolution and repeat interactions stay stable. Local issue: mobile portrait framing is severely cropped, making the scene hard to read without user zoom.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-43-151Z.jpeg",
+          "evidence/page-2026-11-27T19-08-10-584Z.jpeg"
+        ],
+        "reason": "Coherent composition and typography in the small HUD; scene lighting/panorama integrated well, highlight color readable. Minor: default framing is off-center/clipped, and gray surfaces are flat and low-contrast.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
+  "source": "polyhaven_hdris",
+  "seed_id": "cedar_bridge",
+  "source_url": "https://polyhaven.com/a/cedar_bridge",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

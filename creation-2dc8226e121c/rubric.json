@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-2dc8226e121c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "expose the measured size via window.getModelInfo()",
+      "action": "Call window.getModelInfo() after load and compare returned size to an independently computed bounding box of the raw STL.",
+      "expected": "Returned min/max/size/center match the geometry-derived bounding box within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Normalize the model so its largest bounding-box dimension equals 2.0 world units",
+      "action": "Read the model group's world-space bounding box after normalization.",
+      "expected": "Largest dimension equals 2.0 and minimum Y equals 0 within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "window.advanceTime(seconds) must advance the animation deterministically",
+      "action": "Call window.setSpin(true), then window.advanceTime(2.0), and read the model group's Y rotation.",
+      "expected": "Y rotation equals 1.0 rad (0.5 rad/s * 2.0 s) within tolerance.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Provide an orbit camera framed so the normalized model plus base fits fully in view on load",
+      "action": "After load, project the model+base bounding box corners through the camera and check they fall within the viewport.",
+      "expected": "All projected corners lie inside normalized device coordinates [-1,1]. (Tolerance: 0.02 NDC margin)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "clicking the model highlights it (emissive tint) and clicking empty space clears the highlight",
+      "action": "Simulate a click on the model then on empty space, reading window.getSelection() each time.",
+      "expected": "Selection returns the model name after model click and null after empty-space click. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Add a procedural circular base plate (radius 1.6, height 0.1, centered at origin, top surface at y = 0)",
+      "action": "Inspect the base plate mesh bounding box in world space.",
+      "expected": "Radius 1.6, height 0.1, top surface at y = 0 within tolerance.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-ab88f8721c94",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Group all structure meshes under a single Object3D named \"lookout\"",
+      "action": "Inspect the scene graph and confirm an Object3D named \"lookout\" exists containing the deck, posts, and railing meshes.",
+      "expected": "A group named \"lookout\" is present and is the parent of the structural meshes. (Tolerance: exact name match)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "place exactly 5 pallet props",
+      "action": "Count meshes named pallet_0..pallet_4 and verify each is a child of \"lookout\" with bottom at y=0 and within the 12x12 deck footprint.",
+      "expected": "Exactly 5 pallets, all children of lookout, resting on deck within footprint. (Tolerance: position within deck bounds; y bottom = 0 +/- 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "window.resetView() that restores the initial camera position and target exactly",
+      "action": "Move the camera via OrbitControls, call resetView(), and compare camera position and target to initial values.",
+      "expected": "Camera position and target return to the recorded initial values. (Tolerance: <= 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "on pointer click, raycast against the pallet meshes only",
+      "action": "Simulate a click on a pallet and read window.getSelectedPallet(); click empty space and read again.",
+      "expected": "Returns the clicked pallet name (e.g., \"pallet_2\") then null on empty click. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.setLookoutTransform({x, y, z, rotationY})",
+      "action": "Call setLookoutTransform with a known transform, then getLookoutTransform and compare.",
+      "expected": "Returned object equals the set values exactly. (Tolerance: <= 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.logStat() returning a JSON-serializable object",
+      "action": "Call logStat() and JSON.stringify the result; check keys palletCount, selectedPallet, lookoutTransform.",
+      "expected": "palletCount is 5, selectedPallet is string or null, lookoutTransform present. (Tolerance: exact key presence; palletCount == 5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "use it as both scene.background and scene.environment",
+      "action": "Inspect scene.background and scene.environment after load.",
+      "expected": "Both reference the loaded HDR texture with EquirectangularReflectionMapping. (Tolerance: both non-null and equal mapping)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

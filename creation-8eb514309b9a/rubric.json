@@ -1,0 +1,89 @@
+{
+  "version": "3.0",
+  "task": "creation-8eb514309b9a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it.",
+      "action": "Load the page and inspect the scene graph for a tubular mesh with ring edge loops.",
+      "expected": "A tube-like mesh exists with multiple ring loops distributed along its length.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "highlight the spiral edges in a different color from the normal rings",
+      "action": "Inspect the initial (broken) state for a highlighted spiral segment distinct from normal ring loops.",
+      "expected": "A subset of edges is rendered in a distinct highlight color and winds around and along the tube axis.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "I click on the tube to drop points that form a closed guide curve around the limb",
+      "action": "Click several points on the tube surface to place guide points and close the curve.",
+      "expected": "A closed guide curve is created on the tube surface from the clicked points.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear.",
+      "action": "Set Curve Strength to 100 with a closed guide curve present and re-inspect topology.",
+      "expected": "The spiral highlight is gone and a clean ring edge loop appears at the guide location.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state",
+      "action": "Read the status readout before and after repair, then press reset.",
+      "expected": "Readout reports spiral in the broken state and clean after repair; reset restores the spiral state.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

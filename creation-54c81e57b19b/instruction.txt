@@ -1,0 +1,11 @@
+Build a single-page Three.js app (ES modules, no network access) that demonstrates correct resource disposal across level switches. The scene is fully procedural; no external assets are used.
+
+1. Levels: define exactly 3 levels in a data array. Level n (n = 1, 2, 3) contains n*4 box meshes arranged on a grid in the XZ plane, centered at the origin, with spacing 2 units and each box 1x1x1. Box i of level n is positioned at x = (i mod cols - (cols-1)/2) * 2, z = (floor(i/cols) - (rows-1)/2) * 2, y = 0.5, where cols = ceil(sqrt(n*4)) and rows = ceil(n*4/cols). Each level uses one shared MeshStandardMaterial instance across all its boxes, and each box has its own BoxGeometry instance.
+
+2. Level switching: a button or key press advances to the next level (wrapping 3 -> 1). On each switch, traverse the outgoing level's group and call dispose() on every geometry and on the level's shared material exactly once (guard against double-dispose of the shared material), then remove the group from the scene and build the incoming level.
+
+3. Accounting: after each switch, read renderer.info.memory.geometries and renderer.info.memory.textures and display them in a DOM readout. Expose window.log_stat() returning an object {level, geometries, textures, disposedGeometries, disposedMaterials} where disposedGeometries and disposedMaterials are cumulative counts of dispose() calls made by your teardown code.
+
+4. Camera: a PerspectiveCamera at (0, 8, 12) looking at (0, 0, 0), with OrbitControls enabled. The render loop must keep running after switches.
+
+5. Determinism: level 1 must be active on load. log_stat() must be callable at any time and reflect the current level and cumulative disposal counts. No runtime errors may occur when switching levels repeatedly.

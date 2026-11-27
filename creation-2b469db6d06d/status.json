@@ -1,0 +1,15 @@
+{
+  "id": "70cf9ebb-3563-52a6-b189-6ece728ae41c",
+  "sample_id": "creation-2b469db6d06d",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "ABO Single-Mesh Inspector: Geometry-Derived Framing and Raycast Picking",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B086VNNCNG",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/G/B086VNNCNG.glb"
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10161b" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23111a20%22/><path d=%22M7 23l4-13 9-3 6 8-5 8z%22 fill=%22%23b7d0c9%22/></svg>" />
+    <title>Boulder Inspector</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-5ae22af9d8d8/site/assets/index-Asv72ebV.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-5ae22af9d8d8/site/assets/index-CYh69SbW.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Interactive 3D boulder"></canvas>
+      <header class="masthead">
+        <p class="eyebrow">FIELD SPECIMEN · 07</p>
+        <h1>Boulder <em>Inspector</em></h1>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <div class="section-title"><span>Specimen data</span><span class="live">LIVE</span></div>
+        <dl id="scene-info">
+          <div><dt>Bounding box</dt><dd id="info-size">Measuring…</dd></div>
+          <div><dt>Center</dt><dd id="info-center">—</dd></div>
+          <div><dt>Scale factor</dt><dd id="info-scale">—</dd></div>
+        </dl>
+        <div class="section-title pick-title"><span>Surface pick</span><span id="pick-indicator" class="status">NONE</span></div>
+        <dl id="pick-info">
+          <div><dt>Point</dt><dd id="pick-point">Click the boulder</dd></div>
+          <div><dt>Distance</dt><dd id="pick-distance">—</dd></div>
+        </dl>
+      </aside>
+      <div class="loading" id="loading" role="status">
+        <span class="spinner"></span>
+        <span>Analyzing specimen…</span>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <footer class="controls">
+        <span><b>Drag</b> orbit</span>
+        <span><b>Scroll</b> zoom</span>
+        <span><b>Click</b> inspect surface</span>
+        <button id="reset" type="button">Reset view</button>
+      </footer>
+      <div class="loading-bar" id="loading-bar"></div>
+    </main>
+  </body>
+</html>

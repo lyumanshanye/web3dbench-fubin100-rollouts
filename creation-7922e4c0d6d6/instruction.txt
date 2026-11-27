@@ -1,0 +1,7 @@
+I've been reading about Blender's "Split to Instances" node and I'd love a little Three.js playground that does the same thing, but with a plain grid instead of a Voronoi texture so I can actually see what's going on.
+
+Here's the idea: build a flat grid of square faces in the XY plane (Z = 0), say 20 by 20 cells, each cell 1 unit wide, centered on the origin. Give every face an integer group ID from a small inline table I can edit (a JSON array of 400 numbers, row-major, values 0 to 5). Then, just like the node, all faces with the same ID should be pulled together into one group and shown as a single instance of that group's merged geometry — so I should end up with one instance per distinct ID that actually appears.
+
+Each instance should be lifted off the plane by a Z offset that depends only on its group ID (something like id * 0.5), so the groups visibly separate into layers. I'd also like a simple domain switch: when it's set to "face" I get the grouping above, and when I set it to "point" the grid's vertices get grouped by the same ID table read at their cell instead, and the faces themselves disappear from the output.
+
+Please let me click an instance to select it and show its group ID and how many faces it contains, and add a reset button that puts everything back to the initial state. A small on-screen readout of the instance count would be great too. Keep it all deterministic so the same table always gives the same result.

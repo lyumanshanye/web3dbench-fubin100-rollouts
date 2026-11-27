@@ -1,0 +1,15 @@
+{
+  "id": "ce3bee70-30e7-517c-91c9-88e155ff052b",
+  "sample_id": "creation-99e43f4bb149",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "BPR Pass Studio: camera-driven render passes with persisted pass selection",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "zbrush",
+  "seed_id": "Content/html/user-guide/zbrush-plugins/zbrush-to-photoshop-cc/zbrush-to-photoshop-cc.html.md",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/zbrush-plugins/zbrush-to-photoshop-cc/zbrush-to-photoshop-cc.html"
+}

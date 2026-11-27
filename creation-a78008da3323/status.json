@@ -1,0 +1,17 @@
+{
+  "id": "7e621613-4530-5830-b825-4de5689c08cc",
+  "sample_id": "creation-a78008da3323",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Measured ABO Fixture Placement Grid with Persisted Layout",
+  "status": "网页生成完成",
+  "preview_url": "creation-a78008da3323/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "invalid",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B07QGFS4JC",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/C/B07QGFS4JC.glb",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

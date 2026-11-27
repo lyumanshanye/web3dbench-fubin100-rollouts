@@ -1,0 +1,151 @@
+{
+  "version": "3.0",
+  "task": "creation-a78008da3323",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose window.getModelMetrics() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in the model's own units, rounded to 4 decimals.",
+      "action": "Load the page, wait for the model to finish loading, then call window.getModelMetrics().",
+      "expected": "Returns an object with min, max, size, center arrays of three numbers; size equals max minus min per axis and matches the loaded geometry within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "scaled uniformly so the model's largest horizontal extent (max of size.x and size.z) becomes exactly 1.0 world unit",
+      "action": "Call window.getNormalizedMetrics() and compare its size.x and size.z against the raw metrics.",
+      "expected": "max(size.x, size.z) equals 1.0 and the ratio of the two horizontal extents is preserved from the raw measurement. (Tolerance: 0.005)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking a cell places one normalized copy centered in that cell with y = 0.",
+      "action": "Click the center of three distinct grid cells, then read window.log_stat().",
+      "expected": "count is 3 and each placed copy's world position lies at the center of its clicked cell with y = 0. (Tolerance: 0.05 world units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a yaw in degrees that the user can change in 15-degree steps via keyboard (Q/E) while that copy is selected",
+      "action": "Select a placed copy, press E three times, then read window.log_stat().",
+      "expected": "yawDeg is 45 and the selected copy's world rotation about Y reflects 45 degrees. (Tolerance: 0.5 degrees)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.loadLayout() restoring every item exactly (same ids, cells, yaws) and rebuilding the scene",
+      "action": "Place and rotate several copies, call window.saveLayout(), reload the page, then compare window.log_stat() and the scene contents.",
+      "expected": "The same number of copies reappear with identical ids, cell positions, and yaw values as before reload. (Tolerance: exact for ids and cells; 0.5 degrees for yaw)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.clearLayout() removing the key and all placed copies.",
+      "action": "With a saved layout present, call window.clearLayout(), then read window.log_stat() and localStorage.",
+      "expected": "count is 0, selectedId is null, and storageBytes is 0 because the key is removed. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Use a perspective camera framed from the measured bounds so the whole 10 x 10 grid is visible at startup",
+      "action": "Load the page and call window.getCameraState().",
+      "expected": "Returns a perspective camera position and target; the target is near the grid center and the position is elevated so the full grid extent projects inside the viewport.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getModelMetrics",
+      "signature": "window.getModelMetrics()",
+      "description": "Returns measured world-space bounding box of the loaded model as {min,max,size,center} arrays rounded to 4 decimals.",
+      "returns": "{min:number[3], max:number[3], size:number[3], center:number[3]}"
+    },
+    {
+      "name": "getNormalizedMetrics",
+      "signature": "window.getNormalizedMetrics()",
+      "description": "Returns the same metric shape measured after uniform normalization and ground alignment.",
+      "returns": "{min:number[3], max:number[3], size:number[3], center:number[3]}"
+    },
+    {
+      "name": "saveLayout",
+      "signature": "window.saveLayout()",
+      "description": "Serializes placed copies to localStorage key \"abo-layout-v1\" as {version:1, items:[{id, cell:[col,row], yawDeg}]}.",
+      "returns": "void"
+    },
+    {
+      "name": "loadLayout",
+      "signature": "window.loadLayout()",
+      "description": "Restores the persisted layout and rebuilds all placed copies.",
+      "returns": "void"
+    },
+    {
+      "name": "clearLayout",
+      "signature": "window.clearLayout()",
+      "description": "Removes the stored layout key and all placed copies from the scene.",
+      "returns": "void"
+    },
+    {
+      "name": "getCameraState",
+      "signature": "window.getCameraState()",
+      "description": "Returns current camera position and orbit target.",
+      "returns": "{position:number[3], target:number[3]}"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns current placement state summary.",
+      "returns": "{count:number, selectedId:number|null, yawDeg:number, storageBytes:number}"
+    }
+  ]
+}

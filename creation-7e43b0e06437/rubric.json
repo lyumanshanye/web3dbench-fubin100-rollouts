@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-7e43b0e06437",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "please load that exact file, don't swap in anything else",
+      "action": "Load the page and inspect the scene graph for the loaded GLB.",
+      "expected": "The scene contains the mesh from ./fixtures/6ddbd1b3b15b41ecad799ee9e73de3d6.glb (node 'Bunny Headband_Zremeshed__0'), and no substitute geometry is used as the main model.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "I want the headband already framed so it fills the view",
+      "action": "On first load, read the camera position/target and the model's computed world-space bounding box.",
+      "expected": "The camera target is near the model's bounding-box center and the model's projected extent occupies a substantial portion of the viewport (framing derived from measured bounds, not hardcoded).",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Let me drag to orbit and scroll to zoom.",
+      "action": "Simulate a pointer drag and a wheel event over the canvas.",
+      "expected": "Dragging changes the camera orbit angle and scrolling changes camera distance, with the model remaining visible.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "when I reload the page, my spin on/off choice and my background color should still be there",
+      "action": "Toggle spin on, set a background color, reload the page, then read the spin state and background color.",
+      "expected": "After reload the spin toggle is still on and the background color matches the previously chosen value.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "there should be a reset button that clears my saved settings and puts everything back to how it first looked",
+      "action": "Change settings, click reset, then reload the page.",
+      "expected": "After reset the spin toggle and background color return to their initial defaults and remain default after reload (saved settings cleared).",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

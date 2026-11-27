@@ -1,0 +1,10 @@
+Build a single-page Three.js mesh inspector that loads the bundled STL at ./fixtures/budaschnozzle_cooling_fan_dual_blower_fans.stl and lets a user frame and probe it. The mesh orientation and size are unknown; derive everything from geometry at load time. Do not assume an axis, unit, or semantic part name.
+
+Requirements:
+1. Loading and normalization: parse the STL, compute its axis-aligned bounding box, and report the box min/max and size in world units. Recenter the mesh so its bounding-box center sits at the origin, and scale it uniformly so the largest bounding-box extent equals 2.0 units. Expose window.getMeshStats() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], triangleCount, scaleApplied} where min/max/size are the normalized (post-scale, post-recenter) values, and scaleApplied equals 2.0 divided by the largest original bounding-box extent.
+2. Camera framing: on load, position a PerspectiveCamera (fov 45) so the entire normalized mesh is visible, using the bounding sphere radius derived from the normalized box. Provide a 'Frame' button that restores this default view. Orbit controls must allow rotation, pan, and zoom.
+3. Picking: on left-click, raycast against the mesh. If a triangle is hit, place a small marker at the hit point and show an overlay with the hit point (x,y,z, 3 decimals), the face index, and the distance from the camera. If nothing is hit, clear the marker and overlay. Expose window.getLastPick() returning {hit:boolean, point:[x,y,z]|null, faceIndex:number|null, distance:number|null}.
+4. Inspection overlay: a fixed HTML panel shows the scene title from the seed name, the triangle count, and the current pick readout. A 'Reset' button clears the pick and re-frames the camera.
+5. Determinism: all numeric readouts use fixed 3-decimal formatting; picking must be stable for a given camera and click position.
+
+Use only local files; no network access at runtime.

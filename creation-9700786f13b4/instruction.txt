@@ -1,0 +1,15 @@
+Build a browser Three.js app (no build step required; ES modules from a local copy of three) that reconstructs the CAD record in ./fixtures/00499409.json as a 3D solid. Units are the file's own units (no scaling). The sketch plane is z = 0 with identity transform (x_axis = +X, y_axis = +Y, z_axis = +Z).
+
+1. Outer profile (sketch profile "JGa", loop is_outer true): a square with corners at (-0.03,-0.03), (0.03,-0.03), (0.03,0.03), (-0.03,0.03) in the XY plane, except the corner at (0.03,-0.03) is replaced by a quarter arc of radius 0.04 centered at (0.03,-0.03) running from angle 0.0 rad to 1.5707963267948966 rad (reference_vector +Y), i.e. from point (0.03,-0.01) to (0.01,-0.03). Tessellate the arc with at least 24 segments. The remaining three corners are sharp.
+
+2. Extrude the outer profile from z = 0 to z = 0.0035 (AlongDistance 0.0035, taper angle 0.0, one side). The resulting solid must be a closed, watertight mesh with outward-facing normals.
+
+3. Subtract six cylindrical through-holes of radius 0.0025, axis parallel to +Z, spanning the full 0..0.0035 thickness, centered at: (-0.02,0.0), (-0.02,-0.02), (-0.02,0.02), (0.0,0.02), (0.02,0.02), (0.02,-0.02). Use at least 32 radial segments per hole. Holes must be visible as actual openings (not decals).
+
+4. The assembled solid's world-space axis-aligned bounding box must equal min (-0.03,-0.03,0.0) and max (0.03,0.03,0.0035) within 1e-4 per component.
+
+5. Camera: PerspectiveCamera with fov 45, positioned so the whole solid is framed with margin; OrbitControls-style drag-rotate and wheel-zoom around the solid's bounding-box center. Provide a "Reset view" button restoring the initial camera pose.
+
+6. Expose window.log_stat() returning a JSON-serializable object with keys: boundingBoxMin, boundingBoxMax (arrays of 3 numbers), holeCount (integer), extrudeDistance (number), arcSegments (integer), and triangleCount (integer). Also expose window.setHoleVisible(index, visible) toggling hole index 0..5 (0 = (-0.02,0.0), 1 = (-0.02,-0.02), 2 = (-0.02,0.02), 3 = (0.0,0.02), 4 = (0.02,0.02), 5 = (0.02,-0.02)); out-of-range indices must be ignored without throwing.
+
+7. Render a simple neutral material with visible edges or shading so the arc corner and holes are distinguishable; no textures or external assets.

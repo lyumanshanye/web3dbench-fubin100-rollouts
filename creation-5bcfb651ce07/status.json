@@ -1,0 +1,15 @@
+{
+  "id": "77dc19c7-1823-5dc1-bf98-da43fcb6c13c",
+  "sample_id": "creation-5bcfb651ce07",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "For-Each-Element Building Generator in Three.js",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "blender",
+  "seed_id": "geometry_nodes/utilities/for_each_geometry_zone.html",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/utilities/for_each_geometry_zone.html"
+}

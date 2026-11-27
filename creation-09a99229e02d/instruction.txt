@@ -1,0 +1,13 @@
+Build a single-page Three.js (r150+) app that renders a procedural harvested-field diorama under the bundled HDR sky. Load the equirectangular environment from ./fixtures/harvest_1k.hdr (1,580,853 bytes) using RGBELoader, set it as scene.environment and scene.background with EquirectangularReflectionMapping. Do not require any other external asset or network access.
+
+1. Ground: a flat plane 40 x 40 units (X by Z), centered at origin, y = 0, colored dry-grass tan. Subdivide it into a 20 x 20 grid of 2 x 2 unit cells. Deterministically (seeded PRNG, seed 1337) mark 15% of cells as mud patches (darker brown, y = 0.01) and the rest as stubble. With 400 cells, exactly 60 cells are mud and 340 are stubble.
+
+2. Stubble rows: place thin vertical cylinders (radius 0.03, height 0.25) in straight rows along +X. Each stubble cell gets exactly 9 stalks on a 3 x 3 lattice spaced 0.5 units, centered in the cell, base at y = 0. Total stalk count must equal 9 times the number of stubble cells (3060 stalks).
+
+3. Bales: place 6 cylindrical hay bales (radius 0.6, length 1.2, axis along X) resting on the ground (center y = 0.6). Bale centers must lie on stubble cells only, at least 3 units apart from each other, and within the inner 30 x 30 region (|x| <= 15 and |z| <= 15). Use this deterministic placement algorithm: iterate stubble cells in row-major order (increasing Z row, then increasing X within a row), starting from the first stubble cell; for each candidate cell, accept it as a bale center only if it is at least 3 units from every already-placed bale and satisfies |x| <= 15 and |z| <= 15; stop once 6 bales are placed. If fewer than 6 cells qualify, continue iterating to the end of the grid before failing.
+
+4. Camera: a PerspectiveCamera (fov 55) positioned at (18, 14, 18) looking at (0, 0, 0). OrbitControls enabled with damping. Provide window.resetView() to restore this exact camera pose.
+
+5. Picking: on pointer click, raycast against bales and stubble stalks; the nearest hit's object must be highlighted (emissive color change) and its world position logged via window.log_pick() returning {type, x, y, z} rounded to 2 decimals, or null if nothing hit. The type field must be the string 'bale' for a bale hit or 'stubble' for a stalk hit; for a stalk hit, x, y, z are the hit stalk's world position (its base position on the ground), rounded to 2 decimals.
+
+6. Provide window.log_stat() returning {stubbleCells, mudCells, stalkCount, baleCount} as integers. All counts must be recomputed from the live scene graph, not cached constants.

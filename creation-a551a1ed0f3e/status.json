@@ -1,0 +1,15 @@
+{
+  "id": "eaa5d53f-f827-529d-9b9b-d5f6b6c5589f",
+  "sample_id": "creation-a551a1ed0f3e",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Night-time Barrel Stove with Flickering Fire Glow",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "barrel_stove",
+  "source_url": "https://polyhaven.com/a/barrel_stove"
+}

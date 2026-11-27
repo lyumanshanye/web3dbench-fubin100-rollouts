@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curve Editor — 2D points, 3D render</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 24C10 2 22 30 30 8' fill='none' stroke='%233ddc97' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-9da2fd4ccee0/site/assets/index-DWGARBPZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-9da2fd4ccee0/site/assets/index-BXdIGm1A.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="brand">
+      <h1>Curve Editor</h1>
+      <p>2D control points · 3D ribbon</p>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Curve tools">
+      <button id="extrude" type="button" title="Duplicate selected point (+1, 0) — E">
+        <span class="key">E</span> Extrude
+      </button>
+      <button id="cycle-type" type="button" title="Cycle handle type — V">
+        <span class="key">V</span> Handle: <b id="handle-type-label">—</b>
+      </button>
+      <button id="tilt-add" type="button" title="Tilt +15° — Ctrl+T">
+        <span class="key">⌃T</span> Tilt +15°
+      </button>
+      <button id="tilt-reset" type="button" title="Reset tilt — Alt+T">
+        <span class="key">⌥T</span> Reset tilt
+      </button>
+      <button id="reset" type="button" title="Restore initial four points">
+        <span class="key">R</span> Reset scene
+      </button>
+    </div>
+
+    <aside class="info">
+      <div class="row"><span>Selected</span><b id="selected-id">none</b></div>
+      <div class="row"><span>Points</span><b id="point-count">4</b></div>
+      <div class="row"><span>Handle</span><b id="handle-type">—</b></div>
+      <div class="row"><span>Tilt</span><b id="tilt-value">—</b></div>
+      <p class="hint">Click a point to select. Drag spheres to move.</p>
+    </aside>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div class="legend">
+      <span><i class="dot point"></i>control point</span>
+      <span><i class="dot selected"></i>selected</span>
+      <span><i class="dot handle"></i>handle</span>
+      <span><i class="dot normal"></i>tilt normal</span>
+    </div>
+
+  </body>
+</html>

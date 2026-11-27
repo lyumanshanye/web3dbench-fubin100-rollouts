@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f14'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='%23ffb45c'/%3E%3C/svg%3E" />
+    <title>Tick Timeline — Three.js</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-2d84089fb7e8/site/assets/index-PLbGCW20.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-2d84089fb7e8/site/assets/index-BwcKV4r9.css">
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage" aria-label="3D orbiting cube scene">
+        <canvas id="scene"></canvas>
+        <div class="stage-header">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">MOTION STUDY / 01</p>
+              <h1>Tick Timeline</h1>
+            </div>
+          </div>
+          <div class="scene-tag"><span></span> LIVE VIEWPORT</div>
+        </div>
+        <div class="viewport-note" aria-hidden="true">
+          <span class="crosshair"></span>
+          <span>Y</span>
+          <span class="axis-line"></span>
+          <span>ORBIT RIG</span>
+        </div>
+        <div class="stage-footer">
+          <span>ORTHOGRAPHIC / 3Q</span>
+          <span>GRID 20 × 20</span>
+        </div>
+      </main>
+
+      <aside class="timeline" aria-label="Timeline controls">
+        <header class="timeline-heading">
+          <p class="eyebrow">PLAYBACK</p>
+          <h2>Time, in ticks</h2>
+          <p class="intro">One Maya second is <strong>141,120,000 ticks</strong>. Every frame is an exact slice of that second.</p>
+        </header>
+
+        <section class="readouts" aria-label="Current timing">
+          <div class="primary-readout">
+            <span class="readout-label">CURRENT FRAME</span>
+            <output id="frame-readout">0</output>
+          </div>
+          <div class="secondary-readouts">
+            <div>
+              <span class="readout-label">TICKS / FRAME</span>
+              <output id="tpf-readout">5,880,000</output>
+            </div>
+            <div>
+              <span class="readout-label">TIME</span>
+              <output id="ticks-readout">0</output>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <div class="control-label-row">
+            <label for="frame-slider">FRAME</label>
+            <span id="frame-range-label">0 — 48</span>
+          </div>
+          <input id="frame-slider" class="frame-slider" type="range" min="0" max="48" step="1" value="0" aria-label="Current frame" />
+          <div class="tick-markers" aria-hidden="true">
+            <span>0</span><span>12</span><span>24</span><span>36</span><span>48</span>
+          </div>
+          <div class="transport">
+            <button id="play-button" class="play-button" type="button" aria-label="Play timeline">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="transport-label">Play</span>
+            </button>
+            <button id="reset-button" class="icon-button" type="button" aria-label="Return to frame 0" title="Return to frame 0">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12M16 4 7 10l9 6z"/></svg>
+            </button>
+            <span class="transport-spacer"></span>
+            <span id="playback-state" class="playback-state">STOPPED</span>
+          </div>
+        </section>
+
+        <section class="settings-grid">
+          <div class="control-block">
+            <label class="control-label" for="fps-select">PLAYBACK SPEED</label>
+            <div class="select-wrap">
+              <select id="fps-select" aria-label="Playback speed in frames per second">
+                <option value="24">24 fps</option>
+                <option value="15">15 fps</option>
+                <option value="29.97">29.97 fps</option>
+              </select>
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+            </div>
+            <p class="field-note" id="fps-note">Film / 5.88M ticks per frame</p>
+          </div>
+          <div class="control-block">
+            <label class="control-label" for="end-frame">LOOP LENGTH</label>
+            <div class="number-wrap">
+              <input id="end-frame" type="number" min="1" max="9999" step="1" value="48" aria-label="Loop length in frames" />
+              <span>FRAMES</span>
+            </div>
+            <p class="field-note">Cube completes one turn</p>
+          </div>
+        </section>
+
+        <footer class="math-note">
+          <span class="formula-label">FORMULA</span>
+          <p id="formula">48 × 5,880,000 = 282,240,000 ticks</p>
+          <p id="rounding-note" class="rounding-note" hidden><span aria-hidden="true">★</span> Tick time is rounded for display.</p>
+        </footer>
+      </aside>
+    </div>
+  </body>
+</html>

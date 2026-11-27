@@ -1,0 +1,15 @@
+{
+  "id": "90715a63-ac07-575f-9e22-6547488ba4fe",
+  "sample_id": "creation-b0fac6813296",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Rebuild DeepCAD record 00524210 as a parametric Three.js solid",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00524210",
+  "source_url": "https://github.com/rundiwu/DeepCAD"
+}

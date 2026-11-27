@@ -1,0 +1,17 @@
+{
+  "id": "c94892aa-853c-5aa2-8ae3-5552098ead65",
+  "sample_id": "creation-2d84089fb7e8",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Tick-Accurate Maya-Style Timeline Driving a 3D Animation",
+  "status": "网页生成完成",
+  "preview_url": "creation-2d84089fb7e8/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-A9F91D81-3149-47AF-9E37-83A89242D870",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-Animation/files/GUID-A9F91D81-3149-47AF-9E37-83A89242D870.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

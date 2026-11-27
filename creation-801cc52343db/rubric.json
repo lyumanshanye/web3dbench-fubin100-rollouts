@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "creation-801cc52343db",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the expected values are sizeX ~1.0998, sizeY ~0.7337, sizeZ ~0.6997 (tolerance +/-0.01 world units)",
+      "action": "Load the page, wait for the model, call window.log_stat(), and read sizeX/sizeY/sizeZ.",
+      "expected": "Reported sizes match the world bounds derived from accessor bounds times root scale 0.549909949302673: sizeX ~1.0998, sizeY ~0.7337, sizeZ ~0.6997, within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Uniformly scale the loaded model so its largest world dimension equals exactly 1.0",
+      "action": "Inspect the item group's world bounding box after normalization.",
+      "expected": "Largest dimension equals 1.0 and the bounding-box center is at the item group origin. (Tolerance: +/-0.005)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the item's bottom face rests exactly on the shelf top surface (shelf top = 0.7 + 0.025)",
+      "action": "Read the item group's world bounding box min Y.",
+      "expected": "min Y equals 0.725 within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "the item's bounding box stays fully inside the interior footprint",
+      "action": "Check all item bounding-box corners against |x| <= 0.75 and |z| <= 0.35.",
+      "expected": "All corners satisfy the interior footprint constraint. (Tolerance: +/-0.005)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A raycaster must let the user click a shelf to select it",
+      "action": "Click the middle shelf, then call window.log_stat().",
+      "expected": "selectedShelf equals 1 and the selected shelf material color is 0x44aa88 while others are 0x888888. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "expose window.goto_shelf(n) that programmatically selects shelf n (0-2)",
+      "action": "Call window.goto_shelf(2) and read window.log_stat().",
+      "expected": "selectedShelf equals 2 and shelf 2 is highlighted. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "so fitClamped must be false",
+      "action": "Call window.log_stat() after load and read fitClamped.",
+      "expected": "fitClamped equals false because the normalized max dimension 1.0 is less than interior width 1.6 and depth 0.8. (Tolerance: exact)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

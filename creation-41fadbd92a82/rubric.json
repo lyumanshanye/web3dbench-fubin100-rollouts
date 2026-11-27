@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-41fadbd92a82",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "expose window.getMeshMetrics() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z], triangleCount}",
+      "action": "Load the page, call window.getMeshMetrics(), and compare size to the bounding box recomputed independently from the parsed STL triangles.",
+      "expected": "Reported min/max/size/center match the independently computed bounding box and triangleCount equals the parsed triangle count. (Tolerance: 1e-4 world units on each component; exact on triangleCount)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "scale the mesh uniformly so its largest bounding-box extent equals 1.0 world unit",
+      "action": "Read the normalized instance's world scale and bounding box after load.",
+      "expected": "Largest extent of the normalized mesh equals 1.0 and its bounding-box center is at the instance group origin. (Tolerance: 0.005)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the two instances must be at x = -d/2 and x = +d/2 relative to the pair group",
+      "action": "Call window.setSeparation(2.0) then read both instance world x positions; also call setSeparation(5.0) and setSeparation(0.1) to test clamping.",
+      "expected": "Instances sit at x = -1.0 and x = +1.0; out-of-range inputs clamp to 3.0 and 0.2 respectively. (Tolerance: 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "the pair group's y position must be recomputed so the lowest world-space point of the pair touches y = 0 (ground contact), within 0.01 units",
+      "action": "Set tilt to 30 degrees and separation to 1.5, then compute the minimum world y over all pair vertices.",
+      "expected": "Minimum world y is 0 within tolerance after the transform update.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "implement raycast picking that highlights the instance under the pointer; expose window.getPickedIndex() returning 0, 1, or -1",
+      "action": "Dispatch a pointer event over the left instance, then over empty space, reading window.getPickedIndex() after each.",
+      "expected": "Returns 0 (or 1) over an instance and -1 over empty space.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "expose window.resetScene() restoring separation 1.0, tilt 0, and camera to the initial framed pose",
+      "action": "Change separation and tilt, then call window.resetScene() and read state and camera pose.",
+      "expected": "Separation returns to 1.0, tilt to 0, and camera matches the initial framed pose. (Tolerance: 0.01 on positions; 1e-3 on angles)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

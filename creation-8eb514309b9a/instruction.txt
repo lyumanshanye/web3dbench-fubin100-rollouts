@@ -1,0 +1,5 @@
+I've been fighting ZRemesher spirals on a character's arm and want a little browser toy that shows the problem and the fix. Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it. Somewhere along the tube, show a spiral defect: instead of clean rings, the loop winds around and drifts along the tube axis, and I want to be able to see that clearly (highlight the spiral edges in a different color from the normal rings).
+
+Then let me fix it the way the docs describe: I click on the tube to drop points that form a closed guide curve around the limb, and there's a Curve Strength slider from 0 to 100. When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear. Below 100 it should stay spiral-y. I'd also like a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state.
+
+Keep it all procedural, no external models, and make sure I can orbit around the arm to check the loops from different angles.

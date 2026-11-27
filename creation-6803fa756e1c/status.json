@@ -1,0 +1,15 @@
+{
+  "id": "f67dec9c-e7c8-57d3-b39f-e181d5c62cac",
+  "sample_id": "creation-6803fa756e1c",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Parametric Drill Press Rig with Geometry-Derived Normalization",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "old_drill_press",
+  "source_url": "https://polyhaven.com/a/old_drill_press"
+}

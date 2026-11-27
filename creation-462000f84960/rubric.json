@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-462000f84960",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "show each shell-extension entry as its own flat tile floating in a neat grid",
+      "action": "Load the scene and inspect the scene graph for four distinct tile meshes arranged in a grid.",
+      "expected": "Four tile meshes exist, each with a distinct label, laid out in a regular grid with no overlaps.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "click a tile to select it, click again to deselect, and select several at once",
+      "action": "Raycast-click two tiles, then click one of them again, and read the selection counter.",
+      "expected": "After two clicks the counter reads 2; after re-clicking one tile it reads 1. (Tolerance: exact integer)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "make sure clicking actually hits the right tile even after I've rotated the view",
+      "action": "Orbit the camera to a new angle, then click a known tile and check which tile is selected.",
+      "expected": "The tile under the cursor is the one selected, matching its label, after rotation.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "hit a red \"Disable\" button that turns the selected tiles a dull grey and marks them disabled",
+      "action": "Select two tiles, press Disable, and inspect tile colors and the disabled counter.",
+      "expected": "The two selected tiles become grey, the disabled counter reads 2, and the selection counter resets to 0.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "A reset button that puts everything back to the start would be great too.",
+      "action": "Disable some tiles, then press Reset and inspect tile colors and counters.",
+      "expected": "All tiles return to their original color, and both counters read 0. (Tolerance: exact integer)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

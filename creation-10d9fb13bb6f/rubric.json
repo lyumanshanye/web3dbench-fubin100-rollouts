@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-10d9fb13bb6f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the camera is pulled back just enough that the whole thing fits in view no matter how big the file turns out to be",
+      "action": "Load the scene, read the mesh's computed bounding box, and compare the camera frustum against the projected bounds.",
+      "expected": "The entire mesh bounding box projects inside the viewport at the initial camera position, with the camera distance derived from the measured bounding sphere/box rather than a fixed constant.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the castle loads and sits nicely centered",
+      "action": "Inspect the mesh object's world transform after load.",
+      "expected": "The mesh is centered so its bounding-box center is at (or very near) the world origin. (Tolerance: center within 2% of the largest bounding-box dimension)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "add a gentle auto-rotate so it slowly turns on its own, with a button to pause and resume it",
+      "action": "Observe the scene rotation over time, then toggle the pause button and observe again.",
+      "expected": "The model's rotation advances continuously while running and stops advancing after pause; resuming restarts the rotation.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "when I click on the castle, drop a small marker right where I clicked on the surface",
+      "action": "Simulate a click on a visible point of the mesh and inspect the resulting marker position.",
+      "expected": "A marker appears at the raycast intersection point on the mesh surface, and the displayed coordinates match that point. (Tolerance: marker within 1% of the bounding-box diagonal of the hit point)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking empty space shouldn't leave a marker behind",
+      "action": "Simulate a click on empty background and check for a marker.",
+      "expected": "No marker is created or moved when the click misses the mesh.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

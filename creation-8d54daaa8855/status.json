@@ -1,0 +1,15 @@
+{
+  "id": "980b834c-3b80-58db-951d-ee3c0487b74f",
+  "sample_id": "creation-8d54daaa8855",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "3D Font Library Shelf with Import-Validation States",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/technical-support/workflow-issues/library-issues/font-import.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/workflow-issues/library-issues/font-import"
+}

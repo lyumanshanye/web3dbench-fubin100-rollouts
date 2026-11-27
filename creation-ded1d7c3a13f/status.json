@@ -1,0 +1,15 @@
+{
+  "id": "ff3ede45-64df-5fff-b679-5d0b64ff2037",
+  "sample_id": "creation-ded1d7c3a13f",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Projected HTML Labels for a Rotating 3D Scene",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "threejs",
+  "seed_id": "align-html-elements-to-3d.html",
+  "source_url": "https://threejs.org/manual/align-html-elements-to-3d.html"
+}

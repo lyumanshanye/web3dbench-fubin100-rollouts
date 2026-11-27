@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, ES modules from a local three module) that manages "bulletRigidSet"-style rigid sets over a procedural scene of rigid bodies, and persists set state to localStorage. The scene contains 12 box bodies on a ground plane, laid out on a 4x3 grid in the XZ plane: body index i (0..11) has column c = i % 4 and row r = Math.floor(i / 4); position x = (c - 1.5) * 2.0, z = (r - 1) * 2.0, y = 0.5; each box is 1.0 x 1.0 x 1.0. Bodies are static (no physics simulation required). Use a perspective camera at (0, 8, 12) looking at (0, 0, 0).
+
+1. Set model: support up to 4 sets, each with an id ("set0".."set3"), a name, and the four documented attributes: overrideDefaultComponentColor (boolean, default false), componentColor (integer 0..7, default 0), dagSetMembers (array of body indices), and usedBy (string, read-only, always "initialState").
+
+2. Membership: clicking a body toggles its membership in the currently active set. A body may belong to at most one set; assigning it to a new set removes it from any previous set. Member bodies of the active set render with an emissive outline color; non-members render neutral gray (0x888888).
+
+3. Color override: when overrideDefaultComponentColor is true for a set, all member bodies of that set render with the palette color at index componentColor. The palette is exactly 8 colors: [0xff0000, 0xff8800, 0xffff00, 0x00cc00, 0x00cccc, 0x0000ff, 0x8800ff, 0xff00ff]. When false, members render 0x888888. If a body belongs to no set it always renders 0x888888.
+
+4. Persistence: expose window.saveSets() which serializes all sets (id, name, overrideDefaultComponentColor, componentColor, dagSetMembers) to localStorage under key "bulletRigidSets" and returns the serialized JSON string. Expose window.loadSets() which restores state from that key, re-applies colors, and returns the number of sets restored (0 if the key is absent or JSON is invalid). On page load, call loadSets() automatically.
+
+5. Expose window.log_stat() returning an object {setCount, activeSetId, memberCounts: {set0: n, ...}, colorOf: {bodyIndex: hexString}} where colorOf reports the current rendered color of every body as a 6-digit lowercase hex string without "#".
+
+6. Reset: a button labeled "Reset" clears localStorage key "bulletRigidSets", removes all memberships, sets all overrides to false and componentColor to 0, and re-renders.

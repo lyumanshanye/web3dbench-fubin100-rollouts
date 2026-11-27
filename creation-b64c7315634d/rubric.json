@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-b64c7315634d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "two wall panels meeting at a right angle, each about 4 units wide and 3 units tall, standing on a floor at y = 0",
+      "action": "Inspect the scene graph for two wall meshes and read their world-space bounding boxes and the floor plane height.",
+      "expected": "Two wall panels each approximately 4 wide by 3 tall, their inner faces meeting at roughly 90 degrees, with the floor at y = 0 and wall bases at y = 0. (Tolerance: ±0.2 units on dimensions; ±3 degrees on the angle)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the map repeat should be greater than 1, and the diffuse, normal, and roughness maps should all use the same repeat count",
+      "action": "Read the wall material's map.repeat (and normal/roughness map repeats) and confirm they are greater than 1 and consistent across maps.",
+      "expected": "Diffuse, normal, and roughness maps share a repeat count greater than 1 (a few tiles per panel) with wrapping set to repeat. (Tolerance: repeat values within ±0.01 of each other)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "wire up the roughness map and set the material's roughness to 1.0 so the map drives the value",
+      "action": "Inspect the wall material for normalMap and roughnessMap assignments and the normalScale/roughness settings.",
+      "expected": "Material has normalMap set to the nor_gl fixture, roughnessMap set to the rough fixture, and roughness set to 1.0 so the map drives it.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "They should sit on the floor, never poke through either wall, and not overlap each other",
+      "action": "Read each object's world position and bounding box; check floor contact, wall penetration, and pairwise overlap.",
+      "expected": "Each object's lowest point is at y ≈ 0, no object's bounds cross either wall plane, and no two object bounds intersect. (Tolerance: ±0.02 units on floor contact; no penetration beyond 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "click an object to select it and see its name, and drag it along the floor while it still can't pass through the walls or the other objects",
+      "action": "Simulate a click on an object to select it, then drag it toward a wall and toward another object, reading the resulting position and selection readout.",
+      "expected": "Clicking selects the object and shows its name; dragging moves it along the floor but it stops before crossing a wall or overlapping another object.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

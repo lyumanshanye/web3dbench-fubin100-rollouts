@@ -1,0 +1,10 @@
+Build a single-page Three.js app that loads the bundled surveillance-camera model and drives it as a rigged pan/tilt patrol unit. Use only local fixtures: ./fixtures/security_camera_02_1k.fbx (model) and the textures under ./fixtures/textures/ (diff, nor_gl, rough, metal, opacity). No network access.
+
+Requirements:
+1. Load the FBX with THREE.FBXLoader. Compute its world-space bounding box from the loaded geometry; do not hardcode orientation or size. Normalize so the model's largest bounding-box dimension equals 1.0 unit, and recenter it so the bounding-box center sits at the origin of a group named 'cameraRoot'. Report the measured pre-normalization bounding-box size via window.log_stat().
+2. Build a hierarchy: 'cameraRoot' (fixed base) -> 'panYaw' (rotates about world Y) -> 'tiltPitch' (rotates about the pan-local X axis) -> the normalized model. The base must not move; only panYaw and tiltPitch rotate.
+3. Apply the PBR textures: diff as map, nor_gl as normalMap, rough as roughnessMap, metal as metalnessMap, opacity as alphaMap with transparent enabled. Use a MeshStandardMaterial.
+4. Implement a deterministic patrol: panYaw yaw = 45° * sin(2π t / 8) and tiltPitch pitch = 20° * sin(2π t / 5), where t is elapsed seconds. Provide window.setPatrolTime(t) to set t deterministically and window.log_stat() returning {yawDeg, pitchDeg, bboxSize, modelScale}.
+5. Frame the camera with a PerspectiveCamera positioned from the computed bounding sphere so the whole model is visible; add OrbitControls for inspection.
+
+Expose window.log_stat() and window.setPatrolTime(t) as top-level functions.

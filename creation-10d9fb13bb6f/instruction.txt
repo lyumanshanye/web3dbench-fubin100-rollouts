@@ -1,0 +1,5 @@
+I've got this castle model ("WORLD'S GREATEST CASTLE") and I'd love a little browser viewer where I can just spin it around and poke at it. The mesh is at ./fixtures/brilliant_rottis-duup.stl — I don't actually know which way it's facing or how big it is, so please figure that out from the geometry itself rather than assuming anything.
+
+What I want: the castle loads and sits nicely centered, and the camera is pulled back just enough that the whole thing fits in view no matter how big the file turns out to be. Let me drag to orbit and scroll to zoom. Then add a gentle auto-rotate so it slowly turns on its own, with a button to pause and resume it. Finally, when I click on the castle, drop a small marker right where I clicked on the surface, and show me the clicked point's coordinates somewhere on screen. Clicking empty space shouldn't leave a marker behind.
+
+Keep it simple and self-contained — no downloads, no external services.

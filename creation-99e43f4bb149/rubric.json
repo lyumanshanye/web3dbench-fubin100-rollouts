@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-99e43f4bb149",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Default selected passes are exactly [\"bpr\", \"depth\", \"mask\", \"shadow\"].",
+      "action": "Load the app with empty localStorage and call window.logState().",
+      "expected": "selectedPasses equals [\"bpr\",\"depth\",\"mask\",\"shadow\"] in that order. (Tolerance: exact array equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "the camera position must be recomputed as target + radius * (cos(el)cos(az), sin(el), cos(el)sin(az))",
+      "action": "Set azimuth=35, elevation=20 and read cameraPosition from logState().",
+      "expected": "cameraPosition ≈ [0.5+4*cos(20°)cos(35°), 0.4+4*sin(20°), 4*cos(20°)sin(35°)] ≈ [3.185, 1.768, 2.230]. (Tolerance: ±0.01 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "\"depth\" must encode camera-space linear depth normalized so the nearest visible surface maps to 0 and the farthest to 1 (grayscale).",
+      "action": "Render the depth pass and sample the pixel at the sphere center and a background pixel.",
+      "expected": "Sphere-center depth value is strictly between 0 and 1 and less than the background value (background = 1). (Tolerance: ±0.02 on sampled values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Persist {selectedPasses, azimuth, elevation} to localStorage under key \"bpr-pass-studio\".",
+      "action": "Toggle off \"shadow\", set azimuth=90, reload, then call logState().",
+      "expected": "selectedPasses = [\"bpr\",\"depth\",\"mask\"] and azimuth = 90 after reload. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "On load, restore them if present and valid (unknown pass ids dropped, azimuth/elevation clamped to their ranges)",
+      "action": "Seed localStorage with selectedPasses [\"bpr\",\"bogus\"], azimuth 500, elevation -200, then reload and call logState().",
+      "expected": "selectedPasses = [\"bpr\"], azimuth = 360 (or 0 if wrapped), elevation = -80. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.clearLayerCache() that empties a stored pass-render cache (a separate localStorage key \"bpr-pass-cache\") without changing the selection",
+      "action": "Render selected passes, call clearLayerCache(), then read both localStorage keys.",
+      "expected": "\"bpr-pass-cache\" is empty/absent while \"bpr-pass-studio\" still holds the current selection. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "\"mask\" must render the sphere and box white on black (ground excluded).",
+      "action": "Render the mask pass and sample a pixel over the sphere and a pixel over the ground.",
+      "expected": "Sphere pixel is white (≈255) and ground pixel is black (≈0). (Tolerance: ±5 on 0-255 channel)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-4b1d85bf6258",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The extrude goes along the sketch-plane normal, so the 0.0381 by 0.03508785 footprint lies in the sketch plane and the 0.0254 depth runs along that normal.",
+      "action": "Load the page, then inspect the solid's geometry dimensions and confirm they match the profile extents and extrude distance parsed from the fixture, with depth measured along the sketch-plane normal.",
+      "expected": "Solid footprint is 0.0381 by 0.03508785 in the sketch plane and 0.0254 along the sketch-plane normal (extrude direction), derived from the fixture values. (Tolerance: ±0.0005 model units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Please make the solid a proper closed box, not just a flat plane",
+      "action": "Inspect the solid mesh for a closed, non-degenerate volume (e.g., via bounding box volume and face count).",
+      "expected": "A single closed box mesh with non-zero volume and no open/flat-only geometry.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Show that as a thin translucent plane so I can see where it is relative to the solid",
+      "action": "Inspect the scene graph for a separate translucent plane object positioned at the second sketch's transform origin.",
+      "expected": "A distinct translucent plane object exists, is not merged into the solid, and is positioned near (0.01905, -0.0254, 0.01754392). (Tolerance: ±0.001 model units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Frame the camera so the whole part fits nicely on load",
+      "action": "On initial load, check that the solid's bounding box projects fully within the viewport.",
+      "expected": "The entire solid is visible within the camera frustum on load.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "add a button that resets the camera back to the starting view",
+      "action": "Orbit/zoom the camera, then click the reset button and compare camera position to the initial view.",
+      "expected": "Camera returns to its initial position and orientation after clicking reset. (Tolerance: ±0.001 model units)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

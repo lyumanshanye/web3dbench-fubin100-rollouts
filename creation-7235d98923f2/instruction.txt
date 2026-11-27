@@ -1,0 +1,15 @@
+Build a browser-based Three.js viewer that loads the bundled model at ./fixtures/CompareAmbientOcclusion.glb and presents a side-by-side comparison of the same geometry with and without ambient occlusion, using the model's own materials.
+
+1. Loading and node addressing. Load the GLB with GLTFLoader. The default scene contains six nodes named exactly: BasketRight, FruitRight, LogoRight, BasketLeft, FruitLeft, LogoLeft. Locate each by name (do not rely on child index order). Preserve each node's original translation, rotation, and scale from the file; do not re-author transforms. Expose window.getNodeInfo(name) returning {name, worldPosition:[x,y,z], worldScale:[x,y,z]} for a given node name, or null if unknown.
+
+2. Measured framing. After load, compute the world-space bounding box of the whole scene by traversing all meshes and applying world matrices. Do not hardcode dimensions. Position a PerspectiveCamera so the entire bounding box is visible with at least 10% margin on all sides, and set OrbitControls target to the bounding-box center. Expose window.getSceneBounds() returning {min:[x,y,z], max:[x,y,z], center:[x,y,z], size:[x,y,z]}.
+
+3. Comparison layout. The right-side nodes (BasketRight, FruitRight, LogoRight) use the 'with Occlusion' materials; the left-side nodes (BasketLeft, FruitLeft, LogoLeft) use the 'without Occlusion' materials. Add a UI toggle 'AO Compare' that, when on, keeps both sides visible side by side; when off, hides the left-side nodes (visible=false) so only the occluded side shows. Expose window.setCompareMode(on) where on is boolean, and window.getCompareMode() returning the current boolean.
+
+4. Picking. Implement raycast picking on click. Clicking a mesh logs to console the picked node's name and its material name. Expose window.getLastPick() returning {nodeName, materialName} or null before any pick.
+
+5. Deterministic animation. Add a 'Spin' toggle that, when enabled, rotates the whole scene group about the world Y axis at exactly 0.5 radians per second using a clock delta. When disabled, rotation stops at its current angle. Expose window.setSpin(on) and window.getSpinAngle() returning the accumulated Y rotation in radians.
+
+6. Reset. A 'Reset' button restores compare mode to on, spin to off, spin angle to 0, and camera to the initial measured framing. Expose window.resetView().
+
+All controls must be plain HTML buttons/checkboxes. No network access at runtime; the GLB is local.

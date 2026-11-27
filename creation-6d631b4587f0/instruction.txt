@@ -1,0 +1,15 @@
+Build a single-page Three.js app (ES modules, no network access) that loads the bundled model ./fixtures/B073P1JGP2.glb and arranges copies of it on a virtual shelf under strict spatial constraints. The GLB contains one mesh under node "RootNode" (index 0) with identity translation/rotation/scale; its position accessor bounds are min [-0.329867482185364, -0.227478474378586, 0.0] and max [0.329867482185364, 0.227478474378586, 0.0140650114044547]. Do not hardcode these numbers as the placement size: measure the world-space bounding box of the loaded scene after applying node transforms and use that measured box.
+
+1. Normalization: compute the measured bounding box, then scale the loaded model uniformly so its largest horizontal extent (max of width along X and depth along Z after your chosen up-axis mapping) equals exactly 1.0 world unit. Report the measured pre-scale extents and the applied scale factor via window.log_stat().
+
+2. Shelf grid: place N = 6 instances on a shelf plane at y = 0, in a 3-column by 2-row grid. Column spacing along X is 1.25 units and row spacing along Z is 1.25 units, centered so the grid's centroid is at the origin. Each instance sits with its measured bottom face resting on y = 0 (no floating, no sinking).
+
+3. Collision constraint: no two instance bounding boxes may overlap in the XZ plane; the minimum gap between adjacent boxes must be at least 0.15 units. If a requested spacing would violate this, clamp spacing to the smallest value that satisfies the gap and log a warning string via window.log_stat().
+
+4. Selection and highlight: clicking an instance with the raycaster selects it, tints it (emissive color change is sufficient), and logs its grid index (0-5, row-major starting at back-left) plus its world position rounded to 3 decimals. Clicking empty space clears the selection.
+
+5. Camera: frame the whole grid so all six instances are visible at startup, using the measured bounds to compute the camera distance; the camera must look at the grid centroid.
+
+6. Reset: a button labeled "Reset" restores the initial camera, clears selection, and re-lays out the grid at the default spacing.
+
+Expose window.log_stat(label, value) that appends a line to an on-page log element and also stores entries in window.__stats as an array of {label, value} objects.

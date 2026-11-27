@@ -1,0 +1,15 @@
+{
+  "id": "f6f662fb-a121-5158-b9ba-adfae04319df",
+  "sample_id": "creation-ba887754ad52",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Bullet Rigid Set Manager with Per-Set Color Overrides",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-89766723-8D58-4C61-99AA-1428ECAD41EA",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-SimulationEffects/files/GUID-89766723-8D58-4C61-99AA-1428ECAD41EA.htm"
+}

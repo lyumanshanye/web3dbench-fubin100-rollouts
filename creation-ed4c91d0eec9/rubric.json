@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-ed4c91d0eec9",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the surface should actually push up and down based on the gray value at each point",
+      "action": "Select the dome alpha and inspect the mesh vertex positions along the surface normal.",
+      "expected": "Vertices are displaced proportionally to the alpha gray value, with the brightest region highest and dark regions near the base plane.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "I can slide a strength control to make the bumps taller or flatter",
+      "action": "Increase the strength control and re-measure peak displacement height.",
+      "expected": "Peak displacement height increases with strength and decreases when strength is lowered.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "let me pick from a few grayscale alpha patterns",
+      "action": "Switch between the dome, cone, and stripe patterns and observe the surface shape.",
+      "expected": "The surface relief visibly changes to match each selected pattern.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "a button to reset back to the flat surface",
+      "action": "Apply a pattern, then click reset.",
+      "expected": "The surface returns to a flat plane with zero displacement.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "rotate the whole thing with the mouse so I can see the relief from the side",
+      "action": "Drag the mouse to orbit the camera around the surface.",
+      "expected": "The camera orbits the scene, revealing the relief from side angles.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-17138ea5f996",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Implement `window.saveSceneBundle()` that returns a JSON object with `format: \"tbscene\"`, `version: 1`",
+      "action": "Call window.saveSceneBundle() and inspect the returned object.",
+      "expected": "Returns an object with format equal to \"tbscene\", version equal to 1, and an objects array containing the box mesh, light, camera, and turntable. (Tolerance: exact string/number match)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "`path` written as a relative path beginning with `Assets/`",
+      "action": "Inspect the assets array of the saved bundle.",
+      "expected": "Every asset path starts with \"Assets/\" and none is absolute or contains \"..\". (Tolerance: exact prefix match)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "reject (return `{ok:false, error}`) if `format` is not `tbscene`",
+      "action": "Call window.loadSceneBundle with a bundle whose format is \"obj\" and separately with an asset path of \"/etc/x\" and \"../x\".",
+      "expected": "Each invalid bundle returns {ok:false, error} and does not throw. (Tolerance: exact ok===false)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "must restore the original box position and turntable angle within 0.001",
+      "action": "Save, move box to [2,0,0] and set turntable to 90, then load the saved bundle and read log_stat().",
+      "expected": "meshWorldPosition is within 0.001 of the original box position and turntableAngleDeg is within 0.001 of the original angle. (Tolerance: 0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`turntableAngleDeg` equals `(elapsedSeconds * 30) mod 360`",
+      "action": "Advance the animation to a fixed elapsed time (e.g. 5 s) and read log_stat().turntableAngleDeg.",
+      "expected": "turntableAngleDeg equals (5*30) mod 360 = 150 within tolerance.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`meshWorldPosition` [x,y,z] of the box",
+      "action": "Read log_stat() after load and confirm the box mesh is present in the live scene.",
+      "expected": "log_stat returns objectCount>=4, assetCount>=1, and a three-element meshWorldPosition array.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

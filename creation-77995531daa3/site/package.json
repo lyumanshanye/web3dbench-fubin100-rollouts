@@ -1,0 +1,23 @@
+{
+  "name": "cedar-bridge-overpass",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4173",
+    "start": "vite --host 0.0.0.0 --port 4173",
+    "build": "vite build --emptyOutDir false"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1",
+    "vite": "^5.4.11"
+  },
+  "private": true,
+  "type": "module"
+}

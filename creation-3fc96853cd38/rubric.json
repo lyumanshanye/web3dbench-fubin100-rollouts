@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-3fc96853cd38",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "A fragment is rendered only when `uAlpha * mask >= uThreshold`; otherwise it is discarded (hard edge, no blending).",
+      "action": "Set channel R, alpha 1.0, threshold 0.5 via window.setParams, then read window.log_stat().visibleFraction.",
+      "expected": "visibleFraction equals the CPU-computed fraction of the 128x128 grid where 1.0 * (0.5 + 0.5*sin(12u)*cos(12v)) >= 0.5, within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Provide a UI control with options R, G, B, A.",
+      "action": "Call window.setParams({channel:'G'}) and then window.log_stat(); compare visibleFraction to the R case.",
+      "expected": "Channel G uses 1 - mask, so visibleFraction changes to the fraction where 1.0*(1-mask) >= threshold; log_stat().channel reports 'G'. (Tolerance: exact string match for channel; visibleFraction within 0.01)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "A hit only counts if the hit point's UV, evaluated through the same channel + alpha + threshold rule, is visible.",
+      "action": "With channel R, alpha 1.0, threshold 0.5, click at a screen point whose ray hits a UV where mask < 0.5, then click a point where mask >= 0.5.",
+      "expected": "The clipped-region click reports a miss (lastHit null); the visible-region click reports a hit with the correct UV. (Tolerance: UV within 0.02 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose `window.log_stat()` returning a JSON-serializable object with keys: `channel` (string), `alpha` (number), `threshold` (number), `visibleFraction` (number, the fraction of the 128x128 grid whose mask passes the rule, computed on the CPU with the same formula), and `lastHit` (null or {u, v}).",
+      "action": "Call window.log_stat() and inspect the returned object.",
+      "expected": "Object has exactly the keys channel, alpha, threshold, visibleFraction, lastHit with correct types and default values (channel 'R', alpha 1.0, threshold 0.5). (Tolerance: exact key set; numeric defaults within 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose a uniform `uAlpha` (default 1.0, range [0,1]) that multiplies the mask, and a uniform `uThreshold` (default 0.5, range [0,1]).",
+      "action": "Set alpha 0.0 via window.setParams and read visibleFraction; then set alpha 1.0, threshold 0.0 and read visibleFraction.",
+      "expected": "With alpha 0.0, visibleFraction is 0 (0 >= threshold fails for threshold 0.5); with threshold 0.0 and alpha 1.0, visibleFraction is 1.0 (all pass). (Tolerance: absolute difference <= 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Add a PerspectiveCamera at (0, 0, 6) looking at the origin",
+      "action": "Inspect the camera position and orientation at load.",
+      "expected": "Camera position is (0,0,6) and it looks toward the origin (quad centered at origin is in view). (Tolerance: position within 0.01 per component)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

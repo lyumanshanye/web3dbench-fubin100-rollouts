@@ -1,0 +1,17 @@
+{
+  "id": "e4b3574e-139f-55c8-9689-ff957cc4727d",
+  "sample_id": "creation-801cc52343db",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Shelf-Fit Placement of the B07QTKCT1Q Asset with Derived World Bounds",
+  "status": "网页生成完成",
+  "preview_url": "creation-801cc52343db/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "abo",
+  "seed_id": "B07QTKCT1Q",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/Q/B07QTKCT1Q.glb",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

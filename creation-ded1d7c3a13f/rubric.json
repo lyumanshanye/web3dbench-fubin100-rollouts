@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-ded1d7c3a13f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "one aqua at x = 0, one purple at x = -2, and one gold at x = 2, all at y = 0 and z = 0, each a 1x1x1 box",
+      "action": "Inspect the scene graph and read each box mesh's world position and geometry bounding box.",
+      "expected": "Three box meshes exist at (0,0,0), (-2,0,0), (2,0,0) with unit dimensions. (Tolerance: position within 0.01 units; size within 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "each one has a plain HTML text label that sticks to it as it moves",
+      "action": "Read the DOM label elements and compare their transform pixel offsets against the projected box centers.",
+      "expected": "Each visible label's translate pixel position matches the projected center within a small pixel tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a label should only show when its box is actually the thing you'd hit first looking from the camera",
+      "action": "Position the camera so one box occludes another, then check the occluded box's label display state.",
+      "expected": "The occluded box's label is hidden (display none) while the front box's label is shown.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "the one whose box is closer to the camera should sit on top of the other",
+      "action": "Overlap two labels and compare their computed zIndex values against projected depth.",
+      "expected": "The label of the nearer box has a strictly larger integer zIndex than the farther box. (Tolerance: strict ordering)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.log_labels()",
+      "action": "Call window.log_labels() and inspect the returned array entries.",
+      "expected": "Returns an array of visible labels each with name, pixel x, pixel y, and stacking order fields.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

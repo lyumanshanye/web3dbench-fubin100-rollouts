@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "creation-978a5ee4b18b",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Use a cube size of 1 unit and a gap of 0.5 units, so cube i (starting at i = 0) sits at X = i * 1.5.",
+      "action": "Enter range '1-5' and trigger rebuild, then count cube meshes and read their X positions.",
+      "expected": "Exactly 5 cubes exist, with cube i at X = i * 1.5 (0, 1.5, 3, 4.5, 6) matching frames 1..5. (Tolerance: cube count exact; each X within 0.01 of i * 1.5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "an `x` step like `10-20x2`",
+      "action": "Enter '10-20x2' and rebuild, then read the frame list via window.log_stat().",
+      "expected": "Frame list is [10,12,14,16,18,20] and cube count is 6. (Tolerance: exact list match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "If I type something reversed like `100-1`, the cubes should still march left-to-right in that listed order, and the labels should read 100, 99, 98...",
+      "action": "Enter '100-1' and rebuild, then inspect cube X ordering and label text.",
+      "expected": "Cubes are ordered left-to-right with labels 100,99,98,... descending while X increases. (Tolerance: qualitative ordering; first label 100)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "let me toggle between padded (#, four digits) and unpadded (@) labels",
+      "action": "Toggle label mode and read window.log_stat() plus a cube label.",
+      "expected": "log_stat reports the mode; padded mode shows four-digit labels (e.g. 0001), unpadded shows plain (e.g. 1).",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "If I type garbage, just show a friendly message and keep the last good row instead of blowing up.",
+      "action": "Enter invalid text like 'abc' and rebuild, then check cube count and message.",
+      "expected": "A friendly message appears and the previous cube row is unchanged.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns an object with the current parsed frame list and the active label mode ('padded' or 'unpadded').",
+      "returns": "{ frames: number[], labelMode: string }"
+    }
+  ]
+}

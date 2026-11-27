@@ -1,0 +1,15 @@
+Build a browser-based Three.js sandbox that reimplements a simplified Maya-style Morph deformer on procedural geometry. No binary assets are provided; generate all geometry in code. Expose a single-page app with an orbit camera, a grid, and a control panel.
+
+1. Geometry: create a target mesh as a 24x24-segment plane (PlaneGeometry(4, 4, 24, 24)) lying in the XZ plane at y=0, and a source mesh with identical topology whose vertices are displaced by a deterministic function: y = 0.6 * sin(2*PI*x/4) * cos(2*PI*z/4). Both meshes must share the same vertex count and index order. Render the target in a neutral material and the source as a wireframe overlay.
+
+2. Morph modes: implement `absolute` and `relative`. In absolute mode the target vertex position becomes the source position (in the chosen morph space). In relative mode the target vertex moves by the source displacement relative to the source's rest position, added to the target's current position. Provide a mode selector and a `reset()` that restores the target to its rest plane.
+
+3. Morph space: implement `object` and `world`. In object space the source displacement is applied in the target's local frame; in world space the source displacement is first transformed into world coordinates before being applied. Provide a toggle and a numeric readout of the target's bounding-box height.
+
+4. Envelope: a slider `envelope` in [0,1] scales the applied displacement linearly, where 0 yields no deformation and 1 yields the full effect. Display the current envelope value.
+
+5. Tangential constraints: a checkbox `useTangential` and two sliders `inward` and `outward` in [0,1]. When enabled, clamp each vertex's motion along the surface normal so it cannot move inward beyond `inward` or outward beyond `outward` (in world units, scaled by envelope). When disabled, no clamping occurs. For clamping, use the rest-plane normal +Y for every vertex: inward means negative Y motion (below the rest plane) and outward means positive Y motion (above the rest plane). The clamp bounds are `inward` and `outward` multiplied by the envelope value, so with envelope=1 and inward=outward=0.1 no vertex may end up more than 0.1 below or above y=0.
+
+6. Mirror: a `mirrorAxis` selector (`none`, `x`, `z`) that reflects the applied displacement across the chosen axis before it is added to the target.
+
+7. Expose `window.log_stat()` returning a JSON object with `{mode, space, envelope, useTangential, inward, outward, mirrorAxis, bboxHeight, vertexCount}` and `window.setParams(obj)` that applies a partial parameter object and re-evaluates the deformation. All parameter changes must update the mesh within the same frame.

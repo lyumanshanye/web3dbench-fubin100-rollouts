@@ -1,0 +1,13 @@
+Build a single-page Three.js app (ES modules, no build step, no network access) that loads the bundled model at ./fixtures/B07QGFS4JC.glb and lets the user place, rotate, and persist copies of it on a ground grid. The GLB contains exactly one scene ("Root Scene") with one node ("RootNode", index 0, identity translation/rotation/scale) holding one mesh with material "B07QGFS4JC_TRB_MDL_MR". Do not hardcode any model dimension; measure it at runtime.
+
+1. Measurement. After load, compute the world-space axis-aligned bounding box of the loaded model. Expose window.getModelMetrics() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in the model's own units, rounded to 4 decimals. The measured size must match the geometry actually present in the file within 0.01 per axis.
+
+2. Normalization. Wrap the model in a group scaled uniformly so the model's largest horizontal extent (max of size.x and size.z) becomes exactly 1.0 world unit, and translate it so its bounding-box minimum y sits at y = 0. Expose window.getNormalizedMetrics() returning the same shape as above, measured after normalization.
+
+3. Grid and placement. Draw a 10 x 10 ground grid of 1-unit cells centered at the origin on the y = 0 plane. Clicking a cell places one normalized copy centered in that cell with y = 0. Each placed copy gets an integer id starting at 1 in placement order, and a yaw in degrees that the user can change in 15-degree steps via keyboard (Q/E) while that copy is selected. Clicking an existing copy selects it instead of placing a new one.
+
+4. Persistence. Expose window.saveLayout() writing to localStorage under key "abo-layout-v1" a JSON object {version:1, items:[{id, cell:[col,row], yawDeg}]} with col and row integers in 0..9, and window.loadLayout() restoring every item exactly (same ids, cells, yaws) and rebuilding the scene. On startup, if the key exists, load it automatically. Expose window.clearLayout() removing the key and all placed copies.
+
+5. Camera. Use a perspective camera framed from the measured bounds so the whole 10 x 10 grid is visible at startup, with OrbitControls-style orbit and zoom. Expose window.getCameraState() returning {position:[x,y,z], target:[x,y,z]}.
+
+6. Logging. Expose window.log_stat() returning {count, selectedId, yawDeg, storageBytes} where storageBytes is the length of the stored JSON string (0 when absent).

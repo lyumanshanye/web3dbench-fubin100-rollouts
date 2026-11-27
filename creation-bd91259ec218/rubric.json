@@ -1,0 +1,117 @@
+{
+  "version": "3.0",
+  "task": "creation-bd91259ec218",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The rendered scene must reflect the active layer's resolved values",
+      "action": "Call set_layer('beauty'), set_override('L1','intensity',0.2), then read log_stat().",
+      "expected": "log_stat() reports activeLayer 'beauty' and L1 intensity 0.2 with 'intensity' in L1.overridden; sceneLights L1 intensity remains 1.0 and overrideCount is 1. (Tolerance: exact float equality within 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Toggling a light's enabled checkbox while on a non-scene layer must create an absolute override on enabled",
+      "action": "On layer 'fx', toggle L2's enabled checkbox off via the UI, then read log_stat().",
+      "expected": "L2 enabled is false in fx with 'enabled' overridden; sceneLights L2 enabled remains true. (Tolerance: exact boolean)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Overrides on \"scene\" must be rejected (no state change).",
+      "action": "Call set_layer('scene') then set_override('L1','intensity',0.5).",
+      "expected": "set_override returns false and log_stat() shows L1 intensity 1.0 with no overrides on scene. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white).",
+      "action": "Create an intensity override on L1 in 'beauty' and inspect the property panel DOM.",
+      "expected": "L1 intensity cell computed color is rgb(255,153,0); L1 color cell is rgb(255,255,255). (Tolerance: exact rgb string)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "disabled lights contribute no illumination",
+      "action": "On 'beauty', override L1 enabled=false and compare rendered target sphere brightness to scene layer.",
+      "expected": "With L1 disabled, the target sphere nearest L1 is darker than on the scene layer where L1 is enabled. (Tolerance: qualitative brightness decrease)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.log_stat() returning a JSON string",
+      "action": "Call log_stat() and JSON.parse the result.",
+      "expected": "Parsed object has activeLayer, lights array of 3 with id/intensity/color/enabled/position/overridden, sceneLights array of 3 with the same shape, and overrideCount matching created overrides. (Tolerance: exact schema)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "log_stat(): string",
+      "description": "Returns a JSON string with activeLayer, lights (id, intensity, color, enabled, position, overridden) for the active layer, sceneLights (same shape, scene-layer values), and overrideCount.",
+      "returns": "JSON string"
+    },
+    {
+      "name": "set_layer",
+      "signature": "set_layer(name: string): boolean",
+      "description": "Switches the active render layer; returns false for unknown layer names.",
+      "returns": "boolean"
+    },
+    {
+      "name": "set_override",
+      "signature": "set_override(lightId: string, property: string, value: any): boolean",
+      "description": "Creates/updates an absolute override on the active layer; returns false for invalid layer/light/property or scene layer.",
+      "returns": "boolean"
+    }
+  ]
+}

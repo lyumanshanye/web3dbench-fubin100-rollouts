@@ -1,0 +1,126 @@
+{
+  "version": "3.0",
+  "task": "creation-53b5c416d0ec",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a row of 5 cubes, each 1 unit per side, centered at x = -2, -1, 0, 1, 2, y = 0, z = 0",
+      "action": "Load the page and read window.log_stat().cubes.",
+      "expected": "Five entries named cube0..cube4 with x = -2,-1,0,1,2, y=0, z=0. (Tolerance: position within 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Setting near must raise far to at least near (far = max(far, near))",
+      "action": "Call window.set_fog(2.5, 2, '#add8e6') then read log_stat().",
+      "expected": "near = 2.5 and far = 2.5 (far raised to near). (Tolerance: exact to 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "Setting far must lower near to at most far (near = min(near, far))",
+      "action": "Call window.set_fog(1, 0.5, '#add8e6') then read log_stat().",
+      "expected": "far = 0.5 and near = 0.5 (near lowered to far). (Tolerance: exact to 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Setting color must update both scene.fog.color and scene.background to the same value.",
+      "action": "Call window.set_fog(1, 2, '#ff0000') and compare scene.fog.color hex to scene.background hex.",
+      "expected": "Both equal '#ff0000' and log_stat().color is '#ff0000'. (Tolerance: exact string match)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "whose materials have fog = false",
+      "action": "Inspect interior0 and interior1 materials' fog property.",
+      "expected": "Both interior materials have fog === false; cube materials have fog === true. (Tolerance: exact boolean)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Rotate every cube about the Y axis at 0.5 rad/s",
+      "action": "Resume, wait ~2 s, read log_stat().cubes rotationY.",
+      "expected": "Each cube rotationY increases at ~0.5 rad/s (about 1.0 rad after 2 s). (Tolerance: ±0.15 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "A Reset button restores near = 1, far = 2, color '#add8e6', paused = false, and all rotation angles to 0.",
+      "action": "Change state, click Reset, read log_stat().",
+      "expected": "near=1, far=2, color='#add8e6', paused=false, all rotationY=0. (Tolerance: exact to 0.001)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns {near, far, color, paused, cubes:[{name,x,y,z,rotationY}]} reflecting current fog and transform state.",
+      "returns": "object"
+    },
+    {
+      "name": "set_fog",
+      "signature": "window.set_fog(near, far, colorHex)",
+      "description": "Applies clamping (near<=far) and syncs fog/background color.",
+      "returns": "void"
+    },
+    {
+      "name": "goto_state",
+      "signature": "window.goto_state(near, far, colorHex, paused)",
+      "description": "Applies fog state and sets the pause flag.",
+      "returns": "void"
+    }
+  ]
+}

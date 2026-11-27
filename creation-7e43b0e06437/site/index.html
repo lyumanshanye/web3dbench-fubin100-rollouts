@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3eee7" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3eee7'/%3E%3Cpath d='M11 22c0-6-2-12 1-13s3 6 3 9m6 4c0-6 2-12-1-13s-3 6-3 9' fill='none' stroke='%23d9c8bc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Bunny Headband — 3D Viewer</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-7e43b0e06437/site/assets/index-CynCA4t_.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-7e43b0e06437/site/assets/index-C9Tl-tym.css">
+  </head>
+  <body>
+    <main class="viewer" id="viewer">
+      <header class="brand">
+        <span class="eyebrow">Sculpted study · 3D</span>
+        <h1>Bunny Headband</h1>
+      </header>
+
+      <aside class="panel" aria-label="Viewer controls">
+        <div class="panel-heading">
+          <span>Viewer</span>
+          <span class="drag-note">Drag to orbit · Scroll to zoom</span>
+        </div>
+
+        <label class="control-row toggle-row">
+          <span class="control-copy">
+            <span class="control-title">Auto-spin</span>
+            <span class="control-subtitle">Slowly rotate the model</span>
+          </span>
+          <span class="switch">
+            <input id="spin-toggle" type="checkbox" aria-label="Auto-spin" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="control-row color-row">
+          <span class="control-copy">
+            <span class="control-title">Background</span>
+            <span class="control-subtitle">Choose a backdrop color</span>
+          </span>
+          <span class="color-control">
+            <span class="color-value" id="color-value">#F3EEE7</span>
+            <input id="background-color" type="color" value="#f3eee7" aria-label="Background color" />
+          </span>
+        </label>
+
+        <button class="reset-button" id="reset" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.7 8.2A8 8 0 1 1 4 12M4 4v4.8h4.8"/></svg>
+          Reset view
+        </button>
+      </aside>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="status-text">Loading model…</span>
+      </div>
+
+      <div class="loading is-hidden" id="loading">
+        <div class="loading-mark" aria-hidden="true"></div>
+        <span>Loading headband</span>
+      </div>
+
+      <div class="error" id="error" role="alert" hidden>
+        <strong>Couldn’t load the model</strong>
+        <span id="error-detail">Please reload the page and try again.</span>
+      </div>
+    </main>
+
+  </body>
+</html>

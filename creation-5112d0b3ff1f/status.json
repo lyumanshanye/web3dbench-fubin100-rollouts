@@ -1,0 +1,15 @@
+{
+  "id": "98a86650-6fa3-5f9b-bc0e-d96c533410d4",
+  "sample_id": "creation-5112d0b3ff1f",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural 3D Paint-Layer Compositor with Blend Modes and Opacity",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "substance",
+  "seed_id": "en/docs/substance-3d-painter/using/effects/paint.md",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/paint"
+}

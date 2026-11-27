@@ -1,0 +1,15 @@
+{
+  "id": "e327803a-5bb4-55ce-ac60-7df7dea10aea",
+  "sample_id": "creation-5d747ab0f717",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Dartboard Target Range with Deterministic Throw Scoring",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "invalid",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "dartboard",
+  "source_url": "https://polyhaven.com/a/dartboard"
+}

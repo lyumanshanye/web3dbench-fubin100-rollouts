@@ -1,0 +1,7 @@
+I've got this little CAD record from a dataset and I'd love to actually see the part it describes in the browser. The file is at ./fixtures/00359897.json and it's a JSON dump of a sketch plus an extrude. Can you build a small Three.js page that reads that file and turns it into a real 3D solid I can spin around with the mouse?
+
+From what I can tell, the sketch is basically a rectangle (roughly 0.0381 by 0.0351 in the sketch plane) and the extrude pushes it out by about 0.0254. I want the actual numbers to come from the JSON, not be hardcoded, so if the file changed the shape would follow. The extrude goes along the sketch-plane normal, so the 0.0381 by 0.03508785 footprint lies in the sketch plane and the 0.0254 depth runs along that normal. Please make the solid a proper closed box, not just a flat plane, and give it a simple material and a light so it's clearly visible. Frame the camera so the whole part fits nicely on load, and let me orbit/zoom with the mouse.
+
+One extra thing: the record also has a second sketch that's just an empty plane sitting off to the side with its own little transform. Show that as a thin translucent plane so I can see where it is relative to the solid, but don't let it become part of the solid.
+
+Finally, I'd like a tiny bit of feedback in the page: show the computed bounding box size of the solid somewhere on screen, and add a button that resets the camera back to the starting view. Keep it all offline, no external assets.

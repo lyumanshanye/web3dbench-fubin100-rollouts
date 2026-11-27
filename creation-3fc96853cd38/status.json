@@ -1,0 +1,15 @@
+{
+  "id": "c8280aa1-4cee-5a89-9827-2f7763ddea67",
+  "sample_id": "creation-3fc96853cd38",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Cutout Masking with Threshold-Driven Picking",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "cutout.txt",
+  "source_url": "https://docs.marmoset.co/docs/cutout/"
+}

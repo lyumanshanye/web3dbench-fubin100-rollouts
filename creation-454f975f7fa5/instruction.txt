@@ -1,0 +1,5 @@
+I've got this little glTF sample called CompareAnisotropy sitting in ./fixtures/CompareAnisotropy.glb, and I'd love a small Three.js page where I can actually poke at it. It's basically two spheroids side by side — one shows the plain material and the other shows the fancy anisotropy version — and I want to be able to click on either one and have the app tell me which one I hit.
+
+So: load the GLB, put a camera in front of it so both spheroids are nicely in frame when the page opens, and let me orbit around with the mouse. When I click on a spheroid, highlight it somehow (an outline, a tint, whatever looks clear) and show its name and its material name in a little info panel. Clicking empty space should clear the selection. I'd also like a button that resets the camera back to that starting view.
+
+Please make it obvious which one is which — the two nodes are called Spheroid001 and Spheroid002, and the materials are named things like "grooved" and "grooved-anisotropy". Don't worry about matching any screenshot; just make the clicking and the info panel work reliably.

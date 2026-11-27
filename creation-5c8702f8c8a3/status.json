@@ -1,0 +1,17 @@
+{
+  "id": "6e8e0f13-b529-5fb5-a032-3af5d1156159",
+  "sample_id": "creation-5c8702f8c8a3",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Cubic Gyroid Lattice Viewer with Deterministic Persistence",
+  "status": "网页生成完成",
+  "preview_url": "creation-5c8702f8c8a3/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "thingiverse",
+  "seed_id": "1579000",
+  "source_url": "https://www.thingiverse.com/thing:1579000",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

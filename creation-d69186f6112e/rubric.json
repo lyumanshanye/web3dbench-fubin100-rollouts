@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-d69186f6112e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute the world-space axis-aligned bounding box of the whole model (apply all node transforms)",
+      "action": "Load the app, call window.log_stat(), and read the reported min/max/size.",
+      "expected": "min, max, size are 3-number arrays with max >= min per axis and size = max - min within rounding; values are finite and nonzero. (Tolerance: 0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "log the post-normalization whole-model bounds under key normalizedBounds as {min, max, size}",
+      "action": "Read the normalizedBounds object from window.log_stat() after normalization.",
+      "expected": "normalizedBounds.size has its largest component equal to 10 within tolerance and the bounding-box center (midpoint of min and max) is at the origin.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "expose them through window.log_stat() under key meshes as an array of {name, center, size}",
+      "action": "Inspect the meshes array from window.log_stat().",
+      "expected": "Exactly five entries in order Object_2..Object_6, each with center and size 3-number arrays consistent with the normalized model bounds. (Tolerance: 0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "y equal to that mesh's normalized bounding-box max y plus 0.15",
+      "action": "Compare each marker's world position to its mesh's normalized bounding-box center x/z and max y.",
+      "expected": "Each marker center matches (center.x, maxY+0.15, center.z) of its mesh within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "ok must reflect the actual measured violations rather than being hardcoded",
+      "action": "Call window.check_constraints() and independently recompute the violations from the logged marker and normalizedBounds data.",
+      "expected": "Returns {ok, violations} with ok a boolean; ok is true exactly when violations is empty, and the reported violations match those independently recomputed from the logged positions.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "clicking a marker highlights it (emissive color change) and logs its name via window.log_stat() under key picked",
+      "action": "Raycast-click a marker, then read window.log_stat().picked; click empty space.",
+      "expected": "picked equals the clicked marker's name and the marker's emissive changes; clicking empty space clears the highlight.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "rotates the whole normalized model group about the world Y axis at 0.5 rad/s",
+      "action": "Press R, advance a fixed elapsed time, and read the group's Y rotation.",
+      "expected": "Y rotation equals 0.5 * elapsed seconds within tolerance and is reproducible for the same elapsed time.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "creation-ed6c4502f46b",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Normalize so the model's largest bounding-box dimension equals 1.0 unit",
+      "action": "Load the scene and read window.log_stat().modelScale and bboxSize.",
+      "expected": "The normalized largest dimension equals 1.0 within tolerance; modelScale is consistent with 1.0 / measured max dimension.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "recenter it so the bounding-box center sits at the origin of a group named 'cameraRoot'",
+      "action": "Inspect the world bounding-box center of the normalized model relative to cameraRoot.",
+      "expected": "Bounding-box center is at cameraRoot origin within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "The base must not move; only panYaw and tiltPitch rotate.",
+      "action": "Call setPatrolTime at several t values and check cameraRoot world position stays fixed while panYaw/tiltPitch rotate.",
+      "expected": "cameraRoot position unchanged; panYaw and tiltPitch quaternions change. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "panYaw yaw = 45° * sin(2π t / 8) and tiltPitch pitch = 20° * sin(2π t / 5)",
+      "action": "Call setPatrolTime(2) and read log_stat().yawDeg and pitchDeg.",
+      "expected": "yawDeg = 45*sin(π/2)=45.0 and pitchDeg = 20*sin(4π/5)≈11.76 within tolerance.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Apply the PBR textures: diff as map, nor_gl as normalMap, rough as roughnessMap, metal as metalnessMap, opacity as alphaMap",
+      "action": "Inspect the model material assignments.",
+      "expected": "MeshStandardMaterial has map, normalMap, roughnessMap, metalnessMap, alphaMap set to the corresponding fixtures and transparent=true.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Frame the camera with a PerspectiveCamera positioned from the computed bounding sphere",
+      "action": "Check the camera position distance relative to the computed bounding sphere radius.",
+      "expected": "Camera is positioned so the model fits in view based on bounding sphere.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

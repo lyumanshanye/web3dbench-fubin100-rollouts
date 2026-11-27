@@ -1,0 +1,7 @@
+I want a little Three.js page where a few colored boxes spin in the middle of the screen and each one has a plain HTML text label that sticks to it as it moves. The labels should be real DOM elements sitting on top of the canvas, not 3D text, so I can select the words with my mouse.
+
+Please make three boxes: one aqua at x = 0, one purple at x = -2, and one gold at x = 2, all at y = 0 and z = 0, each a 1x1x1 box. Give them the names "Aqua", "Purple", and "Gold". Let me orbit the camera around with the mouse, and have each box slowly rotate on its own so the labels visibly follow.
+
+The part I really care about: a label should only show when its box is actually the thing you'd hit first looking from the camera, so when boxes overlap the hidden one's label disappears instead of floating on top. Also hide a label if its box has drifted out of view. And when two labels do overlap, the one whose box is closer to the camera should sit on top of the other.
+
+I'd also like a small helper I can call from the console, window.log_labels(), that returns a list of the currently visible labels with their name, pixel x, pixel y, and stacking order, so I can check it's behaving.

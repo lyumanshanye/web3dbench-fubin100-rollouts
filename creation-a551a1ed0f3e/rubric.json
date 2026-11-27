@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-a551a1ed0f3e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "measure its bounding box from the actual geometry and use that to place the camera so the whole stove is nicely framed and centered",
+      "action": "Load the scene, read the stove's world bounding box, and inspect the camera position/target.",
+      "expected": "Camera target is near the bounding-box center and the camera distance is proportional to the measured bounding-box size, so the stove is framed.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Apply the diffuse texture at ./fixtures/textures/barrel_stove_diff_1k.jpg to the model's material",
+      "action": "Inspect the stove mesh material's map.",
+      "expected": "The material's map references the supplied diffuse texture file.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a point light near the stove that flickers over time in a smooth, repeating way",
+      "action": "Sample the fire point light intensity at several times and check it varies smoothly and repeats.",
+      "expected": "Intensity changes over time following a smooth periodic pattern and returns to the same value after one period.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "have the glow's intensity and the stove's emissive warmth rise and fall together",
+      "action": "Compare the fire light intensity and the stove material emissive intensity over time.",
+      "expected": "Emissive warmth and light intensity increase and decrease in phase with each other.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "a small on-screen readout showing the current glow intensity",
+      "action": "Read the on-screen readout and compare to the current light intensity.",
+      "expected": "The readout displays a value consistent with the current glow intensity.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

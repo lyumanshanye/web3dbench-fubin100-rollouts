@@ -1,0 +1,13 @@
+Build a single-page Three.js app (no build step, no network access) that procedurally reconstructs the DeepCAD record 00359147 from the bundled fixture ./fixtures/00359147.json and adds interactive picking and camera framing. All coordinates are in model units; the model uses a right-handed frame with +Z as the extrusion axis. Read the fixture at runtime; do not hardcode the numbers below except where stated as fixed UI constants.
+
+1. Base plate. From entity Fi42T2qBXsEkUdM_0, profile JGC, the outer loop is a rectangle with corners (x, y) = (-0.04010694, 0.02092884), (0.02339306, 0.02092884), (0.02339306, -0.01717116), (-0.04010694, -0.01717116) at z = 0. Extrude it along +Z by the extent_one distance of entity FNW3keH3R3LAwRk_0 (0.00635). Name the resulting mesh "plate".
+
+2. Holes. Entity FOPe4IQ1nL9iXPr_1 (Sketch 2) has transform origin (x, y, z) = (-0.00835694, 0.00187884, 0.00635) with identity axes. Its profiles JJC, JJG, JJK each contain one outer Circle3D of radius 0.003175 with local centers (x, y) = (-0.022225, -0.009525), (0.022225, -0.009525), (0.022225, 0.009525). Add the transform origin to each local center to get world hole centers, and cut four cylindrical through-holes of radius 0.003175 through the full plate thickness. The fourth hole is a synthetic symmetric addition: its local center is (-0.022225, 0.009525), the reflection of JJC's local center across y = 0, so the plate has four symmetric holes. Represent each hole as a separate pickable object named "hole-0" through "hole-3" (use the order JJC, JJG, JJK, then the fourth hole). Each hole cylinder is centered at z = 0.003175 with height 0.00635, so it spans z in [0, 0.00635] and passes fully through the plate.
+
+3. Picking. On pointer click, raycast against the plate and the four hole objects. Highlight the picked object (e.g., emissive tint) and clear the previous highlight. Expose window.log_stat() returning a JSON string with keys: picked (object name or null), point (world-space {x,y,z} of the hit or null), and holeCount (number of hole objects in the scene).
+
+4. Camera framing. Compute the scene bounding box from actual geometry and position a PerspectiveCamera so the whole model fits with margin; expose window.frame_camera() that recomputes this framing and returns the camera position as {x,y,z}. Do not hardcode camera coordinates.
+
+5. Reset. Expose window.reset_view() that restores the initial camera position and clears any highlight.
+
+Use OrbitControls (bundled locally) for navigation. The scene must render on load with a neutral background and a directional light.

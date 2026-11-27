@@ -1,0 +1,117 @@
+{
+  "version": "3.0",
+  "task": "creation-bf4dc427a923",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute the world-space bounding box of the loaded scene after all node transforms are applied",
+      "action": "Load the app, wait for the model, and call window.log_stat().",
+      "expected": "Returned object has size, center, scale, and lastHit keys; size and center report the pre-normalization world bounds consistent with the transformed geometry, not the raw accessor bounds. (Tolerance: size and center components within 1e-3 of independently computed pre-normalization world bounds)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "scale is the normalization factor (the scalar applied to the wrapper Group so the largest extent becomes 2.0)",
+      "action": "Read log_stat().scale and measure the rendered model's largest world extent.",
+      "expected": "log_stat().scale equals the normalization factor (largest pre-normalization extent divided into 2.0, about 0.4481 for this fixture), and the rendered model's largest extent equals 2.0 with its lowest point at y = 0 and center x/z at origin. (Tolerance: scale within 1e-3 of 2.0 / largest pre-normalization extent; extent and grounding within 0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a perspective camera that frames the normalized model so the model occupies between 40% and 80% of the viewport height",
+      "action": "At initial view, project the model's bounding box to screen space and measure vertical coverage.",
+      "expected": "Model vertical coverage is between 40% and 80% of viewport height. (Tolerance: qualitative within stated 40%-80% band)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose window.set_transform(scale, rotationDeg) and window.reset_view()",
+      "action": "Call set_transform(1.5, 90), then reset_view(), reading log_stat() and wrapper transform after each.",
+      "expected": "After set_transform the wrapper scale is 1.5 and rotation is 90 degrees; after reset_view scale is 1.0, rotation 0, and camera returns to initial position. (Tolerance: scale 1e-3, rotation 0.5 degrees, camera position 1e-2)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Use raycasting on pointer click to select the model",
+      "action": "Click on the model center, then click empty space.",
+      "expected": "First click logs lastHit with world coordinates on the model and sets emissive 0x224466; second click clears selection and restores material. (Tolerance: hit point within 0.05 of model surface)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Add a ground grid of 20 x 20 cells spanning 10 x 10 world units centered at the origin",
+      "action": "Inspect the grid geometry in the live scene.",
+      "expected": "Grid spans 10 x 10 units with 20 divisions per axis, centered at origin on y = 0. (Tolerance: 0.01 world units)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a JSON-serializable object with size (pre-normalization world extent), center (pre-normalization world center), scale (normalization factor), and lastHit reflecting current scene state.",
+      "returns": "object"
+    },
+    {
+      "name": "set_transform",
+      "signature": "window.set_transform(scale, rotationDeg)",
+      "description": "Applies uniform scale and Y rotation in degrees to the wrapper Group.",
+      "returns": "void"
+    },
+    {
+      "name": "reset_view",
+      "signature": "window.reset_view()",
+      "description": "Restores scale 1.0, rotation 0, and the initial camera position.",
+      "returns": "void"
+    }
+  ]
+}

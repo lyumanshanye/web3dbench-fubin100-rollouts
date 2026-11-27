@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-073e3d71c39c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "scale it uniformly so the largest bounding-box extent equals 2.0 units",
+      "action": "Load the page, call window.getMeshStats(), and inspect size.",
+      "expected": "The largest component of size equals 2.0 within tolerance; all three size components are positive.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Recenter the mesh so its bounding-box center sits at the origin",
+      "action": "Call window.getMeshStats() and compute the center of min/max.",
+      "expected": "Center of (min+max)/2 is approximately [0,0,0]. (Tolerance: abs 0.01 per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "position a PerspectiveCamera (fov 45) so the entire normalized mesh is visible",
+      "action": "On load, read camera fov and check the mesh bounding sphere projects within the viewport.",
+      "expected": "Camera fov is 45 and the normalized mesh bounding sphere is fully within the frustum.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "on left-click, raycast against the mesh",
+      "action": "Click on a pixel known to be over the mesh (e.g., raycast-scan the viewport or use a projected vertex), then call window.getLastPick().",
+      "expected": "hit is true, point is a 3-number array, faceIndex is a non-negative integer, distance is positive.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "If nothing is hit, clear the marker and overlay",
+      "action": "Click on empty background away from the mesh, then call window.getLastPick().",
+      "expected": "hit is false and point, faceIndex, distance are null. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Provide a 'Frame' button that restores this default view",
+      "action": "Orbit the camera, then click 'Frame' and compare camera position to the initial default.",
+      "expected": "Camera returns to the initial default framing position. (Tolerance: abs 0.05 per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "all numeric readouts use fixed 3-decimal formatting",
+      "action": "Trigger a pick and read the overlay text.",
+      "expected": "Hit point coordinates and distance are shown with exactly 3 decimal places.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

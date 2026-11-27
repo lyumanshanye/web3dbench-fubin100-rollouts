@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-76b1d3fd5775",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initialize exactly 3 layers in this order: L1 radial centered at UV (0.5, 0.5) with radius 0.35, opacity 0.8, blend \"normal\"",
+      "action": "Load the app and call window.log_stat().",
+      "expected": "layerCount is 3 and order is [\"L1\",\"L2\",\"L3\"]. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "Clicking the sphere must pick the UV under the cursor (raycast) and log the composited acc value at that UV",
+      "action": "Raycast the sphere at screen center and read the DOM readout.",
+      "expected": "A numeric acc value with 3 decimals is shown and matches the shader-composited value at that UV within tolerance.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "multiply => acc = acc * (1 - opacity + opacity*m)",
+      "action": "Set L3 blend to multiply and evaluate acc at UV (0.5,0.5) via log_stat().",
+      "expected": "accAtCenter equals the value computed by the stated compositing formula within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If a layerMask exists, multiply m by the layerMask's value.",
+      "action": "Toggle L3's layerMask on/off and compare accAtCenter.",
+      "expected": "With the radial layerMask (radius 0.5) covering center, accAtCenter differs from the no-mask case as predicted by the multiply rule. (Tolerance: 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "After merging, the composited acc at any UV must match the pre-merge value within 0.01.",
+      "action": "Record accAtCenter, click Merge, then re-read accAtCenter and layer count.",
+      "expected": "layerCount becomes 1 and accAtCenter matches the pre-merge value within 0.01. (Tolerance: 0.01)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.goto_state(n) to set the stack to a named preset: 0 = initial 3 layers, 1 = merged single layer.",
+      "action": "Call goto_state(1) then goto_state(0) and read log_stat() after each.",
+      "expected": "After goto_state(1) layerCount is 1; after goto_state(0) layerCount is 3 with order [\"L1\",\"L2\",\"L3\"]. (Tolerance: exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat() -> string",
+      "description": "Returns a JSON string with layerCount, order (array of ids), and accAtCenter (3 decimals).",
+      "returns": "JSON string"
+    },
+    {
+      "name": "goto_state",
+      "signature": "window.goto_state(n) -> void",
+      "description": "Sets the mask stack to preset 0 (initial 3 layers) or 1 (merged single layer)."
+    }
+  ]
+}

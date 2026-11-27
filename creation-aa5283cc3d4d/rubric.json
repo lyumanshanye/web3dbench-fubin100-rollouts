@@ -1,0 +1,108 @@
+{
+  "version": "3.0",
+  "task": "creation-aa5283cc3d4d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "With identity, voxel (0,0,0) center must be at (0.5,0.5,0.5) and voxel (4,3,2) center at (4.5,3.5,2.5).",
+      "action": "Load the app in default state and read instance world positions for the first and last voxel via getState()/scene inspection.",
+      "expected": "Voxel (0,0,0) center at (0.5,0.5,0.5) and voxel (4,3,2) center at (4.5,3.5,2.5), within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Render one unit cube per voxel (60 cubes) as a single InstancedMesh, each cube of edge length 1.0 centered on its transformed position.",
+      "action": "Inspect the scene graph and count instances and cube edge length.",
+      "expected": "Exactly one InstancedMesh with 60 instances, each cube edge length 1.0. (Tolerance: count exact; edge length absolute 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When invalid, do not move the instances; keep the last valid transform applied, show a visible invalid indicator, and expose window.getState().valid === false.",
+      "action": "Apply a valid transform, then call setTransform with s=0 (or mixed-sign scale) and read getState() and instance positions.",
+      "expected": "getState().valid is false, the invalid indicator is visible, and instance positions equal those from the last valid transform. (Tolerance: positions absolute 1e-4; valid boolean exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "With identity, P must resolve to voxel (2,1,1).",
+      "action": "In default state read getState().probeHit.",
+      "expected": "probeHit equals [2,1,1]. (Tolerance: exact integer match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "compose M = T * Ry * S in that order",
+      "action": "Call setTransform({tx:1,ty:0,tz:0,rotYDeg:90,s:2}) and read getState().matrix and a voxel world position.",
+      "expected": "matrix equals T*Ry*S (column-major) and voxel (0,0,0) center maps to the composed result, e.g. (1+2*0.5, 0.5, -2*0.5) = (2,0.5,-1). (Tolerance: absolute 1e-4 per element)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.getState() returning { valid, matrix: number[16] (column-major), probeHit: [i,j,k] | null, voxelCount: 60 }",
+      "action": "Call window.getState() and validate the returned object shape and values.",
+      "expected": "Object has valid (boolean), matrix (16 numbers, column-major), probeHit (array or null), voxelCount === 60. (Tolerance: shape exact; voxelCount exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "window.resetView() to restore identity and default probe",
+      "action": "Apply a non-identity transform, then call resetView() and read getState().",
+      "expected": "matrix is identity, probeHit is [2,1,1], valid is true. (Tolerance: matrix absolute 1e-4; probeHit exact)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": "3.0",
+  "task": "creation-68bc9f47784a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Show a wall spanning X=[-2,2], Y=[0,2], at Z=0,",
+      "action": "Inspect the rendered wall and initial four mesh bounds.",
+      "expected": "Wall is 4 by 2 metres and each panel mesh is 1.8 by 0.8 by 0.04 metres. (Tolerance: 1e-6 metre for numeric positions; exact IDs and reset state)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Clicking a panel selects and outlines that panel.",
+      "action": "Click each of the four panel meshes using the pointer.",
+      "expected": "Exactly the clicked panel is outlined and its ID and actual centre are displayed. (Tolerance: 1e-6 metre for numeric positions; exact IDs and reset state)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Invalid, nonfinite or nonnumeric proposals show an error and leave all panel transforms unchanged.",
+      "action": "Propose a position beyond the wall, an overlapping position and a nonnumeric input.",
+      "expected": "Each invalid proposal reports an error and leaves all four mesh transforms unchanged. (Tolerance: 1e-6 metre for numeric positions; exact IDs and reset state)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Rotate the UV mapping around (0.5,0.5), without rotating or resizing the box.",
+      "action": "Toggle the selected panel grain angle and inspect the mesh transform and texture mapping.",
+      "expected": "The angle changes between 0 and 90 degrees, all three maps share the UV transform, and box geometry is unchanged. (Tolerance: 1e-6 metre for numeric positions; exact IDs and reset state)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A Reset button restores all four initial centres, clears selection and errors, and restores every grain angle to zero.",
+      "action": "Move a panel legally, toggle its grain, cause an invalid proposal and press Reset.",
+      "expected": "All original centres and zero grain angles are restored and selection and errors are cleared. (Tolerance: 1e-6 metre for numeric positions; exact IDs and reset state)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

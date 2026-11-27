@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-b0fac6813296",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Extrude it along +z by 2.49 (Extrude 1, NewBody).",
+      "action": "Load the app, call window.log_stat(), read baseExtrudeDepth and boundingBoxMax.",
+      "expected": "baseExtrudeDepth equals 2.49 and boundingBoxMax[2] equals 2.49 within 1e-3. (Tolerance: 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "cut inward along the plane normal by 0.036 (Extrude 2, CutFeature)",
+      "action": "Call window.log_stat() and inspect cutDepth; verify the pocket mesh exists on the +z face.",
+      "expected": "cutDepth equals 0.036 within 1e-3 and a recessed pocket is present near z=2.49. (Tolerance: 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "boundingBoxMin and boundingBoxMax as [x,y,z] arrays matching the fixture's documented box",
+      "action": "Call window.log_stat() and compare boundingBoxMin/Max to documented values.",
+      "expected": "min [-1.46,0.0,0.0] and max [0.0,0.65,2.49] within 1e-3. (Tolerance: 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "draw it as a thin wireframe outline (LineSegments) on its plane, not as a solid.",
+      "action": "Inspect the scene graph for Sketch 3; confirm it is a LineSegments object and not a mesh solid.",
+      "expected": "A LineSegments object exists for Sketch 3 and no solid mesh is created for it.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "frame the whole model from its computed bounding box (do not hardcode a camera distance)",
+      "action": "Call window.setView('iso') then read camera position and target; verify the model is framed.",
+      "expected": "Camera position is derived from the bounding box and the model fits within the view frustum.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "switches the base body between solid and wireframe",
+      "action": "Trigger the wireframe toggle and inspect the base body material.",
+      "expected": "Base body material.wireframe flips between false and true.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

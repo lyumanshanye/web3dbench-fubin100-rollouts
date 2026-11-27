@@ -1,0 +1,15 @@
+{
+  "id": "f8722959-e8b6-560f-9742-8a613543e007",
+  "sample_id": "creation-901aa0a204d8",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Indexed-Texture Globe Picker with Palette Highlighting",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "threejs",
+  "seed_id": "indexed-textures.html",
+  "source_url": "https://threejs.org/manual/indexed-textures.html"
+}

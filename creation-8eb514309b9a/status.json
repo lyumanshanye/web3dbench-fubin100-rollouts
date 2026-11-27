@@ -1,0 +1,15 @@
+{
+  "id": "1b4dc3cd-539f-5a45-8b40-6dcafc3e6cbc",
+  "sample_id": "creation-8eb514309b9a",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Spiral-Free Tubular Retopology with Guide Curves",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "zbrush",
+  "seed_id": "Content/html/user-guide/3d-modeling/topology/zremesher/spirals/spirals.html.md",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/topology/zremesher/spirals/spirals.html"
+}

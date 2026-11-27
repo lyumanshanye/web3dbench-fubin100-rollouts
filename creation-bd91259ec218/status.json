@@ -1,0 +1,17 @@
+{
+  "id": "1f038873-1856-59ed-b9be-e6b59998830d",
+  "sample_id": "creation-bd91259ec218",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Render-Layer Light Override Editor in Three.js",
+  "status": "网页生成完成",
+  "preview_url": "creation-bd91259ec218/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "maya",
+  "seed_id": "GUID-1E0804B5-F81E-4CF4-81A6-BB821790A63B",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-Rendering/files/GUID-1E0804B5-F81E-4CF4-81A6-BB821790A63B.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

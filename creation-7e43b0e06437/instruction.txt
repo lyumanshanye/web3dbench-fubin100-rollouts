@@ -1,0 +1,7 @@
+I've got this little sculpted bunny-girl headband model (a .glb) and I'd love a simple browser viewer where I can spin it around and actually see it nicely. It's at ./fixtures/6ddbd1b3b15b41ecad799ee9e73de3d6.glb — please load that exact file, don't swap in anything else.
+
+When it opens I want the headband already framed so it fills the view without me having to zoom around hunting for it. Since I don't know which way it faces, just work out its size from the model itself and point the camera at it sensibly. Let me drag to orbit and scroll to zoom.
+
+I also want a couple of little controls I can fiddle with: a spin toggle that slowly rotates the model, and a background color picker. The important bit — when I reload the page, my spin on/off choice and my background color should still be there, but the camera should go back to that nice default framing. And there should be a reset button that clears my saved settings and puts everything back to how it first looked.
+
+Keep it all in the browser, no server needed. I just want to open it, play with the headband, and have it remember my tweaks.

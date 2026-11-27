@@ -1,0 +1,10 @@
+Build a browser-based Three.js assembly inspector that loads the bundled model at ./fixtures/d27fbcf83f84415680f7b3572b359b00.glb. The GLB contains three mesh-bearing nodes under a shared parent chain: Card_Slab_v2_Slab_0 (mesh 0), Card_Card_0 (mesh 1), and Label_Card_0 (mesh 2). Do not hardcode any dimensions or orientation; measure everything from the loaded geometry at runtime.
+
+Requirements:
+1. Load the GLB, traverse it, and record each of the three named meshes. Compute the world-space bounding box of the whole model and of each part after applying all node transforms. Derive a normalization scale so the assembled model's largest bounding-box extent maps to 2.0 world units, and center the assembled model at the origin.
+2. Provide an exploded-view control: a slider or numeric input in [0, 1] where 0 is fully assembled and 1 is fully exploded. Each part translates along a fixed per-part direction (use the model's world +Y axis for all three parts) by an offset proportional to the slider value, with a maximum offset of 0.6 world units at value 1. The assembled state (value 0) must reproduce the original relative part positions exactly.
+3. Implement click picking with a raycaster. Clicking a part highlights it (e.g., emissive tint) and displays its name and its current world-space bounding-box size (x, y, z) in a text panel. Clicking empty space clears the selection.
+4. Frame the camera from the computed world bounds so the whole model is visible at load, using a perspective camera; do not assume a semantic front. Provide a button that resets the camera to this computed framing.
+5. Expose window.log_stat() returning a JSON-serializable object with keys: exploded (current slider value), selected (selected part name or null), and parts (array of {name, worldSize:[x,y,z], worldCenter:[x,y,z]} for the three parts, rounded to 4 decimals).
+
+All behavior must be deterministic and run offline from the bundled fixture.

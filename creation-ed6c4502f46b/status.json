@@ -1,0 +1,15 @@
+{
+  "id": "e57b5f15-49b0-56ec-bf82-46bc9634ac23",
+  "sample_id": "creation-ed6c4502f46b",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Rigged Surveillance Camera Patrol with Geometry-Derived Normalization",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "security_camera_02",
+  "source_url": "https://polyhaven.com/a/security_camera_02"
+}

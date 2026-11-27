@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-49a5790ca4d7",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a sphere, a cube, and a torus sitting on a ground plane",
+      "action": "Load the page and inspect the scene graph for a sphere, a cube, a torus, and a ground plane mesh.",
+      "expected": "All four meshes exist with distinct geometry types and the ground plane is below the other objects.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "load a new material into it and watch every object using that slot instantly change to the new look",
+      "action": "Select a non-protected slot used by at least one object, load a new material, and compare the object's material before and after.",
+      "expected": "Every object assigned to that slot updates to the new material appearance immediately.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the Flat Color slot is special and can't really be replaced",
+      "action": "Attempt to load a new material into the Flat Color slot and inspect its appearance and name.",
+      "expected": "The Flat Color slot's visual attributes are unchanged; only its displayed name may change.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "click an object to see which slot it's using",
+      "action": "Click each object and read the reported slot assignment.",
+      "expected": "Clicking an object reports the slot it is currently assigned to, matching the slot-to-object mapping.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "the five basic material types to actually look different from each other",
+      "action": "Assign each of the five material types to objects and compare their rendered appearance.",
+      "expected": "The five types are visually distinguishable (flat, simple shaded, standard, fuzzy strands, fixed-shading).",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

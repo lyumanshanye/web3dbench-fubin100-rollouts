@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-09a99229e02d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Load the equirectangular environment from ./fixtures/harvest_1k.hdr",
+      "action": "Inspect scene.background and scene.environment after load.",
+      "expected": "Both are set to a texture with EquirectangularReflectionMapping sourced from the bundled HDR. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "Each stubble cell gets exactly 9 stalks on a 3 x 3 lattice spaced 0.5 units",
+      "action": "Call window.log_stat() and verify stalkCount equals 9 times stubbleCells; sample a stubble cell and check 9 stalk positions on a 0.5-spaced lattice.",
+      "expected": "stalkCount == 9 * stubbleCells (3060) and lattice spacing 0.5 within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "iterate stubble cells in row-major order (increasing Z row, then increasing X within a row), starting from the first stubble cell",
+      "action": "Read bale world positions and check each lies on a stubble cell, pairwise distance >= 3, and |x|,|z| <= 15; then re-run the specified row-major acceptance algorithm and confirm the same 6 cells are selected.",
+      "expected": "6 bales, all constraints satisfied, and selected cells match the deterministic row-major algorithm output. (Tolerance: ±0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Provide window.resetView() to restore this exact camera pose",
+      "action": "Move camera, call window.resetView(), read camera position and target.",
+      "expected": "Camera at (18,14,18) looking at (0,0,0) within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "the nearest hit's object must be highlighted",
+      "action": "Click on a bale, then call window.log_pick(); then click on a stalk and call window.log_pick() again.",
+      "expected": "Bale hit returns {type:'bale', x, y, z} rounded to 2 decimals; stalk hit returns {type:'stubble', x, y, z} with the stalk's world position rounded to 2 decimals; the hit object shows emissive highlight. (Tolerance: ±0.01 units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.log_stat() returning {stubbleCells, mudCells, stalkCount, baleCount}",
+      "action": "Call window.log_stat() and cross-check against scene graph counts.",
+      "expected": "Integers matching live scene; stubbleCells + mudCells == 400 with mudCells == 60 and stubbleCells == 340. (Tolerance: exact)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

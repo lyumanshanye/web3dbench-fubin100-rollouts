@@ -1,0 +1,15 @@
+{
+  "id": "1fb3661f-c8b6-5a0f-b2fa-9026bf06c1d5",
+  "sample_id": "creation-c72e5470e64c",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "DeepCAD Plate with Four Through-Holes: Procedural Build, Raycast Picking, and Bounds-Framed Camera",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "deepcad",
+  "seed_id": "00359147",
+  "source_url": "https://github.com/rundiwu/DeepCAD"
+}

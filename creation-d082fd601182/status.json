@@ -1,0 +1,15 @@
+{
+  "id": "20961d28-f5de-5953-8bc8-5374bf259c55",
+  "sample_id": "creation-d082fd601182",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Sheen Comparison Viewer from CompareSheen.glb",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "gltf_samples",
+  "seed_id": "CompareSheen",
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareSheen"
+}

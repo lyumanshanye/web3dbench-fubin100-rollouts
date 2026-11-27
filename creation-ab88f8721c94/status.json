@@ -1,0 +1,15 @@
+{
+  "id": "3e32f603-2996-5cc0-a21a-fbf382de86e7",
+  "sample_id": "creation-ab88f8721c94",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Teufelsberg Lookout: HDR-Lit Procedural Platform with Orbit Camera and Picking",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_hdris",
+  "seed_id": "teufelsberg_lookout",
+  "source_url": "https://polyhaven.com/a/teufelsberg_lookout"
+}

@@ -1,0 +1,116 @@
+{
+  "version": "3.0",
+  "task": "creation-c72e5470e64c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Extrude it along +Z by the extent_one distance of entity FNW3keH3R3LAwRk_0 (0.00635).",
+      "action": "Inspect the plate mesh geometry bounds after load.",
+      "expected": "Plate spans x in [-0.04010694, 0.02339306], y in [-0.01717116, 0.02092884], z in [0, 0.00635] within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add the transform origin to each local center to get world hole centers",
+      "action": "Read world positions of hole-0..hole-3 objects.",
+      "expected": "hole-0 at (-0.03058194, -0.00764616), hole-1 at (0.01386806, -0.00764616), hole-2 at (0.01386806, 0.01140384), hole-3 at (-0.03058194, 0.01140384) in x,y (z at plate mid). (Tolerance: 1e-5 model units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Each hole cylinder is centered at z = 0.003175 with height 0.00635, so it spans z in [0, 0.00635] and passes fully through the plate.",
+      "action": "Verify hole radius and that holes pass through the plate.",
+      "expected": "Each hole cylinder radius is 0.003175 and spans the full z range [0, 0.00635]. (Tolerance: 1e-5 model units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "On pointer click, raycast against the plate and the four hole objects.",
+      "action": "Simulate a click ray hitting the plate and call window.log_stat().",
+      "expected": "log_stat() returns JSON with picked set to the hit object name, a non-null point, and holeCount = 4.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "position a PerspectiveCamera so the whole model fits with margin",
+      "action": "Call window.frame_camera() and inspect the returned camera position and projection.",
+      "expected": "Returned position is derived from measured bounds (not a fixed constant) and the full model projects inside the viewport.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.reset_view() that restores the initial camera position and clears any highlight.",
+      "action": "Pick an object, move the camera, then call window.reset_view().",
+      "expected": "Camera returns to the initial framed position and no object remains highlighted.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): string",
+      "description": "Returns JSON string with picked, point, and holeCount reflecting current scene state.",
+      "returns": "JSON string"
+    },
+    {
+      "name": "frame_camera",
+      "signature": "window.frame_camera(): {x:number,y:number,z:number}",
+      "description": "Recomputes bounds-based camera framing and returns the camera position.",
+      "returns": "object with x,y,z"
+    },
+    {
+      "name": "reset_view",
+      "signature": "window.reset_view(): void",
+      "description": "Restores initial camera position and clears highlight."
+    }
+  ]
+}

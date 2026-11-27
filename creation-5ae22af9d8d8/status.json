@@ -1,0 +1,17 @@
+{
+  "id": "d5c868d0-9ad7-55da-8e2e-f9067218a531",
+  "sample_id": "creation-5ae22af9d8d8",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Boulder Inspector: Geometry-Derived Framing and Raycast Picking",
+  "status": "网页生成完成",
+  "preview_url": "creation-5ae22af9d8d8/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "polyhaven_models",
+  "seed_id": "rock_07",
+  "source_url": "https://polyhaven.com/a/rock_07",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

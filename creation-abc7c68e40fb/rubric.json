@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-abc7c68e40fb",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Load that STL from the fixtures folder and drop it into the scene.",
+      "action": "Load the page and inspect the scene graph for a mesh sourced from the fixture path.",
+      "expected": "A mesh loaded from ./fixtures/fan_grill_20140504-20277-16yveou-0.stl is present in the scene.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "get the mesh's bounding-box center within 5% of the bounding-box diagonal of the origin, and make sure the camera frustum fully contains the mesh's bounding sphere",
+      "action": "Compute the mesh's bounding box and bounding sphere, compare the box center to the object's world position, and test the bounding sphere against the camera frustum.",
+      "expected": "The bounding-box center lies within 5% of the bounding-box diagonal of the origin, and the mesh's bounding sphere is fully inside the camera frustum. (Tolerance: center within 5% of bounding-box diagonal; bounding sphere fully inside frustum)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Make it spin around its own central axis like a fan blade, smoothly and continuously while it's running and not paused. Derive that central axis from the measured geometry (the axis through the bounding-box center along the mesh's thinnest bounding-box dimension) rather than assuming a fixed world axis, and rotate about it.",
+      "action": "While running and unpaused, sample the object's rotation over successive frames and compare the rotation axis to the measured thinnest bounding-box dimension through the box center.",
+      "expected": "Rotation increases monotonically and continuously about the measured central axis (thinnest bounding-box dimension through the box center), not a hardcoded world axis. (Tolerance: monotonic increase across sampled frames while running and unpaused; axis aligned with thinnest bounding-box dimension within 5 degrees)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Give me a slider or a button to speed it up, slow it down, and pause it.",
+      "action": "Change the speed control and toggle pause, then observe rotation rate and freeze behavior.",
+      "expected": "Speed control changes the rotation rate and pause halts rotation at its current angle.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Show a little readout of how fast it's spinning right now",
+      "action": "Read the on-screen speed readout while running and after pausing.",
+      "expected": "A visible readout reflects the current spin speed and shows zero or paused state when paused.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

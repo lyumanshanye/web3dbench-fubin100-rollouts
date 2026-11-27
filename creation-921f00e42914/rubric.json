@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "creation-921f00e42914",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute the world-space bounding box of the whole scene and log it via window.log_bounds()",
+      "action": "Load the page, call window.log_bounds(), and compare against bounds derived from manifest transforms.",
+      "expected": "min x approx -1.05, max x approx 1.05, y and z within [-0.5,0.5], center near [0,0,0], size near [2.1,1.0,1.0] within tolerance. The 90-degree x-rotation swaps local y and z but leaves the symmetric cube bounds unchanged, so it does not alter the axis-aligned world bounds.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "window.set_separation(d) that sets node 0 x to -d/2 and node 1 x to +d/2, clamped to d in [0.6, 3.0]",
+      "action": "Call set_separation(5.0) then set_separation(0.1) and read node world x positions.",
+      "expected": "After 5.0, node0 x = -1.5 and node1 x = +1.5; after 0.1, node0 x = -0.3 and node1 x = +0.3. (Tolerance: 0.01 absolute)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "clicking a node logs window.log_pick() returning the clicked node name",
+      "action": "Simulate a click on the left sphere and on empty space, reading log_pick() each time.",
+      "expected": "Left sphere click returns \"GeoSphere001\"; empty-space click returns null. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "window.set_iridescence(on) to toggle this effect",
+      "action": "Toggle iridescence off and on, then read log_state().",
+      "expected": "log_state().iridescence reflects false then true; node 1 material color changes only when on. (Tolerance: boolean exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.reset_view() that restores the initial camera position, target at the computed box center, and separation d = 1.1",
+      "action": "Change separation and camera, call reset_view(), then read log_state().",
+      "expected": "separation returns to 1.1, target equals computed box center, camera equals initial position. (Tolerance: 0.01 absolute)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Frame the camera so the full box fits with at least 10% margin on all sides",
+      "action": "Project the eight box corners to NDC at initial camera and check they lie within [-1,1] with at least 10% margin (i.e. within [-0.9,0.9] on both axes).",
+      "expected": "All projected corners within NDC [-1,1] on both axes, and within [-0.9,0.9] confirming the required 10% margin. (Tolerance: 0.02 NDC)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

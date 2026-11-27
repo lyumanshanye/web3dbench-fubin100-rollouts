@@ -1,0 +1,17 @@
+{
+  "id": "83d142d0-c1b8-5382-8499-1010b36e01d6",
+  "sample_id": "creation-5209074006ee",
+  "cohort": "fubin",
+  "task_type": "creation",
+  "title": "Procedural Marmoset-style Material & Light Animation Studio",
+  "status": "网页生成完成",
+  "preview_url": "creation-5209074006ee/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "marmoset",
+  "seed_id": "version-3-02.txt",
+  "source_url": "https://docs.marmoset.co/docs/version-3-02/",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}
