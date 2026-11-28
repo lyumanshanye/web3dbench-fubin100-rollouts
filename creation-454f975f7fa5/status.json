@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Anisotropy Comparison Viewer with Click-to-Inspect Spheroids",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-454f975f7fa5/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "gltf_samples",
   "seed_id": "CompareAnisotropy",
-  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareAnisotropy"
+  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CompareAnisotropy",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

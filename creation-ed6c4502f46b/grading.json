@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 63.8,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 63.8,
+  "full_task_pass": null,
+  "infra_status": "NORMAL",
+  "must_status": "NOT_EVALUATED",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-31-224Z.jpeg",
+        "evidence/page-2026-11-27T19-55-26-320Z.jpeg",
+        "evidence/page-2026-11-27T19-55-37-928Z.jpeg"
+      ],
+      "reason": "Core loading, normalized reported scale, deterministic patrol and orbit flow work. However, narrow-layout framing is broken and several explicitly required hierarchy/assignment commitments remain unverified; the model/fixture mounting is rendered disjointedly.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-54-37-537Z.jpeg",
+        "evidence/page-2026-11-27T19-54-52-641Z.jpeg",
+        "evidence/page-2026-11-27T19-55-26-320Z.jpeg"
+      ],
+      "reason": "Pause/Play, slider scrubbing, keyboard boundaries, repeat playback, pointer orbit and zoom all produce meaningful scene feedback. The zero reset and 40-second boundary recover correctly; the only notable omission is a visible focus indicator on the Play/Pause button.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-31-224Z.jpeg",
+        "evidence/page-2026-11-27T19-55-50-217Z.jpeg",
+        "evidence/page-2026-11-27T19-55-56-630Z.jpeg"
+      ],
+      "reason": "The initial view presents a recognizable textured camera with live depth, and orbital inspection works. Multiple views nevertheless reveal a major spatial error: the weighted mounting bracket floats disconnected beneath a floating camera casing, and the mobile crop removes key geometry.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-55-03-481Z.jpeg",
+        "evidence/page-2026-11-27T19-55-26-320Z.jpeg",
+        "evidence/page-2026-11-27T19-55-37-928Z.jpeg"
+      ],
+      "reason": "Desktop rendering, repeated playback, reset, keyboard input and reload were reliable; resources loaded with HTTP 200 and no console errors. The narrow layout still causes a major model crop despite keeping controls accessible.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-31-224Z.jpeg",
+        "evidence/page-2026-11-27T19-55-17-293Z.jpeg"
+      ],
+      "reason": "The interface is readable and coherently styled, but the dark monochrome scene and hard casing lighting flatten details, and on mobile the large panel plus extreme crop obscure the subject. The floating bracket is a conspicuous compositional defect.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

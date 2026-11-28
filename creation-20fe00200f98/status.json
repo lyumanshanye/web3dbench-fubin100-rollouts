@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Autumn Lakeshore Diorama Lit by the Promenade De Vidy HDR",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行失败",
+  "preview_url": "creation-20fe00200f98/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "polyhaven_hdris",
   "seed_id": "promenade_de_vidy",
-  "source_url": "https://polyhaven.com/a/promenade_de_vidy"
+  "source_url": "https://polyhaven.com/a/promenade_de_vidy",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

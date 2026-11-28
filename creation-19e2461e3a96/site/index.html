@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geometry Inspector · B07JLBF6H9</title>
+    <meta name="description" content="A normalized, measurable Three.js model viewer." />
+    <link rel="icon" href="/web3dbench-fubin100-rollouts/creation-19e2461e3a96/site/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-19e2461e3a96/site/assets/index-XBeR2dqB.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-19e2461e3a96/site/assets/index-Bm411EbP.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D model viewport"></canvas>
+      <header class="titlebar">
+        <div class="identity">
+          <span class="eyebrow">Geometry Inspector</span>
+          <h1>B07JLBF6H9</h1>
+        </div>
+        <div class="status" id="status"><span class="status-dot"></span><span id="status-text">Loading model…</span></div>
+      </header>
+      <aside class="measurements" aria-label="Model measurements">
+        <div class="section-heading"><span>Dimensions</span><span class="unit">units</span></div>
+        <div class="dims" id="dims">
+          <div class="dim"><span>X</span><strong id="dim-x">—</strong></div>
+          <div class="dim"><span>Y</span><strong id="dim-y">—</strong></div>
+          <div class="dim"><span>Z</span><strong id="dim-z">—</strong></div>
+        </div>
+        <div class="rule"></div>
+        <dl class="details">
+          <div><dt>Normalization</dt><dd id="scale">—</dd></div>
+          <div><dt>Center</dt><dd id="center">—</dd></div>
+          <div><dt>Turntable</dt><dd id="rotation">0.0°</dd></div>
+        </dl>
+      </aside>
+      <footer class="controls">
+        <button id="turntable-toggle" type="button" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span id="turntable-label">Start turntable</span>
+        </button>
+        <button id="reset-view" type="button">Reset view</button>
+        <span class="hint">Drag to orbit · Scroll to zoom</span>
+      </footer>
+      <div class="error-panel" id="error-panel" hidden>
+        <strong>Unable to load model</strong>
+        <span id="error-text"></span>
+      </div>
+    </div>
+  </body>
+</html>

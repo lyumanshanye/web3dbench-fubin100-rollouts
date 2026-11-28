@@ -1,0 +1,27 @@
+const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch({ executablePath: "/opt/web3dbench/browsers/chromium-1252/chrome-linux64/chrome", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto("http://localhost:3000/");
+  await page.waitForTimeout(600);
+  await page.mouse.click(408, 460);
+  let stat = await page.evaluate(() => window.log_stat());
+  console.log("body 0 click ->", JSON.stringify(stat.memberCounts));
+  await page.locator('#override-color').check();
+  await page.locator('[aria-label="Color 4: #00cccc"]').click();
+  stat = await page.evaluate(() => window.log_stat());
+  console.log("body 0 color ->", stat.colorOf[0]);
+  await page.mouse.click(555, 387);
+  stat = await page.evaluate(() => window.log_stat());
+  console.log("body 5 color ->", stat.colorOf[5]);
+  stat = await page.evaluate(() => window.log_stat());
+  console.log("body 5 click ->", JSON.stringify(stat.memberCounts));
+  await page.screenshot({ path: "test/canvas-members.png" });
+  if (stat.memberCounts.set0 !== 2 || stat.colorOf[5] !== "00cccc" || stat.colorOf[0] !== "888888") throw new Error("canvas click or colors failed");
+  if (errors.length) throw new Error(errors.join("; "));
+  console.log("CANVAS_OK");
+  await browser.close();
+})().catch((error) => { console.error(error); process.exitCode = 1; });

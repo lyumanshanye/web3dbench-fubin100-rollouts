@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incandescent — a Heat Shader Study</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff7a2f'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff2d8'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-5ef96d873209/site/assets/index-CUh9BBdT.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-5ef96d873209/site/assets/index-OJy_JCn8.css">
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Interactive heat shader scene"></canvas>
+
+    <header class="masthead">
+      <p class="eyebrow">Marmoset study · procedural</p>
+      <h1>Incandescent</h1>
+      <p class="lede">
+        Objects that glow because they are hot — not because they are lit.
+        Drag a temperature, watch the blackbody shift.
+      </p>
+    </header>
+
+    <aside class="inspector" aria-label="Object inspector">
+      <div class="inspector-head">
+        <span class="dot" id="selection-dot"></span>
+        <div>
+          <p class="eyebrow">Selected</p>
+          <h2 id="selection-name">Sphere</h2>
+        </div>
+        <span class="live-tag" id="live-tag">pulsing</span>
+      </div>
+
+      <div class="readout">
+        <div>
+          <span class="readout-label">Temperature</span>
+          <strong id="read-temp">2,100 K</strong>
+        </div>
+        <div>
+          <span class="readout-label">Intensity</span>
+          <strong id="read-int">1.00×</strong>
+        </div>
+        <div>
+          <span class="readout-label">Clearcoat</span>
+          <strong id="read-coat">off</strong>
+        </div>
+      </div>
+
+      <div class="object-tabs" role="tablist" aria-label="Choose object">
+        <button type="button" role="tab" data-select="0" class="active">Sphere</button>
+        <button type="button" role="tab" data-select="1">Box</button>
+        <button type="button" role="tab" data-select="2">Torus</button>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <div class="control-label">
+            <label for="temp-range">Temperature</label>
+            <output id="temp-out" for="temp-range">1650 K</output>
+          </div>
+          <input id="temp-range" type="range" min="600" max="6000" step="10" value="2100" />
+          <div class="scale"><span>600 K</span><span>6000 K</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-label">
+            <label for="intensity-range">Emission intensity</label>
+            <output id="intensity-out" for="intensity-range">1.00×</output>
+          </div>
+          <input id="intensity-range" type="range" min="0" max="3" step="0.01" value="1" />
+        </div>
+
+        <div class="control">
+          <div class="control-label">
+            <label for="floor-range">Minimum temperature floor</label>
+            <output id="floor-out" for="floor-range">700 K</output>
+          </div>
+          <input id="floor-range" type="range" min="400" max="1600" step="10" value="700" />
+          <div class="scale"><span>400 K</span><span>1600 K</span></div>
+        </div>
+
+        <label class="switch-row" for="coat-toggle">
+          <span>
+            <strong>Clearcoat</strong>
+            <small>Traps light — glow × 0.7</small>
+          </span>
+          <input id="coat-toggle" type="checkbox" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </aside>
+
+    <footer class="dock">
+      <button id="pulse-btn" type="button" class="pulse-btn">
+        <span class="icon" aria-hidden="true">Ⅱ</span>
+        <span id="pulse-label">Pause idle pulse</span>
+      </button>
+      <div class="dock-note">
+        <span class="swatch" id="dock-swatch"></span>
+        <span id="dock-swatch-label">1650 K</span>
+        <span class="sep">·</span>
+        <span>Click an object to inspect</span>
+      </div>
+    </footer>
+
+  </body>
+</html>

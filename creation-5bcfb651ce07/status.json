@@ -8,7 +8,65 @@
   "preview_url": "creation-5bcfb651ce07/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 60.0,
+    "browser_calls": 31,
+    "end_to_end_Q_vlm": 60.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg"
+        ],
+        "reason": "Core flow (selection iteration and building group rebuild) works, but a main numeric requirement is broken: building heights do not follow the exact height formula, a substantial requested contract.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg",
+          "evidence/page-2026-11-27T19-32-09-797Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Required invert flow, repeat and reverse via button and keyboard shortcut all work reliably with clear scene and panel feedback; only minor discoverability/layout issues (attribute detail hidden on mobile).",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg",
+          "evidence/page-2026-11-27T19-32-18-835Z.jpeg"
+        ],
+        "reason": "Initial view is coherent with correct centers and colors, but operation reveals major spatial errors: building heights are inconsistent with the specified formula, so vertical proportions are wrong.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-59-929Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Reliable tested flows and repeat inversion on desktop; local nonblocking favicon 404; mobile narrow layout clips scene and hides lower panel content.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D form a coherent expression on desktop; mobile layout clipping introduces some obvious inconsistency.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 6
+  },
   "source": "blender",
   "seed_id": "geometry_nodes/utilities/for_each_geometry_zone.html",
   "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/utilities/for_each_geometry_zone.html",

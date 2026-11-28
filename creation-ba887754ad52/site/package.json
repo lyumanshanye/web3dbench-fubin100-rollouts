@@ -1,0 +1,18 @@
+{
+  "name": "bullet-rigid-sets",
+  "version": "1.0.0",
+  "description": "Three.js bulletRigidSet viewer",
+  "scripts": {
+    "test": "node test/smoke.js && node test/canvas.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

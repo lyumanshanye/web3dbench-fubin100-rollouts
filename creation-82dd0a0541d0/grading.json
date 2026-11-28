@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 88.8,
+  "browser_calls": 70,
+  "end_to_end_Q_vlm": 88.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-01-607Z.jpeg",
+        "evidence/page-2026-11-27T19-43-19-226Z.jpeg",
+        "evidence/page-2026-11-27T19-44-24-333Z.jpeg"
+      ],
+      "reason": "All requested requirements are delivered: 10-project inline fixture rendered as colored 3-column flat cards, raycast-click detail overlay with toggle/Escape close and single-open rule, case-insensitive multi-field filter with grid reflow and reframing, and log_stat contract. The 10-card default layout vs the 6-card example is a consequence of having more than six projects and still follows the stated grid rule.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-19-226Z.jpeg",
+        "evidence/page-2026-11-27T19-44-17-033Z.jpeg",
+        "evidence/page-2026-11-27T19-44-24-333Z.jpeg"
+      ],
+      "reason": "Sequences and recovery are reliable: live filter typing, result counts, empty state, clearing, card toggle open/close, switching detail between cards, Escape close, orbit/zoom, and '/' focus shortcut all work without errors.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-01-607Z.jpeg",
+        "evidence/page-2026-11-27T19-43-33-207Z.jpeg",
+        "evidence/page-2026-11-27T19-44-24-333Z.jpeg"
+      ],
+      "reason": "Genuine 3D with correct planar positions, card thickness, shadows and orbit/zoom parallax. Minor spatial/composition defects: default camera tilt creates noticeable perspective skew and label plates overlap adjacent cards, and filtering returns to that tilted default framing rather than a clean frontal fit.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-44-29-742Z.jpeg",
+        "evidence/page-2026-11-27T19-44-02-997Z.jpeg"
+      ],
+      "reason": "No console errors or warnings, all local resources 200, reload restores a correct deterministic state, and repeated filters/opening/closing remain stable at both 1440x900 and 390x844.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-01-607Z.jpeg",
+        "evidence/page-2026-11-27T19-44-02-997Z.jpeg"
+      ],
+      "reason": "Coherent, purposeful dark studio aesthetic with accent colors and strong typographic hierarchy. Local issues: label plates collide with adjacent cards at default tilt, and on mobile the brand lockup is reduced to a clipped icon, weakening header polish.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

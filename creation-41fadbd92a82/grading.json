@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 80.0,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 80.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-16-263Z.jpeg",
+        "evidence/page-2026-11-27T19-32-30-654Z.jpeg",
+        "evidence/page-2026-11-27T19-33-23-608Z.jpeg"
+      ],
+      "reason": "Core requested flows work, including metrics, normalization, mirrored pair, clamped controls, grounding, picking, and reset. The specific minor omission is inconsistent initial framing: a tight off-center desktop crop, different smaller framing after reload, and severe mobile crop.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-29-540Z.jpeg",
+        "evidence/page-2026-11-27T19-32-05-685Z.jpeg",
+        "evidence/page-2026-11-27T19-33-23-608Z.jpeg"
+      ],
+      "reason": "Required sliders, picking, orbit, keyboard input, boundary clamping, repeat/reverse changes, reset, and reload all worked with meaningful scene feedback and no observed sequence failures.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-16-263Z.jpeg",
+        "evidence/page-2026-11-27T19-31-36-036Z.jpeg",
+        "evidence/page-2026-11-27T19-33-23-608Z.jpeg"
+      ],
+      "reason": "Shapes, mirroring, depth, occlusion, ground contact, shadows, and materials are coherent across views, with local camera-framing defects. Larger changes can place part of the pair off-screen, so key views are not consistently framed.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-30-654Z.jpeg",
+        "evidence/page-2026-11-27T19-33-05-464Z.jpeg",
+        "evidence/page-2026-11-27T19-33-23-608Z.jpeg"
+      ],
+      "reason": "Loading, repeat operations, keyboard input, responsive controls, and reloads were stable; all core resources loaded, with one favicon 404. The major mobile initial-crop and reload framing inconsistencies are local but affect primary display reliability.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-16-263Z.jpeg",
+        "evidence/page-2026-11-27T19-31-29-540Z.jpeg",
+        "evidence/page-2026-11-27T19-32-44-906Z.jpeg"
+      ],
+      "reason": "Composition, typography, colors, metallic material, lighting, and shadows form a coherent expression. The inconsistent camera framing and scale affect the main composition, and no additional visual detail beyond the clear hover highlight improves understanding.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

@@ -4,12 +4,75 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Bullet Rigid Set Manager with Per-Set Color Overrides",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-ba887754ad52/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 67.5,
+    "browser_calls": 164,
+    "end_to_end_Q_vlm": 67.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-39-23-390Z.jpeg",
+          "evidence/page-2026-11-27T19-39-54-788Z.jpeg",
+          "evidence/page-2026-11-27T19-42-33-076Z.jpeg"
+        ],
+        "reason": "The set model, exclusive assignment, color overrides, required globals, persistence, and Reset are delivered. The requested toggle-off flow is not reliably reversible and repeated state feedback is inconsistent, so it is below the all-requirements anchor.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-38-34-414Z.jpeg",
+          "evidence/page-2026-11-27T19-42-49-983Z.jpeg",
+          "evidence/page-2026-11-27T19-44-26-219Z.jpeg"
+        ],
+        "reason": "Adding and reassigning bodies work, while the required toggle-off operation fails from the visible member buttons and repeated selections produce inconsistent feedback. Save, reload, and Reset recovery work.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-38-27-900Z.jpeg",
+          "evidence/page-2026-11-27T19-39-01-957Z.jpeg",
+          "evidence/page-2026-11-27T19-42-33-076Z.jpeg"
+        ],
+        "reason": "The 4x3 unit-box layout, depth, occlusion, ground contact, lighting, and emissive member highlights are coherent. Exact world/camera values were unavailable, and multi-member outline highlights add some local visual clutter.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-39-34-540Z.jpeg",
+          "evidence/page-2026-11-27T19-42-49-983Z.jpeg",
+          "evidence/page-2026-11-27T19-44-26-219Z.jpeg"
+        ],
+        "reason": "No crashes, failed local resources, or console errors occurred; reload and Reset recovery worked. Repeat selection behavior and the heavily overlaid mobile composition are major issues in otherwise working UI.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-39-13-757Z.jpeg",
+          "evidence/page-2026-11-27T19-44-13-384Z.jpeg",
+          "evidence/page-2026-11-27T19-42-49-983Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, set hierarchy, palette, and 3D presentation are coherent and legible. Mobile overlay placement and stale persisted outlines slightly weaken clarity.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 19
+  },
   "source": "maya",
   "seed_id": "GUID-89766723-8D58-4C61-99AA-1428ECAD41EA",
-  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-SimulationEffects/files/GUID-89766723-8D58-4C61-99AA-1428ECAD41EA.htm"
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-SimulationEffects/files/GUID-89766723-8D58-4C61-99AA-1428ECAD41EA.htm",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

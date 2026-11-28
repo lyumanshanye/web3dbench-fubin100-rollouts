@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bullet Rigid Sets</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="Rigid body scene"></canvas>
+    <aside id="panel">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Rigid Set Manager</p>
+          <h1>bulletRigidSet</h1>
+        </div>
+        <button id="reset" class="reset" type="button">Reset</button>
+      </header>
+
+      <section class="section">
+        <h2>Sets</h2>
+        <div id="set-tabs" class="set-tabs" role="tablist" aria-label="Rigid sets"></div>
+        <label class="field" for="set-name">
+          <span>Name</span>
+          <input id="set-name" type="text" maxlength="40" autocomplete="off">
+        </label>
+        <div class="used-by">
+          <span>Used by</span>
+          <code>initialState</code>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Color</h2>
+        <label class="toggle">
+          <input id="override-color" type="checkbox">
+          <span>Override default color</span>
+        </label>
+        <div id="palette" class="palette" role="radiogroup" aria-label="Component color"></div>
+        <p id="color-readout" class="readout"></p>
+      </section>
+
+      <section class="section">
+        <h2>Members</h2>
+        <p id="member-summary" class="summary"></p>
+        <div id="body-list" class="body-list" aria-label="Bodies"></div>
+        <p class="hint">Click a box to toggle it in the active set. A body can belong to only one set.</p>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="button">Save to localStorage</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

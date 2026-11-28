@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "3D Asset Library Browser with Advanced Query Filtering",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-f6780f8d8571/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "substance",
   "seed_id": "en/docs/substance-3d-painter/using/interface/assets/advanced-search-queries.md",
-  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/assets/advanced-search-queries"
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/assets/advanced-search-queries",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

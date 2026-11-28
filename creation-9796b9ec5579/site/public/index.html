@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grey Tile Roof Inspector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive 3D gable roof"></canvas>
+  <aside id="inspector" aria-live="polite">
+    <p class="eyebrow">Roof tile inspector</p>
+    <h1 id="tile-title">No tile selected</h1>
+    <p id="tile-detail">Click a tile on the roof to inspect it.</p>
+    <p class="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; <kbd>R</kbd> to reset</p>
+  </aside>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

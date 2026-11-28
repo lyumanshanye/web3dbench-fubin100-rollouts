@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Indexed-Texture Globe Picker with Palette Highlighting",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行超时",
+  "preview_url": "creation-901aa0a204d8/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "threejs",
   "seed_id": "indexed-textures.html",
-  "source_url": "https://threejs.org/manual/indexed-textures.html"
+  "source_url": "https://threejs.org/manual/indexed-textures.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

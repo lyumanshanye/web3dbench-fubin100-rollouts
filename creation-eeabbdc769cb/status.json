@@ -4,12 +4,74 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Procedural Derelict Brick Factory Diorama with HDR Environment",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行失败",
+  "preview_url": "creation-eeabbdc769cb/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 80.0,
+    "browser_calls": 61,
+    "end_to_end_Q_vlm": 80.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-02-07-763Z.jpeg",
+          "evidence/page-2026-11-27T20-05-16-764Z.jpeg"
+        ],
+        "reason": "Core flows and nearly all exact geometry contracts work. The minor requested omissions are the reduced clear doorway width and the stale 'Loading environment…' label after load.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-07-27-997Z.jpeg",
+          "evidence/page-2026-11-27T20-03-28-858Z.jpeg",
+          "evidence/page-2026-11-27T20-04-58-357Z.jpeg"
+        ],
+        "reason": "Camera buttons, orbit, and the sun slider all produce meaningful scene changes; repeated view selection and boundary slider values work. A fresh reload and Doorway click reproduced the exact preset after navigation. The local stale angle text after keyboard Home is a minor polish issue but did not make any sequence or recovery unreliable.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-48-981Z.jpeg",
+          "evidence/page-2026-11-27T20-02-26-727Z.jpeg",
+          "evidence/page-2026-11-27T20-03-28-858Z.jpeg"
+        ],
+        "reason": "The shell dimensions, roof, chimney, tree, road, and HDR lighting are coherent, and the doorway and overview views have correct depth. The chimney preset is a local spatial defect: the camera meets its declared position/target but that line of sight looks past the roof-concealed chimney to distant backdrop scenery.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-05-16-764Z.jpeg",
+          "evidence/page-2026-11-27T20-04-25-002Z.jpeg",
+          "evidence/page-2026-11-27T20-04-42-785Z.jpeg"
+        ],
+        "reason": "Reload, repeated builds, all camera buttons, slider boundary input, and both tested viewport sizes worked without crashes. No console errors, warnings, or remote requests occurred. Local issues are stale loading text and a transient stale angle label after keyboard movement.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-48-981Z.jpeg",
+          "evidence/page-2026-11-27T20-02-26-727Z.jpeg",
+          "evidence/page-2026-11-27T20-04-58-357Z.jpeg"
+        ],
+        "reason": "The page has a coherent diorama composition, readable typography, consistent brick material, and effective HDR lighting. The chimney preset composition is visually unhelpful because the target is hidden, and the control panel overlaps a substantial part of the lower scene on mobile.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
   "source": "polyhaven_hdris",
   "seed_id": "brick_factory_01",
-  "source_url": "https://polyhaven.com/a/brick_factory_01"
+  "source_url": "https://polyhaven.com/a/brick_factory_01",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

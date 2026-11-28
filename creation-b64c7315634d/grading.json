@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 70.0,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 70.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-49-249Z.jpeg",
+        "evidence/page-2026-11-27T19-54-00-919Z.jpeg",
+        "evidence/page-2026-11-27T19-55-33-818Z.jpeg"
+      ],
+      "reason": "The core scene, texture treatment, object set, selection naming, floor dragging, and position readout are delivered. The explicitly required no-overlap-while-dragging behavior is broken, which is more than a minor omission.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-49-249Z.jpeg",
+        "evidence/page-2026-11-27T19-54-00-919Z.jpeg",
+        "evidence/page-2026-11-27T19-55-33-818Z.jpeg"
+      ],
+      "reason": "Single-action discovery, selection feedback, movement, readout updates, reset, and reload work. The central drag sequence fails its advertised collision behavior, so the required interaction contract is incomplete.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-42-756Z.jpeg",
+        "evidence/page-2026-11-27T19-54-12-746Z.jpeg",
+        "evidence/page-2026-11-27T19-55-33-818Z.jpeg"
+      ],
+      "reason": "The corner geometry, scale, depth, occlusion, lighting, and concrete surface are coherent in primary views. Dragging reveals a major spatial-constraint defect: objects intersect one another and can cross wall regions.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-54-39-270Z.jpeg",
+        "evidence/page-2026-11-27T19-54-34-696Z.jpeg",
+        "evidence/page-2026-11-27T19-55-58-274Z.jpeg"
+      ],
+      "reason": "Desktop, narrow layout, reset, repeat selection, drag, and reload remained usable. No console errors or failed local resource requests occurred; collision behavior is unreliable but nonblocking.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-42-756Z.jpeg",
+        "evidence/page-2026-11-27T19-54-39-270Z.jpeg"
+      ],
+      "reason": "Composition, concrete material, lighting, geometric objects, and selection styling form a coherent visual expression. Minor inconsistencies remain in the bottom overlay's use of space and the plainness of the object materials compared with the walls.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

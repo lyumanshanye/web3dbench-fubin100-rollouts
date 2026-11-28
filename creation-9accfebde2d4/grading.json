@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 83,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-16-209Z.jpeg",
+        "evidence/page-2026-11-27T19-44-07-897Z.jpeg",
+        "evidence/page-2026-11-27T19-44-14-797Z.jpeg",
+        "evidence/page-2026-11-27T19-44-47-937Z.jpeg"
+      ],
+      "reason": "Every stated requirement is delivered and coherent: procedural 24x24 plane + sine source with wireframe overlay, absolute/relative modes, object/world space, mirror selector, linear envelope with displayed value, +Y tangential clamp scaled by envelope, bboxHeight readout, reset(), and working log_stat/setParams.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-44-07-897Z.jpeg",
+        "evidence/page-2026-11-27T19-44-14-797Z.jpeg",
+        "evidence/page-2026-11-27T19-45-51-209Z.jpeg"
+      ],
+      "reason": "Sequences and combinations (mode+space+mirror+envelope+clamp) stay reliable; boundaries reached by keyboard, Reset and reload recover cleanly, and the programmatic APIs keep UI and scene in sync.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-16-209Z.jpeg",
+        "evidence/page-2026-11-27T19-43-36-969Z.jpeg",
+        "evidence/page-2026-11-27T19-43-44-710Z.jpeg",
+        "evidence/page-2026-11-27T19-44-14-797Z.jpeg"
+      ],
+      "reason": "Procedural geometry, scale (4x4 plane, 0.6 amplitude), depth, self-occlusion, lighting and wireframe overlay are all coherent across three orbit views; clamp and envelope produce physically plausible surface changes.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-45-05-888Z.jpeg",
+        "evidence/page-2026-11-27T19-45-35-139Z.jpeg",
+        "evidence/page-2026-11-27T19-45-51-209Z.jpeg"
+      ],
+      "reason": "Desktop and reload are stable and resources load cleanly, but the mobile 390x844 layout clips lower controls under an overflow:hidden root with no user scrolling, making Target bounds/Reset unreachable without programmatic scroll — a major narrow-layout problem.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-16-209Z.jpeg",
+        "evidence/page-2026-11-27T19-46-08-783Z.jpeg"
+      ],
+      "reason": "Purposeful dark-studio aesthetic with consistent typography, accent color, clear panel hierarchy, and live HUD badges that update with state, aiding understanding.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>CAD Feature Tree Replay</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-65d9ea56bc96/site/assets/index-rE0AvIzh.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-65d9ea56bc96/site/assets/index-qH9uoqXd.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport" aria-label="3D CAD construction viewport"></canvas>
+      <aside id="panel">
+        <header>
+          <p class="eyebrow">DeepCAD construction replay</p>
+          <h1>Feature Tree Replay</h1>
+        </header>
+        <div class="progress">
+          <span id="step-label">Step 0 / 4</span>
+          <div class="bar" aria-hidden="true"><i id="progress-fill"></i></div>
+        </div>
+        <ol id="tree" aria-label="Feature tree"></ol>
+        <div class="controls">
+          <button id="play" type="button">Play</button>
+          <button id="reset" type="button" class="secondary">Reset</button>
+        </div>
+        <dl id="stats"></dl>
+        <p class="hint">Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan</p>
+      </aside>
+      <div id="error" hidden></div>
+    </div>
+  </body>
+</html>

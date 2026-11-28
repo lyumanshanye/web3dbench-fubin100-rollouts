@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 81.2,
+  "browser_calls": 39,
+  "end_to_end_Q_vlm": 81.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-49-717Z.jpeg",
+        "evidence/page-2026-11-27T20-02-14-692Z.jpeg",
+        "evidence/page-2026-11-27T20-02-25-359Z.jpeg"
+      ],
+      "reason": "The wall, texture repetition, ground, lighting, numeric width/height/repeat readout, mouse orbit, front-view reset and responsive canvas are all present. Texture, relief and smooth-resize visuals are coherent on desktop; no requested flow is missing.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-03-398Z.jpeg",
+        "evidence/page-2026-11-27T20-02-25-359Z.jpeg",
+        "evidence/page-2026-11-27T20-03-12-275Z.jpeg"
+      ],
+      "reason": "Orbit and reset are discoverable, responsive and repeatable, and reset supports keyboard activation. The mobile front-view framing is a local transition problem after reset because the full wall is not restored to view.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-14-692Z.jpeg",
+        "evidence/page-2026-11-27T20-02-32-116Z.jpeg",
+        "evidence/page-2026-11-27T20-03-12-275Z.jpeg"
+      ],
+      "reason": "Desktop views show credible wall thickness, ground contact, occlusion, uneven relief and useful lighting. The mobile front view crops the wall and its large foreground surface, so the key subject is not coherently framed across all tested states.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-03-12-275Z.jpeg",
+        "evidence/page-2026-11-27T20-03-19-817Z.jpeg"
+      ],
+      "reason": "All core resources load, the scene runs, and desktop/reload/repeat flows are stable. Remaining issues are local: a harmless favicon 404 and materially degraded mobile framing. Real touch hardware was not tested.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-49-717Z.jpeg",
+        "evidence/page-2026-11-27T20-02-32-116Z.jpeg",
+        "evidence/page-2026-11-27T20-03-19-817Z.jpeg"
+      ],
+      "reason": "Desktop composition has strong hierarchy, restrained typography and an appealing concrete presentation. The narrow layout breaks that coherence with cropped wall geometry and excessive empty or overlapping space.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

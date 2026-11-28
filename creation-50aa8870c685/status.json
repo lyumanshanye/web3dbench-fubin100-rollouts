@@ -4,12 +4,76 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Symmetric Mesh Masking Studio with Boost, Dilute, and Posable Symmetry",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-50aa8870c685/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "invalid",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 82,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-43-18-144Z.jpeg",
+          "evidence/page-2026-11-27T19-43-36-750Z.jpeg",
+          "evidence/page-2026-11-27T19-43-53-297Z.jpeg",
+          "evidence/page-2026-11-27T19-44-16-416Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered: procedural symmetric blob with 14,064 vertices, all masks starting at 0, gray-to-orange vertex coloring, click-drag painting, Boost, Dilute, Mirror, Flip, Clear, a three-state count readout, console stats logging, radius slider and orbitable camera. Only advertised secondary modifiers (Alt erase, Shift mirrored stroke) could not be verified, which are extras beyond the brief.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-43-36-750Z.jpeg",
+          "evidence/page-2026-11-27T19-45-25-457Z.jpeg",
+          "evidence/page-2026-11-27T19-45-44-945Z.jpeg"
+        ],
+        "reason": "Sequences and combinations work reliably: paint, boost, dilute, mirror, flip, clear, adjust radius, log stats, and repeat operations all give immediate visual and numeric feedback with toasts. Recovery via Clear and reload is clean. Minor nuance: the Alt-erase/Shift-mirror hints were not triggerable through automation.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-43-18-144Z.jpeg",
+          "evidence/page-2026-11-27T19-44-10-993Z.jpeg",
+          "evidence/page-2026-11-27T19-44-16-416Z.jpeg"
+        ],
+        "reason": "Shapes, spatial relations, lighting and vertex-color materials consistently serve the masking task. The humanoid blob reads clearly from multiple orbit views, masks conform to the surface, and mirroring produces spatially symmetric results across the X axis.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-45-25-457Z.jpeg",
+          "evidence/page-2026-11-27T19-45-44-945Z.jpeg",
+          "evidence/page-2026-11-27T19-45-52-780Z.jpeg"
+        ],
+        "reason": "Standard and repeat checks were stable: repeated boost clicks, multiple operations, desktop/mobile resizes and a full reload all succeeded with no console errors or failed requests. The mobile panel scrolls to reach lower controls, with only minor visual overlap over the mesh.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-43-18-144Z.jpeg",
+          "evidence/page-2026-11-27T19-43-47-850Z.jpeg",
+          "evidence/page-2026-11-27T19-45-29-718Z.jpeg"
+        ],
+        "reason": "Purposeful dark ZBrush-inspired studio aesthetic with warm orange masking, clean panel hierarchy, clear state readout and consistent typographic system; state transitions (painting, boosts, mirroring) visibly improve understanding of the mask.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
   "source": "zbrush",
   "seed_id": "Content/html/user-guide/3d-modeling/modeling-basics/masking/masking-additions/masking-additions.html.md",
-  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/modeling-basics/masking/masking-additions/masking-additions.html"
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/modeling-basics/masking/masking-additions/masking-additions.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

@@ -8,7 +8,68 @@
   "preview_url": "creation-68bc9f47784a/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "invalid",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 187,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-34-44-001Z.jpeg",
+          "evidence/page-2026-11-27T19-33-40-026Z.jpeg",
+          "evidence/page-2026-11-27T19-33-02-795Z.jpeg"
+        ],
+        "reason": "All main flows exist (selection/outline/centre display, numeric position, grain toggle, reset) and the visuals are coherent, but position validation has a real bounds defect: panel A rejects many fully-inside placements (e.g. (0.9,0.3), (0.9,0.1), (-1.5,1.5), (0.9,1.9)) as outside the wall, and touching-only adjacency is treated as overlap.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-16-987Z.jpeg",
+          "evidence/page-2026-11-27T19-37-28-405Z.jpeg",
+          "evidence/page-2026-11-27T19-38-08-196Z.jpeg"
+        ],
+        "reason": "Selection, outline, numeric stepping (0.1 m), apply, grain toggle and reset are discoverable and reliable, with clear inline error messages. Repeated and recovery flows work, but legal-position/boundary behavior is incorrect and would block valid layouts.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-53-602Z.jpeg",
+          "evidence/page-2026-11-27T19-29-32-879Z.jpeg",
+          "evidence/page-2026-11-27T19-37-04-402Z.jpeg"
+        ],
+        "reason": "Geometry, scale, depth, occlusion and materials are coherent across views, and grain rotation is applied correctly to the rendered texture. The defect is in spatial validation (bounds/overlap acceptance for valid placements and boundary touching), which blocks legal rearrangements.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-36-14-187Z.jpeg",
+          "evidence/page-2026-11-27T19-36-23-622Z.jpeg",
+          "evidence/page-2026-11-27T19-28-53-602Z.jpeg"
+        ],
+        "reason": "Site loads and reloads reliably at both viewports with all fixtures returning 200 and no console errors; repeated interactions and reset remain stable. The mobile inspector covers the lower half of the scene (scrolling needed for grain/reset) and Reset lacks a visible focus ring; texture-update warnings appear but rendering is correct.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-29-08-033Z.jpeg",
+          "evidence/page-2026-11-27T19-36-53-112Z.jpeg",
+          "evidence/page-2026-11-27T19-36-14-187Z.jpeg"
+        ],
+        "reason": "Purposeful, cohesive presentation: dark studio stage, warm oak with clear grain, selected-panel gold outline, serif display type and a compact inspector with strong hierarchy; state changes (outline, grain, error banner) improve understanding and stay legible on both viewports.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 32
+  },
   "source": "polyhaven_textures",
   "seed_id": "black_oak_veneer",
   "source_url": "https://polyhaven.com/a/black_oak_veneer",

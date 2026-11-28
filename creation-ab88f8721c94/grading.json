@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 100,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-08-069Z.jpeg",
+        "evidence/page-2026-11-27T19-32-36-572Z.jpeg",
+        "evidence/page-2026-11-27T19-34-55-424Z.jpeg"
+      ],
+      "reason": "All explicit structure, pallet, picking, transform, statistics, camera, and environment requirements are implemented; the exact reset requirement is broken via the visible Reset View flow, a specific core-flow omission.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-08-069Z.jpeg",
+        "evidence/page-2026-11-27T19-34-43-353Z.jpeg",
+        "evidence/page-2026-11-27T19-35-55-806Z.jpeg"
+      ],
+      "reason": "Pallet picking, deselection, repeated selection, orbit, and deterministic transform operations work with meaningful visual feedback. Required recovery is unreliable because Reset View does not exactly restore the initial camera, and zoom lacks observed feedback.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-19-983Z.jpeg",
+        "evidence/page-2026-11-27T19-32-43-922Z.jpeg",
+        "evidence/page-2026-11-27T19-35-18-235Z.jpeg"
+      ],
+      "reason": "The deck, posts, perimeter rails, and pallets form consistent, recognizable 3D geometry with coherent scale and occlusion across several viewpoints. Local material simplicity and the reset camera defect keep it below the fully consistent anchor.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-34-55-424Z.jpeg",
+        "evidence/page-2026-11-27T19-33-46-841Z.jpeg",
+        "evidence/page-2026-11-27T19-32-56-648Z.jpeg"
+      ],
+      "reason": "All local requests returned 200, there were no console errors, reload succeeded, and the desktop and mobile layouts were operable and keyboard-focusable. The visible camera-settling/reset error and omitted mobile help text are local nonblocking issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-19-983Z.jpeg",
+        "evidence/page-2026-11-27T19-33-11-761Z.jpeg",
+        "evidence/page-2026-11-27T19-34-26-730Z.jpeg"
+      ],
+      "reason": "The HDR scene, sharp platform geometry, restrained palette, hierarchy, typography, and amber selection highlight form a coherent presentation. The mobile composition is cramped across the full canvas, but remains readable.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070c14" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230b121d%22/%3E%3Cpath d=%22M16 5 27 16 16 27 5 16Z%22 fill=%22none%22 stroke=%22%236ea8ff%22 stroke-width=%222%22/%3E%3Cpath d=%22M16 10 22 16 16 22 10 16Z%22 fill=%22%236ea8ff%22/%3E%3C/svg%3E" />
+    <title>Atlas — 3D Asset Library</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-f6780f8d8571/site/assets/index-CuIXLkGE.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-f6780f8d8571/site/assets/index-KT_3l6JJ.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="3D asset grid"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Atlas home">
+          <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>ATLAS</strong><small>3D ASSET LIBRARY</small></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="status-dot"></span>
+          <span>LOCAL LIBRARY</span>
+          <span class="divider"></span>
+          <span id="catalog-size">12 ASSETS</span>
+        </div>
+        <div class="topbar-hint"><kbd>/</kbd> focus search <kbd>⌘↵</kbd> save</div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="sidebar-scroll">
+          <section class="intro">
+            <p class="eyebrow">LIBRARY / QUERY CONSOLE</p>
+            <h1>Browse assets<br /><em>in space.</em></h1>
+            <p class="intro-copy">Search your library with field-aware queries and watch the shelf rearrange.</p>
+          </section>
+
+          <section class="query-panel" aria-label="Query">
+            <form id="query-form" autocomplete="off">
+              <div class="query-input-wrap">
+                <span class="prompt-mark">›</span>
+                <input id="query-input" type="text" spellcheck="false" placeholder="Try  u:material  -stone" aria-label="Asset query" />
+                <button id="clear-query" class="clear-button" type="button" title="Clear query" aria-label="Clear query">×</button>
+              </div>
+              <button class="run-button" type="submit"><span>Run</span><kbd>↵</kbd></button>
+            </form>
+            <div class="query-meta">
+              <span class="result-count"><strong id="result-count">12</strong> <span id="result-label">assets</span></span>
+              <span id="query-status" class="query-status">SHOWING ALL</span>
+            </div>
+            <div id="term-chips" class="term-chips" aria-live="polite"></div>
+          </section>
+
+          <section class="saved-panel">
+            <div class="section-heading">
+              <p>SAVED QUERIES <span id="saved-count">0</span></p>
+              <button id="save-query" class="save-button" type="button" title="Save current query (⌘/Ctrl + Enter)">＋ Save</button>
+            </div>
+            <div id="saved-list" class="saved-list">
+              <p class="empty-saved">No saved queries yet. Run a search, then save it here.</p>
+            </div>
+          </section>
+
+          <section class="syntax-panel">
+            <div class="section-heading"><p>SYNTAX</p><span class="syntax-badge">AND</span></div>
+            <dl class="syntax-list">
+              <div><dt><code>n:</code><span>name</span></dt><dd>name contains…</dd></div>
+              <div><dt><code>u:</code><span>usage</span></dt><dd>usage contains…</dd></div>
+              <div><dt><code>p:</code><span>path</span></dt><dd>path contains…</dd></div>
+              <div><dt><code>-</code><span>negate</span></dt><dd>exclude matches</dd></div>
+              <div><dt><code>!</code><span>exact</span></dt><dd>u:image!</dd></div>
+              <div><dt><code>^</code><span>prefix</span></dt><dd>n:^stone</dd></div>
+              <div><dt><code>&amp;</code><span>suffix</span></dt><dd>n:_map&amp;</dd></div>
+            </dl>
+          </section>
+        </div>
+        <footer class="sidebar-footer">
+          <span><i class="mouse-icon"></i> Click to inspect</span>
+          <span id="selected-asset">No selection</span>
+        </footer>
+      </aside>
+
+      <div class="scene-readout">
+        <span class="readout-index" id="readout-index">01 — 12</span>
+        <span class="readout-line"></span>
+        <span id="readout-label">ALL ASSETS</span>
+      </div>
+
+      <div id="inspector" class="inspector" hidden>
+        <div class="inspector-head">
+          <span id="inspector-swatch" class="inspector-swatch"></span>
+          <div>
+            <p id="inspector-usage">MATERIAL</p>
+            <h2 id="inspector-name">stone</h2>
+          </div>
+          <button id="inspector-close" type="button" aria-label="Close inspector">×</button>
+        </div>
+        <dl class="inspector-details">
+          <div><dt>ID</dt><dd id="inspector-id">a01</dd></div>
+          <div><dt>PATH</dt><dd id="inspector-path">library/stone</dd></div>
+        </dl>
+        <button id="filter-usage" class="inspector-action" type="button">Filter by usage</button>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-glyph">∅</div>
+        <h2>No assets found</h2>
+        <p>Try removing a filter or broadening a pattern.</p>
+        <button id="reset-query" type="button">Reset query</button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 86.2,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 86.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-38-35-016Z.jpeg",
+        "evidence/page-2026-11-27T19-39-10-238Z.jpeg",
+        "evidence/page-2026-11-27T19-40-15-513Z.jpeg"
+      ],
+      "reason": "All main flows delivered: procedural scene, orbit camera, six passes, selection, persistence, clearLayerCache/logState, render buttons. Minor requested omission: invalid azimuth seed is not clamped to the stated [0,360) range (500 -> 140).",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-39-20-796Z.jpeg",
+        "evidence/page-2026-11-27T19-39-27-386Z.jpeg",
+        "evidence/page-2026-11-27T19-39-31-586Z.jpeg"
+      ],
+      "reason": "Required and repeated flows (toggle, render, reload, clear, restore) work with clear feedback; local issues: stale 'Rendered N layers' badge after clearing cache and an azimuth label range hint that stays at 0-360 while clamped values are wrapped.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-38-41-998Z.jpeg",
+        "evidence/page-2026-11-27T19-38-52-334Z.jpeg",
+        "evidence/page-2026-11-27T19-39-23-504Z.jpeg"
+      ],
+      "reason": "Shapes, scale, orbit formula, occlusion, lighting and shadows are consistent across three viewpoints; depth/mask/normal/wireframe passes correctly reflect the same scene.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-39-43-896Z.jpeg",
+        "evidence/page-2026-11-27T19-39-50-267Z.jpeg",
+        "evidence/page-2026-11-27T19-40-15-513Z.jpeg"
+      ],
+      "reason": "Reliable across desktop/mobile, repeats, reloads and keyboard use with no crashes; issues are local/non-blocking: favicon 404, lower slider labels clipped at 1440x900, stale cache badge, and incorrect azimuth wrap recovery.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-38-35-016Z.jpeg",
+        "evidence/page-2026-11-27T19-39-20-796Z.jpeg",
+        "evidence/page-2026-11-27T19-39-50-267Z.jpeg"
+      ],
+      "reason": "Purposeful studio-inspector aesthetic: consistent dark palette, lime accents, mono labels for IDs, thumbnails with size captions, and a scene composition that clearly shows the objects and shadow.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

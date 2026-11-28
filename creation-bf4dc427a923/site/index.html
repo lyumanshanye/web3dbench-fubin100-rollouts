@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan Inspector</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d1418%22/%3E%3Cpath d=%22M7 21 13 9l6 12 6-8%22 fill=%22none%22 stroke=%22%235eb2d1%22 stroke-width=%222.5%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-bf4dc427a923/site/assets/index-WZDb_nOO.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-bf4dc427a923/site/assets/index-DAzy7h15.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport"></div>
+      <header class="title-block">
+        <p class="eyebrow">Normalized scan</p>
+        <h1>Scan Inspector</h1>
+        <p id="stats">Loading model…</p>
+      </header>
+      <aside class="controls" aria-label="Transform controls">
+        <label for="scale">
+          <span>Scale</span>
+          <output id="scale-value">1.00×</output>
+        </label>
+        <input id="scale" type="range" min="0.5" max="2" step="0.01" value="1" />
+        <label for="rotation">
+          <span>Rotation</span>
+          <output id="rotation-value">0°</output>
+        </label>
+        <input id="rotation" type="range" min="0" max="360" step="1" value="0" />
+        <button id="reset" type="button">Reset view</button>
+        <p class="hint">Click the scan to select · click empty space to clear</p>
+      </aside>
+      <div id="loading" role="status">Loading scan…</div>
+    </main>
+  </body>
+</html>

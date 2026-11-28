@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Material Slots — ZBrush-style playground</title>
+    <meta name="description" content="A Three.js playground exploring ZBrush-style shared material slots." />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-49a5790ca4d7/site/assets/index-Cxt_m6rh.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-49a5790ca4d7/site/assets/index-Cb_z8j31.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Material Slots</h1>
+            <p>A ZBrush-style material study</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="scene-label" id="scene-label">Scene 01 / Material Study</span>
+          <button class="icon-button" id="reset-view" type="button" title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.67M20 4v4.67h-4.67M20 12a8 8 0 0 1-13.66 5.66L4 15.33M4 20v-4.67h4.67"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-shell" aria-label="3D viewport">
+          <div class="viewport" id="viewport"></div>
+          <div class="viewport-top">
+            <div class="view-badge"><span class="pulse"></span> Perspective</div>
+            <div class="view-hint">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Click object to inspect</div>
+          </div>
+          <div class="axis-widget" aria-hidden="true">
+            <span class="axis-y">Y</span>
+            <span class="axis-x">X</span>
+            <span class="axis-z">Z</span>
+            <i></i>
+          </div>
+          <div class="selection-card" id="selection-card" hidden>
+            <div class="selection-swatch" id="selection-swatch"></div>
+            <div class="selection-copy">
+              <span class="eyebrow">OBJECT INSPECTOR</span>
+              <strong id="selection-name">Sphere</strong>
+              <span id="selection-slot">Uses slot 01 · Flat</span>
+            </div>
+            <button class="selection-close" id="selection-close" type="button" aria-label="Dismiss inspector">×</button>
+          </div>
+          <div class="floor-caption"><span>GROUND PLANE</span><span>Y = 0</span></div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="slots-panel" aria-label="Material slots">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">PALETTE</span>
+              <h2>Material slots</h2>
+            </div>
+            <span class="slot-count">5 slots</span>
+          </div>
+          <p class="panel-intro">Select a slot, then load a material. Objects sharing the slot update together.</p>
+          <div class="slot-list" id="slot-list"></div>
+          <div class="panel-divider"></div>
+          <div class="info-block">
+            <div class="info-icon">i</div>
+            <p><strong>Flat Color is locked.</strong> Loading into it renames the slot, but its appearance stays flat.</p>
+          </div>
+          <div class="panel-footer">
+            <span><kbd>1</kbd>–<kbd>5</kbd> select slot</span>
+            <span><kbd>F</kbd> focus view</span>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="material-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">LOAD MATERIAL</span>
+            <h2 id="modal-title">Choose a material</h2>
+          </div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close material picker">×</button>
+        </div>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <div class="preset-grid" id="preset-grid"></div>
+        <div class="modal-note" id="modal-note" hidden></div>
+        <div class="modal-footer">
+          <button class="text-button" id="modal-cancel" type="button">Cancel</button>
+          <button class="primary-button" id="load-material" type="button" disabled>Load material</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

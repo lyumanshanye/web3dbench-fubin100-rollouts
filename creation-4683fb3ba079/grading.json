@@ -1,0 +1,66 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 58,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-58-736Z.jpeg",
+        "evidence/page-2026-11-27T20-02-22-495Z.jpeg",
+        "evidence/page-2026-11-27T20-03-27-829Z.jpeg",
+        "evidence/page-2026-11-27T20-04-11-758Z.jpeg"
+      ],
+      "reason": "Selection, tier controls, registry, sway pause, orbit and zoom, reset and reload were demonstrated coherently. Numeric normalization and the exact sway phase could not be confirmed from exposed UI state.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-13-856Z.jpeg",
+        "evidence/page-2026-11-27T20-02-22-495Z.jpeg",
+        "evidence/page-2026-11-27T20-03-27-829Z.jpeg",
+        "evidence/page-2026-11-27T20-03-50-072Z.jpeg"
+      ],
+      "reason": "Picking, tier assignment, pause/resume, orbit, zoom, deselect, reset and reload work with clear state feedback. Exact sway timing and motion are unverified, and mobile omits the assignment registry.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-58-736Z.jpeg",
+        "evidence/page-2026-11-27T20-02-59-352Z.jpeg",
+        "evidence/page-2026-11-27T20-02-48-318Z.jpeg",
+        "evidence/page-2026-11-27T20-03-09-909Z.jpeg"
+      ],
+      "reason": "The altar has coherent geometry and depth across three views, and tier moves visibly change its spatial arrangement. Exact post-normalization bounds and tier-relative Y positions remain unverified.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-03-36-721Z.jpeg",
+        "evidence/page-2026-11-27T20-03-50-072Z.jpeg",
+        "evidence/page-2026-11-27T20-04-04-072Z.jpeg",
+        "evidence/page-2026-11-27T20-04-11-758Z.jpeg"
+      ],
+      "reason": "Desktop and mobile views rendered, lower action buttons remained usable, and repeated pauses, resets and reloads succeeded with no console errors or failed resources. Mobile's hidden tier registry is a local state-visibility issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-58-736Z.jpeg",
+        "evidence/page-2026-11-27T20-03-09-909Z.jpeg",
+        "evidence/page-2026-11-27T20-03-36-721Z.jpeg"
+      ],
+      "reason": "The composition, typography, palette and festive altar materials create a cohesive presentation. Some details are very dark at the initial distance, and mobile removes the registry that would clarify state.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

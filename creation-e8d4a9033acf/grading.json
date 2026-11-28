@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 80.0,
+  "browser_calls": 86,
+  "end_to_end_Q_vlm": 80.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-26-285Z.jpeg",
+        "evidence/page-2026-11-27T19-32-45-611Z.jpeg"
+      ],
+      "reason": "All core flows are implemented and coherent (extrude, dual solvers with the required scanline failure, align, truncate, state/reset, camera framing), but the offset control is directionally wrong against the stated outward-normal/thickening contract, and the box list is UI-only with no observable multi-box flow, scaling mode or line wrapping.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-25-577Z.jpeg",
+        "evidence/page-2026-11-27T19-33-29-319Z.jpeg",
+        "evidence/page-2026-11-27T19-33-38-045Z.jpeg"
+      ],
+      "reason": "Controls, recovery from solver failure, truncate feedback and reset all work reliably on desktop and mobile; minor issues are the ambiguous offset direction (no way to tell intuition is inverted) and a truncated LIVE 3D readout on mobile.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-33-384Z.jpeg",
+        "evidence/page-2026-11-27T19-31-50-771Z.jpeg",
+        "evidence/page-2026-11-27T19-31-26-285Z.jpeg"
+      ],
+      "reason": "Extrusion, faces, side walls, occlusion and lighting are coherent across views, but the offset operation produces inverted (inward) geometry and can collapse small glyphs, and load framing is loose.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-55-651Z.jpeg",
+        "evidence/page-2026-11-27T19-33-22-010Z.jpeg",
+        "evidence/page-2026-11-27T19-33-38-045Z.jpeg"
+      ],
+      "reason": "No console errors, all resources local and 200, repeated solver toggles/reset/reload stable, and mobile layout with its own scrollable inspector keeps controls reachable.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-50-771Z.jpeg",
+        "evidence/page-2026-11-27T19-32-45-611Z.jpeg",
+        "evidence/page-2026-11-27T19-33-43-901Z.jpeg"
+      ],
+      "reason": "Purposeful inspector styling, cohesive teal/amber palette, clear typography and animated live-state readout; depth shading and grid guide consistently reinforce the 3D text theme.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 17
+}

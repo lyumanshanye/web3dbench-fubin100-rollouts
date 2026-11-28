@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 96,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-15-147Z.jpeg",
+        "evidence/page-2026-11-27T19-43-44-986Z.jpeg",
+        "evidence/page-2026-11-27T19-45-43-100Z.jpeg"
+      ],
+      "reason": "Every stated requirement was delivered and tested: three procedural primitives on a dark ground plane, per-object Kelvin temperature with blackbody color/brightness, intensity slider, minimum-temperature floor, clearcoat dimming to 0.7x, ~4s idle temperature pulse with pause/resume, and click-to-select inspector showing temp/intensity/clearcoat. Deterministic reload to default state confirmed. Minor mobile obstruction is captured under stability.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-54-050Z.jpeg",
+        "evidence/page-2026-11-27T19-45-37-206Z.jpeg",
+        "evidence/page-2026-11-27T19-46-52-758Z.jpeg"
+      ],
+      "reason": "All primary and repeat flows worked: sliders, clearcoat toggle, tabs, canvas object picking, pause/resume, boundary values, reversal and reload. Feedback is immediate in both 3D and the numeric readout. Slight discoverability issue on mobile because the panel covers the objects, but tab and visible-strip tap selection still allow recovery.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-44-38-471Z.jpeg",
+        "evidence/page-2026-11-27T19-44-50-022Z.jpeg",
+        "evidence/page-2026-11-27T19-47-03-826Z.jpeg"
+      ],
+      "reason": "Shapes, spatial relations, depth, occlusion, ground reflections and warm emissive lighting all read coherently from multiple orbit views. The clearcoat and temperature changes map plausibly onto the surface emissive shader (warm cores, dimmer rough accumulation, bloom).",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-45-43-100Z.jpeg",
+        "evidence/page-2026-11-27T19-46-04-601Z.jpeg",
+        "evidence/page-2026-11-27T19-46-12-903Z.jpeg"
+      ],
+      "reason": "Reliable across desktop and mobile with clean console/resources, no crashes or freezes, and working reload. Local issue: at 390x844 the inspector is a fixed bottom overlay covering the object row, so only a small strip of the meshes is tappable, though tab buttons and sliders remain fully usable.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-15-147Z.jpeg",
+        "evidence/page-2026-11-27T19-45-37-206Z.jpeg",
+        "evidence/page-2026-11-27T19-47-42-551Z.jpeg"
+      ],
+      "reason": "Purposeful, coherent art direction: serif display typography, dark graded horizon, reflective floor, glass inspector, subtle selection ring, and state transitions (pulsing badge, held badge, readout badges) reinforce the heat study. Legibility strong on desktop; minor bloom wash-out at 6000 K is intentional and non-blocking.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 19
+}

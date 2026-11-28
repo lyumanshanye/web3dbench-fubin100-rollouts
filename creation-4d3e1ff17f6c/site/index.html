@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171714" />
+    <title>Weathered Concrete — Study No. 07</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-4d3e1ff17f6c/site/assets/index-DxfZe3RX.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-4d3e1ff17f6c/site/assets/index-CMtfIRls.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D scene of a weathered concrete wall"></canvas>
+
+      <header class="masthead">
+        <div class="eyebrow"><span class="mark" aria-hidden="true"></span>Material study <span class="index">/ 07</span></div>
+        <h1>Weathered<br /><em>Concrete</em></h1>
+        <p class="subtitle">A study in fracture, erosion &amp; light</p>
+      </header>
+
+      <aside class="readout" aria-label="Wall specifications">
+        <div class="readout-head"><span>Wall data</span><span class="live"><i></i>Live</span></div>
+        <dl>
+          <div><dt>Width</dt><dd id="width-value">—</dd></div>
+          <div><dt>Height</dt><dd id="height-value">—</dd></div>
+          <div><dt>Texture repeat</dt><dd id="repeat-value" class="repeat">—</dd></div>
+        </dl>
+      </aside>
+
+      <div class="controls">
+        <button id="reset-view" type="button" aria-label="Reset camera to the front view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A8 8 0 1 1 3.5 14M4 8.5V3.5M4 8.5h5"/></svg>
+          <span>Front view</span>
+        </button>
+        <span class="hint">Drag to orbit <b>·</b> Scroll to zoom</span>
+      </div>
+
+      <div class="scale" aria-hidden="true">
+        <span>01</span><i></i><span>02</span><i></i><span>03</span><i></i><span>04</span>
+      </div>
+
+      <div id="loader" class="loader" role="status">
+        <div class="loader-line"><span></span></div>
+        <p>Preparing surface</p>
+      </div>
+      <div id="error" class="error" role="alert" hidden>
+        The scene could not be loaded. Please refresh and try again.
+      </div>
+    </main>
+  </body>
+</html>

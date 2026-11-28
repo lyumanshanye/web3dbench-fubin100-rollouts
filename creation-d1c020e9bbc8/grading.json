@@ -1,0 +1,76 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 85,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-38-591Z.jpeg",
+        "evidence/page-2026-11-27T19-44-11-373Z.jpeg",
+        "evidence/page-2026-11-27T19-44-24-036Z.jpeg",
+        "evidence/page-2026-11-27T19-45-23-950Z.jpeg",
+        "evidence/page-2026-11-27T19-45-33-757Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered: a procedural head with nose and ear bumps, clear lighting, all six requested sliders, real-time visual changes, negative/positive Fresnel, cold/hot Temperature, Radius spread, depth tolerance, persisted settings, and a working reset. The extra spot and surprise controls support rather than replace the requested flow.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-47-05-707Z.jpeg",
+        "evidence/page-2026-11-27T19-47-15-329Z.jpeg",
+        "evidence/page-2026-11-27T19-45-50-850Z.jpeg",
+        "evidence/page-2026-11-27T19-46-00-451Z.jpeg",
+        "evidence/page-2026-11-27T19-46-08-695Z.jpeg",
+        "evidence/page-2026-11-27T19-45-23-950Z.jpeg",
+        "evidence/page-2026-11-27T19-45-33-757Z.jpeg"
+      ],
+      "reason": "Controls are discoverable and labeled, sliders update the scene in real time, repeated and boundary changes remain responsive, click-to-place and Center are reversible, Surprise me works, and reload plus Reset recovery are reliable on desktop and mobile.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-38-591Z.jpeg",
+        "evidence/page-2026-11-27T19-43-53-555Z.jpeg",
+        "evidence/page-2026-11-27T19-43-59-512Z.jpeg",
+        "evidence/page-2026-11-27T19-44-11-373Z.jpeg",
+        "evidence/page-2026-11-27T19-44-24-036Z.jpeg",
+        "evidence/page-2026-11-27T19-46-00-451Z.jpeg"
+      ],
+      "reason": "The head reads clearly from front, profile and rear, with convincing depth, nose/ear geometry, occlusion and lighting. Wax follows the curved surface and changes plausibly under Fresnel, Radius and Temperature; the front/edge distinction and spot movement remain coherent across views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-38-591Z.jpeg",
+        "evidence/page-2026-11-27T19-45-23-950Z.jpeg",
+        "evidence/page-2026-11-27T19-46-17-798Z.jpeg",
+        "evidence/page-2026-11-27T19-46-28-690Z.jpeg",
+        "evidence/page-2026-11-27T19-46-41-113Z.jpeg",
+        "evidence/page-2026-11-27T19-47-41-310Z.jpeg"
+      ],
+      "reason": "All tested standard and repeat flows were stable at 1440x900 and 390x844. Reloads preserved and later restored exact state, the mobile page had no horizontal overflow, and console/network logs showed no errors or failed resources. Performance under software WebGL was not benchmarked.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-38-591Z.jpeg",
+        "evidence/page-2026-11-27T19-44-30-649Z.jpeg",
+        "evidence/page-2026-11-27T19-44-37-736Z.jpeg",
+        "evidence/page-2026-11-27T19-46-17-798Z.jpeg",
+        "evidence/page-2026-11-27T19-46-41-113Z.jpeg"
+      ],
+      "reason": "The restrained dark studio palette, restrained type, amber controls, spatial preview composition and wax-highlight transitions are purposeful and consistent. Numeric values, helper copy, hover/focus treatment and saved/default status make state changes easy to understand.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 32
+}

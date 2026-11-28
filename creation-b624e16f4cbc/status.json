@@ -4,12 +4,14 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Corroded Corrugated Sheet-Metal Panel with Tiled PBR Maps",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行失败",
+  "preview_url": "creation-b624e16f4cbc/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "polyhaven_textures",
   "seed_id": "rusty_metal_05",
-  "source_url": "https://polyhaven.com/a/rusty_metal_05"
+  "source_url": "https://polyhaven.com/a/rusty_metal_05",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

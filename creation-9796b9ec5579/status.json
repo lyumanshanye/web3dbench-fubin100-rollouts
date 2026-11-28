@@ -4,12 +4,75 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Procedural Overlapping Roof-Tile Roof with Raycast Tile Picking",
-  "status": "执行中",
+  "status": "网页生成完成",
   "preview_url": null,
   "preview_kind": null,
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 48.8,
+    "browser_calls": 52,
+    "end_to_end_Q_vlm": 48.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-38-50-492Z.jpeg",
+          "evidence/page-2026-11-27T19-40-03-247Z.jpeg",
+          "evidence/page-2026-11-27T19-42-02-958Z.jpeg"
+        ],
+        "reason": "Click inspection, 192-tile reporting, stable IDs, goto_tile, R reset, orbit, and zoom work. The central geometry request of two rectangular 35-degree slopes covered by staggered 12-by-8 overlapping tiles is substantially broken in the rendered scene.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-47-595Z.jpeg",
+          "evidence/page-2026-11-27T19-40-44-920Z.jpeg",
+          "evidence/page-2026-11-27T19-41-23-398Z.jpeg"
+        ],
+        "reason": "The required selection, replacement highlight, goto_tile boundaries, keyboard reset, orbit, and zoom all worked reliably in tested states. Local issues are a faint highlight and tight mobile framing rather than failed core flows.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-03-247Z.jpeg",
+          "evidence/page-2026-11-27T19-40-19-702Z.jpeg",
+          "evidence/page-2026-11-27T19-42-02-958Z.jpeg"
+        ],
+        "reason": "A recognizable roof-like textured form exists, but it has severe shape and depth errors: triangular slopes instead of rectangular gable planes, radial tile strips instead of grid rows, and dominant exposed white undersides. Exact ridge dimensions and valid stagger cannot be established.",
+        "score": 1
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-15-189Z.jpeg",
+          "evidence/page-2026-11-27T19-41-23-398Z.jpeg",
+          "evidence/page-2026-11-27T19-41-00-716Z.jpeg"
+        ],
+        "reason": "Desktop and mobile both loaded and interactions remained responsive; full reload recovered the initial state; all observed network requests succeeded with no console errors. Mobile's default camera framing clips the roof, and F5 did not visibly reset the camera, constituting local nonblocking issues.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-38-50-492Z.jpeg",
+          "evidence/page-2026-11-27T19-40-03-247Z.jpeg",
+          "evidence/page-2026-11-27T19-41-15-189Z.jpeg"
+        ],
+        "reason": "The HUD is readable and coherent, and the roof has an intentional dark-studio presentation. However, surface texture forms repetitive strips, highlights are hard to see, and exposed blank underside planes create obvious scene inconsistency after orbiting.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 14
+  },
   "source": "polyhaven_textures",
   "seed_id": "grey_roof_tiles",
-  "source_url": "https://polyhaven.com/a/grey_roof_tiles"
+  "source_url": "https://polyhaven.com/a/grey_roof_tiles",
+  "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "skipped_assets": []
 }

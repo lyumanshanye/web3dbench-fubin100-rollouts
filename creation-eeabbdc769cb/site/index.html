@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Derelict Brick Factory</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%238a4b32%27 d=%27M2 15 16 4l14 11v14H2z%27/%3E%3Cpath fill=%27%234c514b%27 d=%27M1 16 16 5l15 11-2 2L16 9 3 18z%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DU04ydsW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-74GgHY.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <header class="hud">
+        <p class="eyebrow">Procedural diorama</p>
+        <h1>Derelict Brick Factory</h1>
+        <p class="sub">A quiet brickworks, reclaimed by the elements.</p>
+      </header>
+      <section class="panel" aria-label="Scene controls">
+        <div class="row">
+          <label for="sun">Sun angle</label>
+          <output id="sun-value" for="sun">45°</output>
+        </div>
+        <input id="sun" type="range" min="0" max="360" step="1" value="45" />
+        <div class="views" role="group" aria-label="Camera views">
+          <button type="button" data-view="overview" class="active">Overview</button>
+          <button type="button" data-view="door">Doorway</button>
+          <button type="button" data-view="chimney">Chimney</button>
+        </div>
+      </section>
+      <div id="status" class="status">Loading environment…</div>
+    </div>
+  </body>
+</html>

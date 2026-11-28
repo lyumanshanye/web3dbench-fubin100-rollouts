@@ -8,7 +8,73 @@
   "preview_url": "creation-2483727c1ad1/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 85.0,
+    "browser_calls": 106,
+    "end_to_end_Q_vlm": 85.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-53-192Z.jpeg",
+          "evidence/page-2026-11-27T19-33-18-658Z.jpeg",
+          "evidence/page-2026-11-27T19-29-54-504Z.jpeg"
+        ],
+        "reason": "The core inspection flows, material controls, shell/highlight rules, bounded orbit/zoom, state logging, and reset work. The specific omission is the roughly 70%-height framing requirement on fresh mobile load.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-43-478Z.jpeg",
+          "evidence/page-2026-11-27T19-27-45-543Z.jpeg",
+          "evidence/page-2026-11-27T19-29-32-900Z.jpeg",
+          "evidence/page-2026-11-27T19-30-30-508Z.jpeg",
+          "evidence/page-2026-11-27T19-34-54-011Z.jpeg"
+        ],
+        "reason": "Controls provide clear feedback, enforce the shell-visible highlight restriction, handle repeated and boundary input, support keyboard slider use, and reset all tested state and camera recovery reliably.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-19-555Z.jpeg",
+          "evidence/page-2026-11-27T19-26-30-379Z.jpeg",
+          "evidence/page-2026-11-27T19-26-39-850Z.jpeg",
+          "evidence/page-2026-11-27T19-33-18-658Z.jpeg"
+        ],
+        "reason": "The amber volume, embedded specimen, depth, occlusion, and material response are coherent across multiple views, and world-space extents are correctly scaled and camera-targeted. The principal local spatial defect is viewport-dependent framing: the model is much smaller than requested on mobile load.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-42-400Z.jpeg",
+          "evidence/page-2026-11-27T19-31-03-061Z.jpeg",
+          "evidence/page-2026-11-27T19-33-18-658Z.jpeg",
+          "evidence/page-2026-11-27T19-34-02-510Z.jpeg"
+        ],
+        "reason": "Desktop and mobile controls loaded and remained usable, repeated interactions and reset were reliable, reloads succeeded, and console/network diagnostics showed no errors or failed local assets. The framing variation is a spatial/instruction issue but did not cause a crash or block recovery.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-53-192Z.jpeg",
+          "evidence/page-2026-11-27T19-26-43-478Z.jpeg",
+          "evidence/page-2026-11-27T19-30-24-566Z.jpeg",
+          "evidence/page-2026-11-27T19-34-02-510Z.jpeg"
+        ],
+        "reason": "Typography, palette, layout, translucent materials, lighting, and state transitions form a cohesive inspection experience. The desktop composition is especially effective; the mobile scene is smaller but the interface remains legible and visually coherent.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 24
+  },
   "source": "gltf_samples",
   "seed_id": "MosquitoInAmber",
   "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MosquitoInAmber",

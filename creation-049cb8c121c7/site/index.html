@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171512" />
+    <title>CAV300 — 3D Viewer</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-049cb8c121c7/site/assets/index-C0vOy6Hu.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-049cb8c121c7/site/assets/index-CxqN0Dmx.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewer" aria-label="Interactive 3D view of the CAV300"></canvas>
+
+      <header class="brand">
+        <div class="mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <p class="eyebrow">3D Viewing Room</p>
+          <h1>CAV300</h1>
+        </div>
+      </header>
+
+      <aside class="dimensions" aria-label="Overall world-space dimensions">
+        <p class="eyebrow">Overall size</p>
+        <div class="dimension-grid">
+          <div><span>Width</span><strong id="dim-width">—</strong></div>
+          <div><span>Height</span><strong id="dim-height">—</strong></div>
+          <div><span>Depth</span><strong id="dim-depth">—</strong></div>
+        </div>
+        <p class="unit-note">World-space dimensions</p>
+      </aside>
+
+      <section class="selection" aria-live="polite">
+        <p class="eyebrow">Selected part</p>
+        <div class="selection-name">
+          <span class="swatch" aria-hidden="true"></span>
+          <strong id="part-name">Click a piece</strong>
+        </div>
+        <p id="part-detail">Choose any of the five parts to inspect it.</p>
+      </section>
+
+      <div class="controls">
+        <button id="spin-button" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" />
+          </svg>
+          <span>Spin</span>
+        </button>
+        <p class="hint"><span class="mouse-icon" aria-hidden="true"></span>Drag to orbit · Scroll to zoom</p>
+      </div>
+
+      <div id="loading" class="loading" role="status">
+        <div class="loading-ring"></div>
+        <p>Preparing CAV300</p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>

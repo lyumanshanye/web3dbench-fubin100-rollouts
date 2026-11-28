@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#9a9588" />
+    <meta name="description" content="A quiet, explorable autumn lakeshore." />
+    <title>Stillwater — Autumn Lakeshore</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-20fe00200f98/site/assets/index-C1CfnF8b.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-20fe00200f98/site/assets/index-CnVsf0NF.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive autumn lakeshore scene"></canvas>
+
+      <section class="title-card" aria-label="Scene title">
+        <p class="eyebrow">A quiet afternoon</p>
+        <h1>Stillwater</h1>
+        <p class="subtitle">Autumn on the lake</p>
+      </section>
+
+      <aside class="readout" aria-live="polite">
+        <span class="leaf-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M14 2C7 7 4 12 5 18c1 5 5 8 9 8 5 0 9-4 9-9 0-6-4-11-9-15Z" />
+            <path d="M14 8v15M13 14l5-4M13 18l-4-3" />
+          </svg>
+        </span>
+        <span class="readout-copy">
+          <span class="readout-label">Leaves settled</span>
+          <span id="leaf-count">0</span>
+        </span>
+      </aside>
+
+      <div class="status" id="loading-status" role="status">
+        <span class="status-dot"></span>
+        <span>Gathering the light…</span>
+      </div>
+
+      <div class="controls-hint">
+        <span><i class="mouse-icon" aria-hidden="true"></i>Drag to look around</span>
+        <span class="hint-divider" aria-hidden="true"></span>
+        <span>Scroll to zoom</span>
+      </div>
+
+      <button class="reset-button" id="reset-view" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 9.5A8 8 0 1 1 4 14M4.5 9.5V4M4.5 9.5H10" />
+        </svg>
+        Reset view
+      </button>
+    </main>
+  </body>
+</html>

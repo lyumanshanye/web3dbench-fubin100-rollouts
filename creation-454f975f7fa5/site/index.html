@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23efb37a%22/%3E%3C/svg%3E" />
+    <title>Compare Anisotropy</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-454f975f7fa5/site/assets/index-Giy6hdi0.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-454f975f7fa5/site/assets/index-D0QJMuAa.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D comparison of standard and anisotropic materials"></canvas>
+
+      <header class="title-card">
+        <p class="eyebrow">glTF material sample</p>
+        <h1>Compare Anisotropy</h1>
+        <p class="hint">Drag to orbit · Scroll to zoom · Click a spheroid</p>
+      </header>
+
+      <section class="info-panel" id="info-panel" aria-live="polite">
+        <div class="panel-heading">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="panel-kicker">Selection</span>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <p>Click a spheroid to inspect it.</p>
+        </div>
+        <dl class="details" id="details" hidden>
+          <div>
+            <dt>Node</dt>
+            <dd id="node-name"></dd>
+          </div>
+          <div>
+            <dt>Material</dt>
+            <dd id="material-name"></dd>
+          </div>
+          <div class="variant-row">
+            <dt>Variant</dt>
+            <dd id="variant-name"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <button class="reset-button" id="reset-camera" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 9A8 8 0 1 1 4 14" />
+          <path d="M4.5 4.5V9H9" />
+        </svg>
+        Reset view
+        <kbd>R</kbd>
+      </button>
+
+      <div class="loading" id="loading">
+        <span class="spinner"></span>
+        <span>Loading model…</span>
+      </div>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden></div>
+    </main>
+  </body>
+</html>

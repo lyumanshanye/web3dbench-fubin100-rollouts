@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 76.2,
+  "browser_calls": 117,
+  "end_to_end_Q_vlm": 76.2,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+        "evidence/page-2026-11-27T20-02-23-926Z.jpeg",
+        "evidence/page-2026-11-27T20-05-52-035Z.jpeg"
+      ],
+      "reason": "The requested toy, spiral defect, highlight, guide curve, strength slider, readout, reset, and orbit flow are present, and the repair works when a closed guide is achieved. The specific omission is reliable point placement and strict adherence to the seven-point closure contract.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-01-790Z.jpeg",
+        "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+        "evidence/page-2026-11-27T20-06-44-280Z.jpeg"
+      ],
+      "reason": "Individual controls react meaningfully and a single repair sequence works, but the required placement sequence and repeat/recovery flow are unreliable: repeated clicks often add no points after about four, and the closure count can overshoot.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-34-188Z.jpeg",
+        "evidence/page-2026-11-27T20-01-52-395Z.jpeg",
+        "evidence/page-2026-11-27T20-02-15-907Z.jpeg"
+      ],
+      "reason": "The bent arm reads clearly as a tubular limb, with convincing surface depth, occlusion, lighting, and edge-loop flow. Orbit views remain coherent, 60% preserves the spiral, and 100% creates a clean circumferential ring at the guide location.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-05-13-819Z.jpeg",
+        "evidence/page-2026-11-27T20-05-52-035Z.jpeg",
+        "evidence/page-2026-11-27T20-07-12-641Z.jpeg"
+      ],
+      "reason": "The page loads and its main desktop state remains usable, but repeat guide placement frequently stops advancing without a visible error, and the narrow layout substantially obstructs the task view. No blocking resource failure occurred.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+        "evidence/page-2026-11-27T20-05-08-884Z.jpeg"
+      ],
+      "reason": "The technical lab treatment, typography, legend, status colors, and 3D material form a coherent whole. The primary weakness is mobile composition, where the overlay hides much of the subject and its spiral zone.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 19
+}

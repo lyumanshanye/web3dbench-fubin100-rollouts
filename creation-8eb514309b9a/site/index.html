@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZRemesher Spiral Fixer</title>
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-8eb514309b9a/site/assets/index-P2L1wF71.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-8eb514309b9a/site/assets/index-D0pfs8um.css">
+  </head>
+  <body>
+    <div id="canvas-wrap"><canvas id="scene"></canvas></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">Z</span>
+        <div>
+          <h1>Spiral Fixer</h1>
+          <p>ZRemesher guide-curve lab</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch ring"></i> clean loops</span>
+        <span><i class="swatch spiral"></i> spiral edges</span>
+        <span><i class="swatch guide"></i> guide curve</span>
+      </div>
+    </header>
+
+    <aside class="panel" id="overlay">
+      <section class="status" id="status-pill" data-state="spiral">
+        <div class="status-head">
+          <span class="status-tag" id="status-tag">SPIRAL DETECTED</span>
+          <span class="dot"></span>
+        </div>
+        <h2 id="status-title">Spiral topology</h2>
+        <p id="status-desc"></p>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h3>Guide curve</h3>
+          <span class="count" id="point-count">0 / 6 min</span>
+        </div>
+        <div class="meter"><div id="point-fill"></div></div>
+        <p class="hint" id="hint"></p>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h3>Curve Strength</h3>
+          <span class="strength-val" id="strength-val">0%</span>
+        </div>
+        <input id="strength" type="range" min="0" max="100" step="1" value="0" />
+        <div class="range-labels"><span>0 · spiral</span><span>100 · clean</span></div>
+      </section>
+
+      <div class="actions">
+        <button id="reset-view" class="reset ghost" title="Reset camera">◎ Reset view</button>
+        <button id="reset" class="reset">↺ Reset to broken</button>
+      </div>
+      <p class="foot">Drag to orbit · scroll to zoom · click arm to drop points</p>
+    </aside>
+  </body>
+</html>

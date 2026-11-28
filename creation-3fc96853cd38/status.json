@@ -8,7 +8,68 @@
   "preview_url": "creation-3fc96853cd38/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 91.2,
+    "browser_calls": 90,
+    "end_to_end_Q_vlm": 91.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-37-920Z.jpeg",
+          "evidence/page-2026-11-27T19-28-25-810Z.jpeg",
+          "evidence/page-2026-11-27T19-31-15-031Z.jpeg"
+        ],
+        "reason": "The core cutout, channel, picking, API, and orbit flows are delivered coherently. The remaining specific omission/unverifiable item is the exact camera position requirement, which cannot be confirmed through the public UI; mobile access to controls is a separate stability issue.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-29-11-570Z.jpeg",
+          "evidence/page-2026-11-27T19-29-35-855Z.jpeg",
+          "evidence/page-2026-11-27T19-30-37-920Z.jpeg"
+        ],
+        "reason": "Repeated channel selection, slider extremes, hit/miss picking, drag orbit, wheel zoom, and reload recovery all worked reliably through the controls.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-37-920Z.jpeg",
+          "evidence/page-2026-11-27T19-29-35-855Z.jpeg",
+          "evidence/page-2026-11-27T19-31-09-214Z.jpeg"
+        ],
+        "reason": "The procedural 4x4 XY-plane quad reads strongly in front and oblique views, with correct perspective, cutout holes, screen-space picking, and responsive visible-fraction behavior.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-15-406Z.jpeg",
+          "evidence/page-2026-11-27T19-29-40-257Z.jpeg",
+          "evidence/page-2026-11-27T19-29-49-139Z.jpeg"
+        ],
+        "reason": "Desktop and repeat/reload flows remained stable, with a nonblocking favicon 404. Mobile has a local but material layout issue: the control panel and scene create an overflow state while the page cannot be intentionally scrolled, so controls begin off-screen after load or resize.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-37-920Z.jpeg",
+          "evidence/page-2026-11-27T19-28-25-810Z.jpeg",
+          "evidence/page-2026-11-27T19-31-09-214Z.jpeg"
+        ],
+        "reason": "The typography, dark neutral background, restrained green controls, blue material, and grouped state readout form a purposeful interface that keeps the procedural cutout visible and state transitions legible.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 21
+  },
   "source": "marmoset",
   "seed_id": "cutout.txt",
   "source_url": "https://docs.marmoset.co/docs/cutout/",

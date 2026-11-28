@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 96,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-29-547Z.jpeg",
+        "evidence/page-2026-11-27T19-43-37-721Z.jpeg",
+        "evidence/page-2026-11-27T19-44-40-643Z.jpeg"
+      ],
+      "reason": "All core flows are delivered on one page: Three.js local GLB load, fitted framing, orbit/zoom, part highlight with name, Spin toggle and dimension readout. The minor omission is that on-page part names are friendly labels rather than the five Object_2..Object_6 names, and the overall readout was not consistently stable across states.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-45-22-323Z.jpeg",
+        "evidence/page-2026-11-27T19-45-04-094Z.jpeg",
+        "evidence/page-2026-11-27T19-47-30-219Z.jpeg"
+      ],
+      "reason": "Picking, look, orbit, zoom, spin toggle, empty-space reset, keyboard activation and reload all work repeatedly; local issues are missed thin-part clicks near legs and the changing readout feedback.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-50-248Z.jpeg",
+        "evidence/page-2026-11-27T19-44-01-846Z.jpeg",
+        "evidence/page-2026-11-27T19-46-46-890Z.jpeg"
+      ],
+      "reason": "Geometry, depth and materials are coherent across views and initial world bounds match the independently computed 102.013 x 44.641 x 46.937. The local defect is that the 'overall' readout can switch to rotated/other extents, and mobile lighting makes the model barely visible.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-47-09-494Z.jpeg",
+        "evidence/page-2026-11-27T19-46-20-229Z.jpeg"
+      ],
+      "reason": "No crashes, all resources 200 apart from favicon, reloads recover reliably; mobile legibility and the unstable overall dimension display are local but persistent issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-43-29-547Z.jpeg",
+        "evidence/page-2026-11-27T19-48-11-486Z.jpeg",
+        "evidence/page-2026-11-27T19-46-16-508Z.jpeg"
+      ],
+      "reason": "Purposeful, coherent dark atelier presentation on desktop with strong hierarchy, typography, warm materials and highlight feedback; mobile's near-black model and stripped dimension captions are a real inconsistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 25
+}

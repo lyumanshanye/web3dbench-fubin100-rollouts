@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171a1c" />
+    <title>Corrugated Rust | Texture Study</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23171a1c%27/%3E%3Cpath d=%27M6 5h4v22H6zm8 0h4v22h-4zm8 0h4v22h-4z%27 fill=%27%23d87b47%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-fubin100-rollouts/creation-b624e16f4cbc/site/assets/index-CuQYcydO.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-fubin100-rollouts/creation-b624e16f4cbc/site/assets/index-BbnQUqeq.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="stage">
+      <canvas id="scene" aria-label="Interactive 3D corrugated rusty metal panel"></canvas>
+      <div class="canvas-glow" aria-hidden="true"></div>
+      <div class="axis" aria-hidden="true">
+        <span class="axis-line"></span>
+        <span class="axis-label">Real geometry</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Corrugated Rust home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span>Corrugated<br /><b>Rust</b></span>
+      </a>
+      <p class="eyebrow">Material study <span>/</span> No. 05</p>
+    </header>
+
+    <main class="content">
+      <section class="intro" aria-labelledby="title">
+        <p class="kicker">Weathered steel siding</p>
+        <h1 id="title">Rust,<br /><em>rolled.</em></h1>
+        <p class="description">
+          A twelve-ridge steel panel, shaped with real geometry and dressed in
+          a weathered rust finish.
+        </p>
+        <dl class="specs">
+          <div><dt>Panel</dt><dd>2.4 × 1.8 m</dd></div>
+          <div><dt>Profile</dt><dd>40 mm</dd></div>
+          <div><dt>Ridges</dt><dd>12</dd></div>
+        </dl>
+      </section>
+
+    </main>
+
+    <aside id="readout" class="readout" aria-live="polite" aria-label="Selected panel position">
+      <div class="readout-heading">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="readout-title">Panel readout</span>
+        <span id="readout-state" class="readout-state">Awaiting pick</span>
+      </div>
+      <div class="readout-grid">
+        <div class="readout-feature">
+          <span class="readout-label">Ridge</span>
+          <strong id="ridge-value">—</strong>
+        </div>
+        <div>
+          <span class="readout-label">Local X</span>
+          <strong id="x-value">—</strong>
+        </div>
+        <div>
+          <span class="readout-label">Local Y</span>
+          <strong id="y-value">—</strong>
+        </div>
+      </div>
+      <p class="readout-hint">Click anywhere on the panel</p>
+    </aside>
+
+    <nav class="controls-help" aria-label="Scene controls">
+      <span><i class="mouse-icon" aria-hidden="true"></i>Drag to orbit</span>
+      <span><i class="scroll-icon" aria-hidden="true"></i>Scroll to zoom</span>
+      <button id="reset-view" type="button" aria-label="Reset camera view">Reset view</button>
+    </nav>
+
+    <p class="loading" id="loading">Loading surface…</p>
+
+  </body>
+</html>

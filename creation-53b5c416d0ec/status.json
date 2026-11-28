@@ -4,12 +4,75 @@
   "cohort": "fubin",
   "task_type": "creation",
   "title": "Procedural Fog Lab with Clamped Near/Far, Synced Background, and Fog-Exempt Interior",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-53b5c416d0ec/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "invalid",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 43.8,
+    "browser_calls": 53,
+    "end_to_end_Q_vlm": 43.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-54-21-343Z.jpeg",
+          "evidence/page-2026-11-27T19-54-00-573Z.jpeg",
+          "evidence/page-2026-11-27T19-54-33-233Z.jpeg"
+        ],
+        "reason": "The scene, controls, logging helpers, rotation and pause flows are present, but must-assertion near clamping is inverted and Reset fails to restore observable zero rotations. These are substantial failures in explicitly requested state behavior.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-51-502Z.jpeg",
+          "evidence/page-2026-11-27T19-54-00-573Z.jpeg",
+          "evidence/page-2026-11-27T19-54-33-233Z.jpeg"
+        ],
+        "reason": "Pause/Resume and color changes work with clear feedback, but the required near-clamp direction is broken and Reset can only briefly reach zero angles because animation restarts immediately. Recovery and boundary behavior do not reliably satisfy the request.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-27-176Z.jpeg",
+          "evidence/page-2026-11-27T19-53-33-352Z.jpeg",
+          "evidence/page-2026-11-27T19-55-07-769Z.jpeg"
+        ],
+        "reason": "Five correctly positioned, differently colored large cubes and small interiors are present, but the mandated close camera renders the row as giant cropped walls. The main 0.5-unit interior subjects are barely visible, and the fixed view does not coherently expose the requested spatial relations, despite valid perspective rendering.",
+        "score": 1
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-54-21-343Z.jpeg",
+          "evidence/page-2026-11-27T19-54-25-117Z.jpeg",
+          "evidence/page-2026-11-27T19-55-00-284Z.jpeg"
+        ],
+        "reason": "The page loaded and reloaded without console errors, used only local resources, and remained usable at both tested viewports without overflow. Local failures remain in clamping and Reset semantics.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-27-176Z.jpeg",
+          "evidence/page-2026-11-27T19-54-25-117Z.jpeg",
+          "evidence/page-2026-11-27T19-54-21-343Z.jpeg"
+        ],
+        "reason": "The dark glass-like control bar, typography and fog-color palette are cohesive, but the enormous cropped cubes dominate the canvas and the label/status panel covers much of the foreground interiors. Scene hierarchy is therefore weak despite clean UI styling.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "threejs",
   "seed_id": "fog.html",
-  "source_url": "https://threejs.org/manual/fog.html"
+  "source_url": "https://threejs.org/manual/fog.html",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

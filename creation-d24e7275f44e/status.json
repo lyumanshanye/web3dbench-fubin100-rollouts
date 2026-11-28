@@ -8,7 +8,66 @@
   "preview_url": "creation-d24e7275f44e/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 71.2,
+    "browser_calls": 50,
+    "end_to_end_Q_vlm": 71.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-37-245Z.jpeg",
+          "evidence/page-2026-11-27T19-33-50-609Z.jpeg"
+        ],
+        "reason": "The main constrained-rotation flow, logging, measured scaling, recentering evidence, camera overview, and reset all work. The visible subject lacks a recognizable handle/guard and the composition varies after reload, leaving the katana presentation materially incomplete.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-57-301Z.jpeg",
+          "evidence/page-2026-11-27T19-32-20-848Z.jpeg",
+          "evidence/page-2026-11-27T19-33-09-435Z.jpeg"
+        ],
+        "reason": "Drag mapping, live numeric feedback, clamping at both axes' bounds, repeated drag changes, reset, keyboard focus activation, and mobile use all worked reliably.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-37-245Z.jpeg",
+          "evidence/page-2026-11-27T19-32-20-848Z.jpeg",
+          "evidence/page-2026-11-27T19-32-57-697Z.jpeg"
+        ],
+        "reason": "Real depth, stand geometry, occlusion, and shadows work, and rotations are spatially coherent. The key subject remains a thin blade-like object without recognizable katana handle/guard, and mobile operation obscures the base; this is a major form/spatial presentation defect.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-33-09-435Z.jpeg",
+          "evidence/page-2026-11-27T19-33-50-609Z.jpeg"
+        ],
+        "reason": "Reload and repeated interactions were stable, resources loaded successfully except favicon.ico, and both viewport sizes remained usable. Remaining issues are nonblocking mobile layout and inconsistent desktop framing after reload.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-37-245Z.jpeg",
+          "evidence/page-2026-11-27T19-32-35-605Z.jpeg",
+          "evidence/page-2026-11-27T19-33-50-609Z.jpeg"
+        ],
+        "reason": "The palette, typography, lighting, and restrained display-study presentation are coherent and polished on desktop. Mobile control overlap, clipped content, and inconsistent framing after reload are local visual composition issues.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "objaverse",
   "seed_id": "9bfe9f76b3124bf99f8f6fd5edaba88b",
   "source_url": "https://sketchfab.com/3d-models/9bfe9f76b3124bf99f8f6fd5edaba88b",

@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 85.0,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 85.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-54-153Z.jpeg",
+        "evidence/page-2026-11-27T19-32-17-021Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-127Z.jpeg"
+      ],
+      "reason": "The comparison, selection/highlight, sheen toggle, and state readout are delivered coherently. The only unverified requirement is that geometry and camera framing are derived from the loaded model, which would strengthen the core flow if demonstrated.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-23-703Z.jpeg",
+        "evidence/page-2026-11-27T19-33-34-578Z.jpeg",
+        "evidence/page-2026-11-27T19-33-42-749Z.jpeg"
+      ],
+      "reason": "Pointer selection, highlight feedback, sheen toggling, repeat/reverse actions, deselection, keyboard focus/activation, orbit, zoom, mobile interaction, and reload recovery all remained reliable and natural.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-06-188Z.jpeg",
+        "evidence/page-2026-11-27T19-33-14-263Z.jpeg",
+        "evidence/page-2026-11-27T19-33-26-089Z.jpeg"
+      ],
+      "reason": "The spheres are framed clearly and have coherent depth, occlusion, lighting, and textures across multiple views. Exact node transforms, NDC framing, and the source of camera distance were unverified from runtime observations.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-26-089Z.jpeg",
+        "evidence/page-2026-11-27T19-33-42-749Z.jpeg",
+        "evidence/page-2026-11-27T19-33-57-319Z.jpeg"
+      ],
+      "reason": "The model and assets loaded locally with successful requests, the page had no console errors, repeat operations worked, and both desktop and narrow layouts remained readable and functional before and after reload.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-54-153Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-127Z.jpeg",
+        "evidence/page-2026-11-27T19-33-26-089Z.jpeg"
+      ],
+      "reason": "The dark studio presentation, warm lighting, crisp typography, compact status panel, selection ring, and sheen contrast form a purposeful and consistent visual expression. All essential labels remain legible at both tested viewports.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}
